@@ -18,38 +18,38 @@ export default function Footer() {
   const featuredCourses = getFeaturedCourses(5)
 
   return (
-    <footer className="bg-slate-900 text-slate-400 text-sm">
+    <footer className="bg-[#1E3A5F] text-slate-300 text-sm border-t border-[#2A4B75]">
       {/* Top Value Banner */}
-      <div className="border-b border-slate-800 bg-slate-950/60 py-8">
+      <div className="border-b border-[#2A4B75] bg-[#162C48] py-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-slate-300">
             <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-500/10 text-brand-400 border border-brand-500/20">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#60A5FA] border border-white/10">
                 <GraduationCap size={24} />
               </div>
               <div>
-                <h4 className="font-semibold text-white">100% Practical Training</h4>
-                <p className="text-xs text-slate-400">Hands-on lab sessions & capstone real-world projects</p>
+                <h4 className="font-bold text-white">100% Practical Training</h4>
+                <p className="text-xs text-slate-300">Hands-on lab sessions & capstone real-world projects</p>
               </div>
             </div>
 
             <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-500/10 text-brand-400 border border-brand-500/20">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#60A5FA] border border-white/10">
                 <Award size={24} />
               </div>
               <div>
-                <h4 className="font-semibold text-white">Recognized Certifications</h4>
-                <p className="text-xs text-slate-400">Industry-aligned curriculum with globally valid credentials</p>
+                <h4 className="font-bold text-white">Recognized Certifications</h4>
+                <p className="text-xs text-slate-300">Industry-aligned curriculum with globally valid credentials</p>
               </div>
             </div>
 
             <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-500/10 text-brand-400 border border-brand-500/20">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#60A5FA] border border-white/10">
                 <ShieldCheck size={24} />
               </div>
               <div>
-                <h4 className="font-semibold text-white">Placement Assistance</h4>
-                <p className="text-xs text-slate-400">Mock interviews, resume preparation & hiring partner drives</p>
+                <h4 className="font-bold text-white">Placement Assistance</h4>
+                <p className="text-xs text-slate-300">Mock interviews, resume preparation & hiring partner drives</p>
               </div>
             </div>
           </div>
@@ -62,64 +62,83 @@ export default function Footer() {
           {/* Column 1: Brand & About */}
           <div className="space-y-4">
             <Link to="/" className="inline-block">
-              <img
-                src={institute.logo}
-                alt={institute.name}
-                className="h-10 w-auto brightness-0 invert opacity-90"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none'
-                  const fallback = e.currentTarget.nextElementSibling
-                  if (fallback) fallback.classList.remove('hidden')
-                }}
-              />
+              <div className="inline-block rounded-xl bg-white p-2.5 shadow-sm">
+                <img
+                  src={institute.logo}
+                  alt={institute.name}
+                  className="h-9 w-auto object-contain"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none'
+                    const fallback = e.currentTarget.parentElement?.nextElementSibling
+                    if (fallback) fallback.classList.remove('hidden')
+                  }}
+                />
+              </div>
               <span className="hidden font-bold text-lg text-white">
                 {institute.name}
               </span>
             </Link>
-            <p className="text-xs leading-relaxed text-slate-400">
+            <p className="text-xs leading-relaxed text-slate-300">
               {institute.tagline}. Empowering students, job seekers, and working professionals with in-demand technical skills and career guidance.
             </p>
             <div className="pt-2 text-xs">
-              <span className="inline-block rounded-md bg-brand-900/60 px-2.5 py-1 text-brand-300 border border-brand-700/50">
+              <span className="inline-block rounded-md bg-white/10 px-2.5 py-1 text-[#60A5FA] border border-white/15 font-medium">
                 Govt. & Industry Aligned Curriculum
               </span>
+            </div>
+
+            {/* Social links */}
+            <div className="flex flex-wrap gap-2 pt-2">
+              {Object.entries(institute.socialLinks)
+                .filter(([, url]) => url)
+                .map(([name, url]) => (
+                  <a
+                    key={name}
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-lg border border-[#2A4B75] bg-white/5 px-3 py-1.5 text-xs font-medium capitalize text-slate-200 transition-colors hover:border-[#60A5FA] hover:text-white hover:bg-white/10 shadow-xs"
+                  >
+                    {name}
+                  </a>
+                ))}
             </div>
           </div>
 
           {/* Column 2: Quick Links */}
           <div>
-            <h3 className="text-xs font-semibold text-white uppercase tracking-wider mb-4">
+            <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-4">
               Quick Links
             </h3>
             <ul className="space-y-2.5 text-xs">
               <li>
                 <Link to="/" className="hover:text-white transition-colors flex items-center gap-1.5">
-                  <ArrowRight size={12} className="text-brand-400" /> Home
+                  <ArrowRight size={12} className="text-[#60A5FA]" /> Home
                 </Link>
               </li>
               <li>
                 <Link to="/courses" className="hover:text-white transition-colors flex items-center gap-1.5">
-                  <ArrowRight size={12} className="text-brand-400" /> All Courses
+                  <ArrowRight size={12} className="text-[#60A5FA]" /> All Courses
                 </Link>
               </li>
               <li>
                 <Link to="/about" className="hover:text-white transition-colors flex items-center gap-1.5">
-                  <ArrowRight size={12} className="text-brand-400" /> About Institute
+                  <ArrowRight size={12} className="text-[#60A5FA]" /> About Institute
                 </Link>
               </li>
               <li>
                 <Link to="/placements" className="hover:text-white transition-colors flex items-center gap-1.5">
-                  <ArrowRight size={12} className="text-brand-400" /> Placements & Careers
+                  <ArrowRight size={12} className="text-[#60A5FA]" /> Placements & Careers
                 </Link>
               </li>
               <li>
                 <Link to="/gallery" className="hover:text-white transition-colors flex items-center gap-1.5">
-                  <ArrowRight size={12} className="text-brand-400" /> Campus & Lab Gallery
+                  <ArrowRight size={12} className="text-[#60A5FA]" /> Campus & Lab Gallery
                 </Link>
               </li>
               <li>
                 <Link to="/contact" className="hover:text-white transition-colors flex items-center gap-1.5">
-                  <ArrowRight size={12} className="text-brand-400" /> Contact & Admissions
+                  <ArrowRight size={12} className="text-[#60A5FA]" /> Contact & Admissions
                 </Link>
               </li>
             </ul>
@@ -127,7 +146,7 @@ export default function Footer() {
 
           {/* Column 3: Popular Courses */}
           <div>
-            <h3 className="text-xs font-semibold text-white uppercase tracking-wider mb-4">
+            <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-4">
               Popular Programs
             </h3>
             <ul className="space-y-2.5 text-xs">
@@ -137,7 +156,7 @@ export default function Footer() {
                     to={`/courses/${course.slug}`}
                     className="hover:text-white transition-colors flex items-center gap-1.5 line-clamp-1"
                   >
-                    <ArrowRight size={12} className="text-brand-400 shrink-0" />
+                    <ArrowRight size={12} className="text-[#60A5FA] shrink-0" />
                     <span>{course.title}</span>
                   </Link>
                 </li>
@@ -145,7 +164,7 @@ export default function Footer() {
               <li>
                 <Link
                   to="/courses"
-                  className="font-semibold text-brand-400 hover:text-brand-300 transition-colors inline-block pt-1"
+                  className="font-semibold text-[#60A5FA] hover:text-white transition-colors inline-block pt-1"
                 >
                   View all courses →
                 </Link>
@@ -155,28 +174,28 @@ export default function Footer() {
 
           {/* Column 4: Contact & Location */}
           <div>
-            <h3 className="text-xs font-semibold text-white uppercase tracking-wider mb-4">
+            <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-4">
               Get in Touch
             </h3>
             <div className="space-y-3 text-xs">
               <div className="flex items-start gap-2.5">
-                <MapPin size={16} className="text-brand-400 shrink-0 mt-0.5" />
+                <MapPin size={16} className="text-[#60A5FA] shrink-0 mt-0.5" />
                 <span>{institute.address}</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Phone size={16} className="text-brand-400 shrink-0" />
-                <a href={`tel:${institute.phone}`} className="hover:text-white transition-colors">
+                <Phone size={16} className="text-[#60A5FA] shrink-0" />
+                <a href={`tel:${institute.phone}`} className="hover:text-white transition-colors font-medium">
                   {institute.phone}
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
-                <Mail size={16} className="text-brand-400 shrink-0" />
-                <a href={`mailto:${institute.email}`} className="hover:text-white transition-colors">
+                <Mail size={16} className="text-[#60A5FA] shrink-0" />
+                <a href={`mailto:${institute.email}`} className="hover:text-white transition-colors font-medium">
                   {institute.email}
                 </a>
               </div>
               <div className="flex items-start gap-2.5">
-                <Clock size={16} className="text-brand-400 shrink-0 mt-0.5" />
+                <Clock size={16} className="text-[#60A5FA] shrink-0 mt-0.5" />
                 <span>Monday - Saturday: 9:30 AM - 5:30 PM<br />Sunday: Holiday</span>
               </div>
             </div>
@@ -185,13 +204,13 @@ export default function Footer() {
       </div>
 
       {/* Bottom Legal / Copyright Bar */}
-      <div className="border-t border-slate-800 py-6 text-xs text-slate-500">
+      <div className="border-t border-[#2A4B75] bg-[#142841] py-6 text-xs text-slate-400">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p>© {currentYear} {institute.name}. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <span>Career Focused Education</span>
             <span>•</span>
-            <Link to="/contact" className="hover:text-slate-300 transition-colors">
+            <Link to="/contact" className="hover:text-white transition-colors">
               Admissions Enquiry
             </Link>
           </div>

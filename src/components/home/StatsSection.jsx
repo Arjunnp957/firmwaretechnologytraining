@@ -29,23 +29,23 @@ const stats = [
 
 export default function StatsSection() {
   return (
-    <section className="border-y border-slate-200 bg-white py-12">
+    <section className="border-b border-[#E2E8F0] bg-white py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
           {stats.map((stat, idx) => {
             const Icon = stat.icon
             return (
               <div key={idx} className="flex flex-col items-center sm:items-start text-center sm:text-left">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600 mb-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#2563EB] mb-3">
                   <Icon size={24} />
                 </div>
-                <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                <div className="text-3xl sm:text-4xl font-extrabold text-[#1E3A5F] tracking-tight">
                   {stat.number}
                 </div>
-                <div className="mt-1 text-sm font-semibold text-brand-700">
+                <div className="mt-1 text-sm font-semibold text-[#2563EB]">
                   {stat.label}
                 </div>
-                <p className="mt-1 text-xs text-slate-500 leading-relaxed hidden sm:block">
+                <p className="mt-1 text-xs text-[#475569] leading-relaxed hidden sm:block">
                   {stat.desc}
                 </p>
               </div>
@@ -56,4 +56,3 @@ export default function StatsSection() {
     </section>
   )
 }
-

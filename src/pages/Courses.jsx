@@ -69,7 +69,7 @@ export default function Courses() {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
         {/* Search & Filter Controls */}
-        <div className="rounded-2xl bg-white p-6 border border-slate-200 shadow-xs mb-10 space-y-6">
+        <div className="rounded-2xl bg-white p-6 border border-[#E2E8F0] shadow-xs mb-10 space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
             {/* Search Input */}
             <div className="md:col-span-8 relative">
@@ -82,13 +82,13 @@ export default function Courses() {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search courses by name or technology (e.g. React, Python, Cloud)..."
-                className="w-full rounded-xl border border-slate-300 pl-10 pr-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600"
+                className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] pl-10 pr-4 py-3 text-sm text-[#1E3A5F] placeholder-slate-400 focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB] transition-colors"
               />
               {searchTerm && (
                 <button
                   type="button"
                   onClick={() => setSearchTerm('')}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 hover:text-slate-600"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 hover:text-[#2563EB]"
                 >
                   Clear
                 </button>
@@ -97,14 +97,14 @@ export default function Courses() {
 
             {/* Level Selector */}
             <div className="md:col-span-4 flex items-center gap-2">
-              <label htmlFor="level-filter" className="text-xs font-bold text-slate-600 uppercase tracking-wider shrink-0 flex items-center gap-1">
-                <Filter size={14} /> Level:
+              <label htmlFor="level-filter" className="text-xs font-bold text-[#1E3A5F] uppercase tracking-wider shrink-0 flex items-center gap-1">
+                <Filter size={14} className="text-[#2563EB]" /> Level:
               </label>
               <select
                 id="level-filter"
                 value={selectedLevel}
                 onChange={(e) => setSelectedLevel(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-3 text-sm text-slate-900 bg-white focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600"
+                className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-3 text-sm text-[#1E3A5F] focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB] transition-colors"
               >
                 <option value="all">All Skill Levels</option>
                 <option value="beginner">Beginner</option>
@@ -115,8 +115,8 @@ export default function Courses() {
           </div>
 
           {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
-            <span className="text-xs font-bold text-slate-600 uppercase tracking-wider mr-2">
+          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E2E8F0]">
+            <span className="text-xs font-bold text-[#1E3A5F] uppercase tracking-wider mr-2">
               Category:
             </span>
             <button
@@ -124,8 +124,8 @@ export default function Courses() {
               onClick={() => setSelectedCategory('all')}
               className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                 selectedCategory === 'all'
-                  ? 'bg-brand-600 text-white shadow-xs'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  ? 'bg-[#2563EB] text-white shadow-xs'
+                  : 'bg-[#F8FAFC] text-[#475569] border border-[#E2E8F0] hover:bg-[#EAF4FF] hover:text-[#2563EB]'
               }`}
             >
               All Courses ({allCourses.length})
@@ -140,8 +140,8 @@ export default function Courses() {
                   onClick={() => setSelectedCategory(cat.slug)}
                   className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                     selectedCategory === cat.slug
-                      ? 'bg-brand-600 text-white shadow-xs'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                      ? 'bg-[#2563EB] text-white shadow-xs'
+                      : 'bg-[#F8FAFC] text-[#475569] border border-[#E2E8F0] hover:bg-[#EAF4FF] hover:text-[#2563EB]'
                   }`}
                 >
                   {cat.name} ({count})
@@ -153,15 +153,15 @@ export default function Courses() {
 
         {/* Results Summary & Clear Action */}
         <div className="flex items-center justify-between mb-6">
-          <p className="text-sm font-medium text-slate-600">
-            Showing <span className="font-bold text-slate-900">{filteredCourses.length}</span> of {allCourses.length} programs
+          <p className="text-sm font-medium text-[#475569]">
+            Showing <span className="font-bold text-[#1E3A5F]">{filteredCourses.length}</span> of {allCourses.length} programs
           </p>
 
           {hasActiveFilters && (
             <button
               type="button"
               onClick={handleResetFilters}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-brand-800 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors"
             >
               <RotateCcw size={13} />
               <span>Reset all filters</span>
@@ -177,18 +177,18 @@ export default function Courses() {
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center my-8">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 text-slate-400 mb-4">
+          <div className="rounded-2xl border border-dashed border-[#E2E8F0] bg-white p-12 text-center my-8">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#EAF4FF] text-[#2563EB] mb-4">
               <Search size={28} />
             </div>
-            <h3 className="text-lg font-bold text-slate-900">No courses found matching your criteria</h3>
-            <p className="mt-1 text-sm text-slate-500 max-w-sm mx-auto">
+            <h3 className="text-lg font-bold text-[#1E3A5F]">No courses found matching your criteria</h3>
+            <p className="mt-1 text-sm text-[#475569] max-w-sm mx-auto">
               Try adjusting your search terms, selecting "All Courses", or resetting filters.
             </p>
             <button
               type="button"
               onClick={handleResetFilters}
-              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 transition-colors"
+              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8] transition-colors"
             >
               <RotateCcw size={15} />
               <span>Reset Filters</span>

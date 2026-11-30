@@ -28,14 +28,13 @@ export default function Gallery() {
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-
         {/* Gallery Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {allImages.map((item) => (
             <div
               key={item.id}
               onClick={() => setSelectedImage(item)}
-              className="group relative aspect-4/3 overflow-hidden rounded-2xl bg-slate-100 cursor-pointer shadow-xs hover:shadow-xl transition-all"
+              className="group relative aspect-4/3 overflow-hidden rounded-2xl bg-white border border-[#E2E8F0] cursor-pointer shadow-xs hover:shadow-xl transition-all"
             >
               <img
                 src={item.image}
@@ -46,8 +45,8 @@ export default function Gallery() {
                 }}
               />
 
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5 text-white">
-                <span className="text-xs font-bold text-brand-300 flex items-center gap-1 mb-1">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1E3A5F]/90 via-[#1E3A5F]/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5 text-white">
+                <span className="text-xs font-bold text-[#60A5FA] flex items-center gap-1 mb-1">
                   <Sparkles size={13} />
                   {item.caption.replace('Placeholder: ', '')}
                 </span>
@@ -60,7 +59,6 @@ export default function Gallery() {
             </div>
           ))}
         </div>
-
       </div>
 
       {/* Lightbox Modal */}

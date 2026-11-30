@@ -92,24 +92,24 @@ export default function Contact() {
           {/* Left Column (5 cols): Contact Information & Office Details */}
           <div className="lg:col-span-5 space-y-8">
             <div>
-              <span className="text-xs font-bold text-brand-600 uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#2563EB] uppercase tracking-wider">
                 Visit or Chat
               </span>
-              <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#1E3A5F] tracking-tight">
                 Direct WhatsApp Communication
               </h2>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+              <p className="mt-2 text-sm text-[#475569] leading-relaxed">
                 Connect with our academic advisors on WhatsApp for instant replies, course syllabus PDFs, and demo class bookings.
               </p>
             </div>
 
             {/* Direct WhatsApp Hero Banner */}
-            <div className="rounded-2xl bg-emerald-600 text-white p-6 shadow-md space-y-3">
-              <div className="flex items-center gap-2 text-emerald-100 text-xs font-semibold uppercase tracking-wider">
+            <div className="rounded-2xl bg-[#1E3A5F] text-white p-6 shadow-md space-y-3">
+              <div className="flex items-center gap-2 text-[#60A5FA] text-xs font-semibold uppercase tracking-wider">
                 <Sparkles size={14} /> Official Support Channel
               </div>
               <h3 className="text-xl font-bold">Fastest Response on WhatsApp</h3>
-              <p className="text-xs text-emerald-50 leading-relaxed">
+              <p className="text-xs text-slate-300 leading-relaxed">
                 Skip waiting for email replies. Chat 1-on-1 with our admissions desk to ask questions about fees, batch timings, and placement drives.
               </p>
               <div className="pt-2">
@@ -117,9 +117,9 @@ export default function Contact() {
                   href={directChatUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-emerald-900 shadow-sm hover:bg-emerald-50 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#1D4ED8] transition-colors"
                 >
-                  <MessageCircle size={18} className="text-emerald-600" />
+                  <MessageCircle size={18} />
                   <span>Start WhatsApp Chat Now</span>
                 </a>
               </div>
@@ -127,18 +127,18 @@ export default function Contact() {
 
             {/* Contact Cards */}
             <div className="space-y-4">
-              <div className="rounded-2xl bg-white p-5 border border-slate-200 shadow-xs flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+              <div className="rounded-2xl bg-white p-5 border border-[#E2E8F0] shadow-xs flex items-start gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#2563EB]">
                   <MapPin size={22} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">Institute Address</h3>
-                  <p className="mt-1 text-xs text-slate-600 leading-relaxed">{institute.address}</p>
+                  <h3 className="text-sm font-bold text-[#1E3A5F]">Institute Address</h3>
+                  <p className="mt-1 text-xs text-[#475569] leading-relaxed">{institute.address}</p>
                   <a
                     href={institute.googleMapsLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:text-brand-800"
+                    className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
                   >
                     <span>View on Google Maps</span>
                     <ExternalLink size={12} />
@@ -146,21 +146,21 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-white p-5 border border-slate-200 shadow-xs flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+              <div className="rounded-2xl bg-white p-5 border border-[#E2E8F0] shadow-xs flex items-start gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#2563EB]">
                   <Phone size={22} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">Phone & Helpline</h3>
+                  <h3 className="text-sm font-bold text-[#1E3A5F]">Phone & Helpline</h3>
                   <div className="mt-1 space-y-0.5 text-xs">
                     <div>
-                      <a href={`tel:${institute.phone}`} className="text-slate-600 hover:text-brand-600 font-medium">
+                      <a href={`tel:${institute.phone}`} className="text-[#475569] hover:text-[#2563EB] font-medium">
                         Primary: {institute.phone}
                       </a>
                     </div>
                     {institute.alternatePhone && (
                       <div>
-                        <a href={`tel:${institute.alternatePhone}`} className="text-slate-600 hover:text-brand-600 font-medium">
+                        <a href={`tel:${institute.alternatePhone}`} className="text-[#475569] hover:text-[#2563EB] font-medium">
                           Alt: {institute.alternatePhone}
                         </a>
                       </div>
@@ -169,29 +169,28 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-white p-5 border border-slate-200 shadow-xs flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+              <div className="rounded-2xl bg-white p-5 border border-[#E2E8F0] shadow-xs flex items-start gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#2563EB]">
                   <Mail size={22} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">Email Address</h3>
-                  <p className="mt-1 text-xs text-slate-600">
-                    <a href={`mailto:${institute.email}`} className="hover:text-brand-600 font-medium">
+                  <h3 className="text-sm font-bold text-[#1E3A5F]">Email Address</h3>
+                  <p className="mt-1 text-xs text-[#475569]">
+                    <a href={`mailto:${institute.email}`} className="hover:text-[#2563EB] font-medium">
                       {institute.email}
                     </a>
                   </p>
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-white p-5 border border-slate-200 shadow-xs flex items-start gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+              <div className="rounded-2xl bg-white p-5 border border-[#E2E8F0] shadow-xs flex items-start gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#2563EB]">
                   <Clock size={22} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">Counseling & Office Hours</h3>
-                  <div className="mt-1 space-y-0.5 text-xs text-slate-600">
+                  <h3 className="text-sm font-bold text-[#1E3A5F]">Counseling & Office Hours</h3>
+                  <div className="mt-1 space-y-0.5 text-xs text-[#475569]">
                     <div>Monday – Saturday: 9:30 AM – 5:30 PM</div>
-                    <div>Sunday: Holiday</div>
                   </div>
                 </div>
               </div>
@@ -200,24 +199,24 @@ export default function Contact() {
 
           {/* Right Column (7 cols): WhatsApp Admission Enquiry Composer */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl bg-white p-8 sm:p-10 border border-slate-200 shadow-lg">
+            <div className="rounded-3xl bg-white p-8 sm:p-10 border border-[#E2E8F0] shadow-lg">
               <div className="mb-6">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF4FF] px-3 py-1 text-xs font-semibold text-[#2563EB] border border-[#BFDBFE]">
                   <MessageCircle size={13} /> Instant WhatsApp Connect
                 </span>
-                <h3 className="text-2xl font-bold text-slate-900 mt-2">Send an Enquiry via WhatsApp</h3>
-                <p className="mt-1 text-sm text-slate-600">
+                <h3 className="text-2xl font-bold text-[#1E3A5F] mt-2">Send an Enquiry via WhatsApp</h3>
+                <p className="mt-1 text-sm text-[#475569]">
                   Fill in your preferred course and batch options below. Clicking submit will automatically open WhatsApp with your details pre-formatted.
                 </p>
               </div>
 
               {submitted ? (
                 <div className="py-12 text-center space-y-4">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#EAF4FF] text-[#2563EB]">
                     <CheckCircle2 size={36} />
                   </div>
-                  <h3 className="text-2xl font-bold text-slate-900">Opening WhatsApp...</h3>
-                  <p className="text-slate-600 text-sm max-w-md mx-auto">
+                  <h3 className="text-2xl font-bold text-[#1E3A5F]">Opening WhatsApp...</h3>
+                  <p className="text-[#475569] text-sm max-w-md mx-auto">
                     Your enquiry details have been prepared for WhatsApp chat. If WhatsApp did not open automatically, click the button below:
                   </p>
                   <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -227,7 +226,7 @@ export default function Contact() {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-emerald-700"
+                      className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-[#1D4ED8]"
                     >
                       <MessageCircle size={18} />
                       <span>Continue to WhatsApp</span>
@@ -235,7 +234,7 @@ export default function Contact() {
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                      className="rounded-xl border border-[#E2E8F0] px-5 py-3 text-sm font-semibold text-[#1E3A5F] hover:bg-[#F8FAFC]"
                     >
                       New Enquiry
                     </button>
@@ -244,7 +243,7 @@ export default function Contact() {
               ) : (
                 <form onSubmit={handleWhatsAppSubmit} className="space-y-4">
                   <div>
-                    <label htmlFor="contact-name" className="block text-xs font-bold text-slate-700 uppercase tracking-wide">
+                    <label htmlFor="contact-name" className="block text-xs font-bold text-[#1E3A5F] uppercase tracking-wide">
                       Full Name *
                     </label>
                     <input
@@ -255,13 +254,13 @@ export default function Contact() {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="e.g. John Doe"
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600"
+                      className="mt-1.5 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#1E3A5F] placeholder-slate-400 focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
                     />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="contact-phone" className="block text-xs font-bold text-slate-700 uppercase tracking-wide">
+                      <label htmlFor="contact-phone" className="block text-xs font-bold text-[#1E3A5F] uppercase tracking-wide">
                         WhatsApp Number / Phone *
                       </label>
                       <input
@@ -272,12 +271,12 @@ export default function Contact() {
                         value={formData.phone}
                         onChange={handleChange}
                         placeholder="+91 98765 43210"
-                        className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600"
+                        className="mt-1.5 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#1E3A5F] placeholder-slate-400 focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="contact-email" className="block text-xs font-bold text-slate-700 uppercase tracking-wide">
+                      <label htmlFor="contact-email" className="block text-xs font-bold text-[#1E3A5F] uppercase tracking-wide">
                         Email Address (Optional)
                       </label>
                       <input
@@ -287,14 +286,14 @@ export default function Contact() {
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="john@example.com"
-                        className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600"
+                        className="mt-1.5 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#1E3A5F] placeholder-slate-400 focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="contact-course" className="block text-xs font-bold text-slate-700 uppercase tracking-wide">
+                      <label htmlFor="contact-course" className="block text-xs font-bold text-[#1E3A5F] uppercase tracking-wide">
                         Course Interested In *
                       </label>
                       <select
@@ -302,7 +301,7 @@ export default function Contact() {
                         name="course"
                         value={formData.course}
                         onChange={handleChange}
-                        className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 bg-white focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600"
+                        className="mt-1.5 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#1E3A5F] focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
                       >
                         {courses.map((course) => (
                           <option key={course.id} value={course.title}>
@@ -313,7 +312,7 @@ export default function Contact() {
                     </div>
 
                     <div>
-                      <label htmlFor="contact-mode" className="block text-xs font-bold text-slate-700 uppercase tracking-wide">
+                      <label htmlFor="contact-mode" className="block text-xs font-bold text-[#1E3A5F] uppercase tracking-wide">
                         Preferred Training Mode
                       </label>
                       <select
@@ -321,7 +320,7 @@ export default function Contact() {
                         name="mode"
                         value={formData.mode}
                         onChange={handleChange}
-                        className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 bg-white focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600"
+                        className="mt-1.5 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#1E3A5F] focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
                       >
                         <option value="">Select a mode</option>
                         <option value="Classroom">Classroom (In-Person Labs)</option>
@@ -331,7 +330,7 @@ export default function Contact() {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-timing" className="block text-xs font-bold text-slate-700 uppercase tracking-wide">
+                    <label htmlFor="contact-timing" className="block text-xs font-bold text-[#1E3A5F] uppercase tracking-wide">
                       Preferred Batch Timing
                     </label>
                     <select
@@ -339,7 +338,7 @@ export default function Contact() {
                       name="timing"
                       value={formData.timing}
                       onChange={handleChange}
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 bg-white focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600"
+                      className="mt-1.5 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#1E3A5F] focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
                     >
                       <option value="">Select a timing</option>
                       <option value="Morning (10:00 AM - 1:00 PM)">Morning (10:00 AM – 1:00 PM)</option>
@@ -348,7 +347,7 @@ export default function Contact() {
                   </div>
 
                   <div>
-                    <label htmlFor="contact-message" className="block text-xs font-bold text-slate-700 uppercase tracking-wide">
+                    <label htmlFor="contact-message" className="block text-xs font-bold text-[#1E3A5F] uppercase tracking-wide">
                       Questions / Notes (Optional)
                     </label>
                     <textarea
@@ -358,20 +357,20 @@ export default function Contact() {
                       value={formData.message}
                       onChange={handleChange}
                       placeholder="e.g. Can I attend a demo class? Are batch timings flexible?"
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:border-brand-600 focus:outline-none focus:ring-1 focus:ring-brand-600"
+                      className="mt-1.5 w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#1E3A5F] placeholder-slate-400 focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
                     />
                   </div>
 
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="w-full flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-base font-bold text-white shadow-md hover:bg-emerald-700 transition-colors"
+                      className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3.5 text-base font-bold text-white shadow-md hover:bg-[#1D4ED8] transition-colors"
                     >
                       <MessageCircle size={20} />
                       <span>Send Enquiry via WhatsApp</span>
                       <ArrowRight size={16} />
                     </button>
-                    <p className="mt-2 text-center text-xs text-slate-400">
+                    <p className="mt-2 text-center text-xs text-[#475569]">
                       ⚡ Opens directly in WhatsApp web or mobile app.
                     </p>
                   </div>

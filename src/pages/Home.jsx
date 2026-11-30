@@ -41,20 +41,20 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-100 px-3 py-1 text-xs font-semibold text-brand-700">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF4FF] px-3 py-1 text-xs font-semibold text-[#2563EB] border border-[#BFDBFE]">
                 <Sparkles size={13} /> Trending Programs
               </span>
-              <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-[#1E3A5F] tracking-tight">
                 Featured Certification Courses
               </h2>
-              <p className="mt-2 text-base text-slate-600 max-w-2xl">
+              <p className="mt-2 text-base text-[#475569] max-w-2xl">
                 Explore our most in-demand, job-ready programs designed to build high-impact technical skills.
               </p>
             </div>
 
             <Link
               to="/courses"
-              className="inline-flex items-center gap-2 font-semibold text-brand-600 hover:text-brand-700 transition-colors shrink-0"
+              className="inline-flex items-center gap-2 font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors shrink-0"
             >
               <span>Explore all courses</span>
               <ArrowRight size={16} />
@@ -70,7 +70,7 @@ export default function Home() {
           <div className="mt-12 text-center md:hidden">
             <Link
               to="/courses"
-              className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-brand-700"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#1D4ED8]"
             >
               <span>View All 10+ Courses</span>
               <ArrowRight size={16} />
@@ -87,10 +87,10 @@ export default function Home() {
 
       {/* 6. Hiring Partners Banner */}
       {partners.length > 0 && (
-        <section className="py-14 bg-white border-y border-slate-200">
+        <section className="py-14 bg-white border-y border-[#E2E8F0]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-8">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#475569]">
                 Our Students Work With Leading Companies
               </span>
             </div>
@@ -99,7 +99,7 @@ export default function Home() {
               {partners.map((partner) => {
                 const hasRealLogo = partner.logo && partner.logo !== '/images/placeholder.svg'
                 const content = (
-                  <div className="flex h-20 w-full items-center justify-center rounded-xl bg-white border border-slate-200 p-3 shadow-xs transition-all duration-200 hover:border-brand-300 hover:shadow-md group">
+                  <div className="flex h-20 w-full items-center justify-center rounded-xl bg-white border border-[#E2E8F0] p-3 shadow-xs transition-all duration-200 hover:border-[#60A5FA] hover:shadow-md group">
                     {hasRealLogo ? (
                       <img
                         src={partner.logo}
@@ -112,8 +112,8 @@ export default function Home() {
                         }}
                       />
                     ) : null}
-                    <div className={`flex items-center gap-1.5 text-slate-700 font-semibold text-xs text-center ${hasRealLogo ? 'hidden' : ''}`}>
-                      <Building2 size={16} className="text-brand-500 shrink-0" />
+                    <div className={`flex items-center gap-1.5 text-[#1E3A5F] font-semibold text-xs text-center ${hasRealLogo ? 'hidden' : ''}`}>
+                      <Building2 size={16} className="text-[#2563EB] shrink-0" />
                       <span>{partner.companyName.replace(' (placeholder)', '')}</span>
                     </div>
                   </div>
@@ -141,7 +141,7 @@ export default function Home() {
             <div className="mt-8 text-center">
               <Link
                 to="/placements"
-                className="text-xs font-semibold text-brand-600 hover:text-brand-700 inline-flex items-center gap-1"
+                className="text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] inline-flex items-center gap-1"
               >
                 <span>Learn about our placement assistance program</span>
                 <ArrowRight size={13} />
@@ -153,24 +153,24 @@ export default function Home() {
 
       {/* 7. Campus & Practical Labs Preview */}
       {galleryItems.length > 0 && (
-        <section className="py-16 sm:py-24 bg-slate-50">
+        <section className="py-16 sm:py-24 bg-[#F8FAFC]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
               <div>
-                <span className="inline-block rounded-full bg-brand-100 px-3 py-1 text-xs font-semibold text-brand-700">
+                <span className="inline-block rounded-full bg-[#EAF4FF] px-3 py-1 text-xs font-semibold text-[#2563EB] border border-[#BFDBFE]">
                   Campus & Training Environment
                 </span>
-                <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-[#1E3A5F] tracking-tight">
                   High-Tech Labs & Interactive Classrooms
                 </h2>
-                <p className="mt-2 text-base text-slate-600">
+                <p className="mt-2 text-base text-[#475569]">
                   Experience a collaborative atmosphere built specifically for focused coding and technical learning.
                 </p>
               </div>
 
               <Link
                 to="/gallery"
-                className="inline-flex items-center gap-2 font-semibold text-brand-600 hover:text-brand-700 transition-colors shrink-0"
+                className="inline-flex items-center gap-2 font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors shrink-0"
               >
                 <span>View full gallery</span>
                 <ArrowRight size={16} />
@@ -192,9 +192,9 @@ export default function Home() {
                       e.currentTarget.src = '/images/placeholder.svg'
                     }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4 text-white">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1E3A5F]/90 via-[#1E3A5F]/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4 text-white">
                     <p className="text-xs font-medium line-clamp-1">{item.caption}</p>
-                    <div className="mt-1 flex items-center gap-1 text-[11px] text-brand-300">
+                    <div className="mt-1 flex items-center gap-1 text-[11px] text-[#60A5FA]">
                       <Eye size={12} /> Click to view
                     </div>
                   </div>

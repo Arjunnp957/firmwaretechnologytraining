@@ -29,16 +29,16 @@ const testimonials = [
 
 export default function TestimonialsSection() {
   return (
-    <section className="bg-slate-50 py-16 sm:py-24 border-t border-slate-200">
+    <section className="bg-[#F8FAFC] py-16 sm:py-24 border-t border-[#E2E8F0]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto">
-          <span className="inline-block rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-semibold text-emerald-800">
+          <span className="inline-block rounded-full bg-[#EAF4FF] px-3.5 py-1 text-xs font-semibold text-[#2563EB] border border-[#BFDBFE]">
             Student Success Stories
           </span>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-[#1E3A5F] tracking-tight">
             Hear From Our Alumni
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-600">
+          <p className="mt-4 text-base sm:text-lg text-[#475569]">
             Read how learners from various backgrounds upgraded their skills and transformed their careers.
           </p>
         </div>
@@ -47,9 +47,9 @@ export default function TestimonialsSection() {
           {testimonials.map((t, idx) => (
             <div
               key={idx}
-              className="flex flex-col justify-between rounded-2xl bg-white p-7 border border-slate-200 shadow-xs hover:shadow-md transition-shadow relative"
+              className="flex flex-col justify-between rounded-2xl bg-white p-7 border border-[#E2E8F0] shadow-xs hover:shadow-md transition-shadow relative"
             >
-              <Quote size={32} className="text-brand-100 absolute top-5 right-5" />
+              <Quote size={32} className="text-[#EAF4FF] absolute top-5 right-5" />
 
               <div>
                 <div className="flex items-center gap-1 text-amber-500 mb-4">
@@ -57,22 +57,22 @@ export default function TestimonialsSection() {
                     <Star key={i} size={15} fill="currentColor" />
                   ))}
                 </div>
-                <p className="text-sm text-slate-600 leading-relaxed italic">
+                <p className="text-sm text-[#475569] leading-relaxed italic">
                   "{t.text}"
                 </p>
               </div>
 
-              <div className="mt-6 pt-5 border-t border-slate-100 flex items-center gap-3">
+              <div className="mt-6 pt-5 border-t border-[#E2E8F0] flex items-center gap-3">
                 <div
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white shadow-xs"
                   style={{ backgroundColor: t.avatarBg }}
                 >
                   {t.initials}
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-slate-900">{t.name}</h4>
-                  <div className="text-xs text-brand-700 font-medium">{t.role}</div>
-                  <div className="text-[11px] text-slate-400">Course: {t.course}</div>
+                  <h4 className="text-sm font-bold text-[#1E3A5F]">{t.name}</h4>
+                  <div className="text-xs text-[#2563EB] font-medium">{t.role}</div>
+                  <div className="text-[11px] text-[#475569]/70">Course: {t.course}</div>
                 </div>
               </div>
             </div>

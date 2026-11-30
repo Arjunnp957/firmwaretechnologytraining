@@ -48,16 +48,16 @@ const features = [
 
 export default function FeaturesSection() {
   return (
-    <section className="bg-slate-50 py-16 sm:py-24">
+    <section className="bg-[#EAF4FF] border-b border-[#E2E8F0] py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto">
-          <span className="inline-block rounded-full bg-brand-100 px-3.5 py-1 text-xs font-semibold text-brand-700">
+          <span className="inline-block rounded-full bg-white border border-[#E2E8F0] px-3.5 py-1 text-xs font-bold text-[#2563EB] shadow-xs">
             Why Choose Us
           </span>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-[#1E3A5F] tracking-tight">
             Designed for Real-World Tech Careers
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-600">
+          <p className="mt-4 text-base sm:text-lg text-[#475569]">
             We bridge the gap between academic theory and high-paying IT industry demands through rigorous, project-based training.
           </p>
         </div>
@@ -68,15 +68,15 @@ export default function FeaturesSection() {
             return (
               <div
                 key={idx}
-                className="group rounded-2xl bg-white p-7 border border-slate-200 shadow-xs hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+                className="group rounded-2xl bg-white p-7 border border-[#E2E8F0] shadow-xs hover:shadow-md transition-all duration-300 hover:-translate-y-1"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600 group-hover:bg-brand-600 group-hover:text-white transition-colors duration-300">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white transition-colors duration-300">
                   <Icon size={24} />
                 </div>
-                <h3 className="mt-5 text-lg font-bold text-slate-900 group-hover:text-brand-600 transition-colors">
+                <h3 className="mt-5 text-lg font-bold text-[#1E3A5F] group-hover:text-[#2563EB] transition-colors">
                   {feature.title}
                 </h3>
-                <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                <p className="mt-2.5 text-sm text-[#475569] leading-relaxed">
                   {feature.description}
                 </p>
               </div>
@@ -87,4 +87,3 @@ export default function FeaturesSection() {
     </section>
   )
 }
-

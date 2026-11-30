@@ -8,19 +8,19 @@ export default function CTASection() {
   )
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-r from-brand-700 via-brand-600 to-accent-600 py-16 sm:py-20 text-white">
+    <section className="relative overflow-hidden bg-[#1E3A5F] py-16 sm:py-20 text-white">
       {/* Decorative patterns */}
-      <div className="absolute top-0 right-0 -translate-y-12 translate-x-12 w-96 h-96 bg-white/10 rounded-full blur-2xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 translate-y-12 -translate-x-12 w-96 h-96 bg-accent-400/20 rounded-full blur-2xl pointer-events-none" />
+      <div className="absolute top-0 right-0 -translate-y-12 translate-x-12 w-96 h-96 bg-[#2563EB]/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-0 translate-y-12 -translate-x-12 w-96 h-96 bg-[#60A5FA]/15 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-        <span className="inline-block rounded-full bg-white/20 backdrop-blur-xs px-4 py-1 text-xs font-semibold uppercase tracking-wider text-white">
+        <span className="inline-block rounded-full bg-white/15 backdrop-blur-xs px-4 py-1 text-xs font-semibold uppercase tracking-wider text-white border border-white/20">
           Begin Your Journey
         </span>
         <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
           Ready to Accelerate Your Career in Tech?
         </h2>
-        <p className="mt-4 text-base sm:text-lg text-brand-100 max-w-2xl mx-auto">
+        <p className="mt-4 text-base sm:text-lg text-[#EAF4FF] max-w-2xl mx-auto">
           Get in touch with our tech experts directly on WhatsApp, get your course syllabus, and book a free demo session.
         </p>
 
@@ -29,7 +29,7 @@ export default function CTASection() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-7 py-3.5 text-base font-bold text-white shadow-lg hover:bg-emerald-700 transition-all hover:scale-102"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-7 py-3.5 text-base font-bold text-white shadow-lg hover:bg-[#1D4ED8] transition-all hover:scale-102"
           >
             <MessageCircle size={20} />
             <span>Connect on WhatsApp</span>
@@ -37,7 +37,7 @@ export default function CTASection() {
 
           <a
             href={`tel:${institute.phone}`}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/50 bg-white/10 px-6 py-3.5 text-base font-bold text-white hover:bg-white/20 transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/40 bg-white/10 px-6 py-3.5 text-base font-bold text-white hover:bg-white/20 transition-colors"
           >
             <Phone size={18} />
             <span>Call: {institute.phone}</span>

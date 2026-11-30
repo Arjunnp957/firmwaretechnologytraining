@@ -95,40 +95,40 @@ export default function CourseDetail() {
           {/* Left Column (8 cols): Course Details & Syllabus */}
           <div className="lg:col-span-8 space-y-12">
             {/* Overview */}
-            <section className="rounded-2xl bg-white p-7 border border-slate-200 shadow-xs">
-              <h2 className="text-2xl font-bold text-slate-900 mb-4">Course Overview</h2>
-              <p className="text-base text-slate-600 leading-relaxed">
+            <section className="rounded-2xl bg-white p-7 border border-[#E2E8F0] shadow-xs">
+              <h2 className="text-2xl font-bold text-[#1E3A5F] mb-4">Course Overview</h2>
+              <p className="text-base text-[#475569] leading-relaxed">
                 {course.description}
               </p>
 
-              <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 border-t border-slate-100">
+              <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 border-t border-[#E2E8F0]">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#2563EB]">
                     <Clock size={20} />
                   </div>
                   <div>
-                    <div className="text-xs text-slate-400">Duration</div>
-                    <div className="text-sm font-bold text-slate-900">{course.duration}</div>
+                    <div className="text-xs text-[#475569]">Duration</div>
+                    <div className="text-sm font-bold text-[#1E3A5F]">{course.duration}</div>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#2563EB]">
                     <BarChart2 size={20} />
                   </div>
                   <div>
-                    <div className="text-xs text-slate-400">Skill Level</div>
-                    <div className="text-sm font-bold text-slate-900 capitalize">{course.level}</div>
+                    <div className="text-xs text-[#475569]">Skill Level</div>
+                    <div className="text-sm font-bold text-[#1E3A5F] capitalize">{course.level}</div>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#2563EB]">
                     <Layers size={20} />
                   </div>
                   <div>
-                    <div className="text-xs text-slate-400">Format</div>
-                    <div className="text-sm font-bold text-slate-900">80% Practical Labs</div>
+                    <div className="text-xs text-[#475569]">Format</div>
+                    <div className="text-sm font-bold text-[#1E3A5F]">80% Practical Labs</div>
                   </div>
                 </div>
               </div>
@@ -136,18 +136,18 @@ export default function CourseDetail() {
 
             {/* Technologies Covered */}
             {course.technologies && course.technologies.length > 0 && (
-              <section className="rounded-2xl bg-white p-7 border border-slate-200 shadow-xs">
-                <h2 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-                  <Sparkles size={20} className="text-brand-600" />
+              <section className="rounded-2xl bg-white p-7 border border-[#E2E8F0] shadow-xs">
+                <h2 className="text-xl font-bold text-[#1E3A5F] mb-4 flex items-center gap-2">
+                  <Sparkles size={20} className="text-[#2563EB]" />
                   <span>Technologies & Tools Covered</span>
                 </h2>
                 <div className="flex flex-wrap gap-2.5">
                   {course.technologies.map((tech, idx) => (
                     <span
                       key={idx}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 hover:bg-brand-50 hover:text-brand-700 px-4 py-2 text-sm font-semibold text-slate-800 transition-colors border border-slate-200/80"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#F8FAFC] hover:bg-[#EAF4FF] hover:text-[#2563EB] px-4 py-2 text-sm font-semibold text-[#1E3A5F] transition-colors border border-[#E2E8F0]"
                     >
-                      <CheckCircle size={14} className="text-brand-600" />
+                      <CheckCircle size={14} className="text-[#2563EB]" />
                       {tech}
                     </span>
                   ))}
@@ -157,18 +157,18 @@ export default function CourseDetail() {
 
             {/* Syllabus Modules Accordion */}
             {course.syllabus && course.syllabus.length > 0 && (
-              <section className="rounded-2xl bg-white p-7 border border-slate-200 shadow-xs">
+              <section className="rounded-2xl bg-white p-7 border border-[#E2E8F0] shadow-xs">
                 <div className="flex items-center justify-between mb-6">
                   <div>
-                    <h2 className="text-2xl font-bold text-slate-900">Curriculum & Syllabus</h2>
-                    <p className="text-xs text-slate-500 mt-1">
+                    <h2 className="text-2xl font-bold text-[#1E3A5F]">Curriculum & Syllabus</h2>
+                    <p className="text-xs text-[#475569] mt-1">
                       {course.syllabus.length} comprehensive hands-on learning modules
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={toggleAllModules}
-                    className="text-xs font-semibold text-brand-600 hover:text-brand-800"
+                    className="text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
                   >
                     {openModules.length === course.syllabus.length
                       ? 'Collapse All'
@@ -182,16 +182,16 @@ export default function CourseDetail() {
                     return (
                       <div
                         key={idx}
-                        className="rounded-xl border border-slate-200 overflow-hidden transition-colors"
+                        className="rounded-xl border border-[#E2E8F0] overflow-hidden transition-colors"
                       >
                         <button
                           type="button"
                           onClick={() => toggleModule(idx)}
-                          className="w-full flex items-center justify-between p-4 text-left font-bold text-slate-900 hover:bg-slate-50 transition-colors"
+                          className="w-full flex items-center justify-between p-4 text-left font-bold text-[#1E3A5F] hover:bg-[#F8FAFC] transition-colors"
                           aria-expanded={isOpen}
                         >
                           <div className="flex items-center gap-3">
-                            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-50 text-xs font-extrabold text-brand-700">
+                            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF4FF] text-xs font-extrabold text-[#2563EB]">
                               {idx + 1}
                             </span>
                             <span className="text-base">{mod.moduleTitle}</span>
@@ -199,12 +199,12 @@ export default function CourseDetail() {
                           <ChevronDown
                             size={18}
                             className={`shrink-0 text-slate-400 transition-transform duration-200 ${
-                              isOpen ? 'rotate-180 text-brand-600' : ''
+                              isOpen ? 'rotate-180 text-[#2563EB]' : ''
                             }`}
                           />
                         </button>
                         {isOpen && (
-                          <div className="p-4 pt-1 text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/50">
+                          <div className="p-4 pt-1 text-sm text-[#475569] leading-relaxed border-t border-[#E2E8F0] bg-[#F8FAFC]/50">
                             {mod.moduleDescription}
                           </div>
                         )}
@@ -217,12 +217,12 @@ export default function CourseDetail() {
 
             {/* Practical Projects */}
             {course.projects && course.projects.length > 0 && (
-              <section className="rounded-2xl bg-white p-7 border border-slate-200 shadow-xs">
-                <h2 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
-                  <FolderGit2 size={20} className="text-brand-600" />
+              <section className="rounded-2xl bg-white p-7 border border-[#E2E8F0] shadow-xs">
+                <h2 className="text-xl font-bold text-[#1E3A5F] mb-2 flex items-center gap-2">
+                  <FolderGit2 size={20} className="text-[#2563EB]" />
                   <span>Real-World Capstone Projects</span>
                 </h2>
-                <p className="text-sm text-slate-600 mb-5">
+                <p className="text-sm text-[#475569] mb-5">
                   Build complete portfolio projects that prove your competence to hiring managers.
                 </p>
 
@@ -230,14 +230,14 @@ export default function CourseDetail() {
                   {course.projects.map((project, idx) => (
                     <div
                       key={idx}
-                      className="rounded-xl bg-slate-50 p-4 border border-slate-200 flex items-start gap-3"
+                      className="rounded-xl bg-[#F8FAFC] p-4 border border-[#E2E8F0] flex items-start gap-3"
                     >
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 mt-0.5">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EAF4FF] text-[#2563EB] mt-0.5">
                         <CheckCircle size={16} />
                       </div>
                       <div>
-                        <h4 className="text-sm font-bold text-slate-900">{project}</h4>
-                        <p className="text-xs text-slate-500 mt-0.5">
+                        <h4 className="text-sm font-bold text-[#1E3A5F]">{project}</h4>
+                        <p className="text-xs text-[#475569] mt-0.5">
                           Production-grade architecture with real-world deployment
                         </p>
                       </div>
@@ -249,12 +249,12 @@ export default function CourseDetail() {
 
             {/* Career Opportunities */}
             {course.careerOpportunities && course.careerOpportunities.length > 0 && (
-              <section className="rounded-2xl bg-white p-7 border border-slate-200 shadow-xs">
-                <h2 className="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
-                  <Briefcase size={20} className="text-brand-600" />
+              <section className="rounded-2xl bg-white p-7 border border-[#E2E8F0] shadow-xs">
+                <h2 className="text-xl font-bold text-[#1E3A5F] mb-2 flex items-center gap-2">
+                  <Briefcase size={20} className="text-[#2563EB]" />
                   <span>Target Career Opportunities</span>
                 </h2>
-                <p className="text-sm text-slate-600 mb-5">
+                <p className="text-sm text-[#475569] mb-5">
                   Job roles and professional profiles this course equips you to target upon graduation:
                 </p>
 
@@ -262,9 +262,9 @@ export default function CourseDetail() {
                   {course.careerOpportunities.map((role, idx) => (
                     <span
                       key={idx}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-brand-50 px-3.5 py-1.5 text-xs font-semibold text-brand-800 border border-brand-100"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#EAF4FF] px-3.5 py-1.5 text-xs font-semibold text-[#1E3A5F] border border-[#BFDBFE]"
                     >
-                      <Award size={14} className="text-brand-600" />
+                      <Award size={14} className="text-[#2563EB]" />
                       {role}
                     </span>
                   ))}
@@ -277,38 +277,38 @@ export default function CourseDetail() {
           <div className="lg:col-span-4">
             <div className="sticky top-28 space-y-6">
               {/* Summary Enrollment Card */}
-              <div className="rounded-2xl bg-white p-6 border border-slate-200 shadow-md">
+              <div className="rounded-2xl bg-white p-6 border border-[#E2E8F0] shadow-md">
                 <div className="mb-4">
-                  <span className="text-xs font-bold uppercase tracking-wider text-brand-600">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
                     Course Snapshot
                   </span>
-                  <h3 className="text-xl font-bold text-slate-900 mt-1">{course.title}</h3>
+                  <h3 className="text-xl font-bold text-[#1E3A5F] mt-1">{course.title}</h3>
                 </div>
 
-                <div className="space-y-3.5 py-4 border-y border-slate-100 text-xs">
+                <div className="space-y-3.5 py-4 border-y border-[#E2E8F0] text-xs">
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-500">Duration:</span>
-                    <span className="font-semibold text-slate-900">{course.duration}</span>
+                    <span className="text-[#475569]">Duration:</span>
+                    <span className="font-semibold text-[#1E3A5F]">{course.duration}</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-500">Skill Level:</span>
-                    <span className="font-semibold text-slate-900 capitalize">{course.level}</span>
+                    <span className="text-[#475569]">Skill Level:</span>
+                    <span className="font-semibold text-[#1E3A5F] capitalize">{course.level}</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-500">Training Modes:</span>
-                    <span className="font-semibold text-slate-900">Classroom & Online</span>
+                    <span className="text-[#475569]">Training Modes:</span>
+                    <span className="font-semibold text-[#1E3A5F]">Classroom & Online</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-500">Hands-on Labs:</span>
-                    <span className="font-semibold text-emerald-600">80% Practical</span>
+                    <span className="text-[#475569]">Hands-on Labs:</span>
+                    <span className="font-semibold text-[#2563EB]">80% Practical</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-500">Placement Support:</span>
-                    <span className="font-semibold text-emerald-600">Included</span>
+                    <span className="text-[#475569]">Placement Support:</span>
+                    <span className="font-semibold text-[#2563EB]">Included</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-500">Certificate:</span>
-                    <span className="font-semibold text-slate-900">Industry Recognized</span>
+                    <span className="text-[#475569]">Certificate:</span>
+                    <span className="font-semibold text-[#1E3A5F]">Industry Recognized</span>
                   </div>
                 </div>
 
@@ -319,7 +319,7 @@ export default function CourseDetail() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3.5 text-sm font-bold text-white shadow-md hover:bg-emerald-700 transition-colors"
+                    className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-4 py-3.5 text-sm font-bold text-white shadow-md hover:bg-[#1D4ED8] transition-colors"
                   >
                     <MessageCircle size={18} />
                     <span>Enquire on WhatsApp</span>
@@ -331,21 +331,21 @@ export default function CourseDetail() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 rounded-xl border-2 border-emerald-600 bg-emerald-50/50 px-4 py-2.5 text-xs font-bold text-emerald-800 hover:bg-emerald-600 hover:text-white transition-colors"
+                    className="w-full flex items-center justify-center gap-2 rounded-xl border border-[#2563EB] bg-[#EAF4FF] px-4 py-2.5 text-xs font-bold text-[#2563EB] hover:bg-[#2563EB] hover:text-white transition-colors"
                   >
                     <MessageCircle size={16} />
                     <span>Book Free Demo on WhatsApp</span>
                   </a>
                 </div>
 
-                <div className="mt-6 pt-5 border-t border-slate-100 text-center">
-                  <p className="text-xs text-slate-500">
+                <div className="mt-6 pt-5 border-t border-[#E2E8F0] text-center">
+                  <p className="text-xs text-[#475569]">
                     Have questions about syllabus or batches?
                   </p>
                   <div className="mt-3 flex items-center justify-center gap-4">
                     <a
                       href={`tel:${institute.phone}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-brand-800"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
                     >
                       <Phone size={13} /> Call Us
                     </a>
@@ -356,7 +356,7 @@ export default function CourseDetail() {
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 hover:text-emerald-700"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
                     >
                       <MessageCircle size={13} /> WhatsApp
                     </a>
@@ -369,8 +369,8 @@ export default function CourseDetail() {
 
         {/* Related Courses Section */}
         {relatedCourses.length > 0 && (
-          <div className="mt-20 pt-12 border-t border-slate-200">
-            <h2 className="text-2xl font-bold text-slate-900 mb-6">
+          <div className="mt-20 pt-12 border-t border-[#E2E8F0]">
+            <h2 className="text-2xl font-bold text-[#1E3A5F] mb-6">
               Related Courses in {categoryName}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

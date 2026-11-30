@@ -30,16 +30,16 @@ const steps = [
 
 export default function LearningPathSection() {
   return (
-    <section className="bg-white py-16 sm:py-24 border-t border-slate-100">
+    <section className="bg-white py-16 sm:py-24 border-t border-[#E2E8F0]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto">
-          <span className="inline-block rounded-full bg-accent-100 px-3.5 py-1 text-xs font-semibold text-accent-700">
+          <span className="inline-block rounded-full bg-[#EAF4FF] px-3.5 py-1 text-xs font-semibold text-[#2563EB] border border-[#BFDBFE]">
             Proven Methodology
           </span>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-[#1E3A5F] tracking-tight">
             Your 4-Step Career Pathway
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-600">
+          <p className="mt-4 text-base sm:text-lg text-[#475569]">
             A structured, result-driven training path crafted to transform beginners into confident, job-ready technology professionals.
           </p>
         </div>
@@ -48,22 +48,22 @@ export default function LearningPathSection() {
           {steps.map((item, idx) => (
             <div
               key={idx}
-              className="relative rounded-2xl bg-slate-50 p-6 border border-slate-200 flex flex-col justify-between"
+              className="relative rounded-2xl bg-[#F8FAFC] p-6 border border-[#E2E8F0] flex flex-col justify-between hover:shadow-md transition-shadow"
             >
               <div>
-                <span className="text-3xl font-black text-brand-300">
+                <span className="text-3xl font-black text-[#60A5FA]">
                   {item.step}
                 </span>
-                <h3 className="mt-3 text-lg font-bold text-slate-900">
+                <h3 className="mt-3 text-lg font-bold text-[#1E3A5F]">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-xs text-slate-600 leading-relaxed">
+                <p className="mt-2 text-xs text-[#475569] leading-relaxed">
                   {item.description}
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-slate-200 flex items-center gap-1.5 text-xs font-semibold text-brand-700">
-                <CheckCircle2 size={14} className="text-emerald-600" />
+              <div className="mt-6 pt-4 border-t border-[#E2E8F0] flex items-center gap-1.5 text-xs font-semibold text-[#2563EB]">
+                <CheckCircle2 size={14} className="text-[#2563EB]" />
                 <span>Verified Milestones</span>
               </div>
             </div>
@@ -73,7 +73,7 @@ export default function LearningPathSection() {
         <div className="mt-12 text-center">
           <Link
             to="/courses"
-            className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-brand-700 transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#1D4ED8] transition-colors"
           >
             <span>Explore All Training Courses</span>
             <ArrowRight size={16} />

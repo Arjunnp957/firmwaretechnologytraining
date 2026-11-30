@@ -68,13 +68,13 @@ export default function Placements() {
       {/* Placement Preparation Roadmap */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="text-xs font-bold text-brand-600 uppercase tracking-wider">
+          <span className="text-xs font-bold text-[#2563EB] uppercase tracking-wider">
             Placement Process
           </span>
-          <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#1E3A5F] tracking-tight">
             How Our Placement Cell Prepares You
           </h2>
-          <p className="mt-3 text-base text-slate-600">
+          <p className="mt-3 text-base text-[#475569]">
             A battle-tested 4-stage career assistance framework to ensure every student walks into job interviews fully prepared.
           </p>
         </div>
@@ -85,25 +85,25 @@ export default function Placements() {
             return (
               <div
                 key={idx}
-                className="rounded-2xl bg-white p-6 border border-slate-200 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between"
+                className="rounded-2xl bg-white p-6 border border-[#E2E8F0] shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#2563EB]">
                       <Icon size={22} />
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-brand-600 bg-brand-50 px-2.5 py-1 rounded-md">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB] bg-[#EAF4FF] px-2.5 py-1 rounded-md">
                       {item.step}
                     </span>
                   </div>
-                  <h3 className="text-base font-bold text-slate-900">{item.title}</h3>
-                  <p className="mt-2 text-xs text-slate-600 leading-relaxed">
+                  <h3 className="text-base font-bold text-[#1E3A5F]">{item.title}</h3>
+                  <p className="mt-2 text-xs text-[#475569] leading-relaxed">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-1.5 text-xs text-emerald-600 font-semibold">
-                  <CheckCircle2 size={14} /> Guided by Placement Mentors
+                <div className="mt-6 pt-4 border-t border-[#E2E8F0] flex items-center gap-1.5 text-xs text-[#2563EB] font-semibold">
+                  <CheckCircle2 size={14} className="text-[#2563EB]" /> Guided by Placement Mentors
                 </div>
               </div>
             )
@@ -113,16 +113,16 @@ export default function Placements() {
 
       {/* Hiring Partners Section */}
       {partners.length > 0 && (
-        <div className="bg-slate-50 py-16 border-y border-slate-200">
+        <div className="bg-[#F8FAFC] py-16 border-y border-[#E2E8F0]">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="text-xs font-bold text-brand-600 uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#2563EB] uppercase tracking-wider">
                 Our Network
               </span>
-              <h2 className="mt-2 text-3xl font-extrabold text-slate-900 tracking-tight">
+              <h2 className="mt-2 text-3xl font-extrabold text-[#1E3A5F] tracking-tight">
                 Hiring Partners & Recruiters
               </h2>
-              <p className="mt-3 text-sm text-slate-600">
+              <p className="mt-3 text-sm text-[#475569]">
                 Companies where our certified students and alumni find lucrative technical roles.
               </p>
             </div>
@@ -131,7 +131,7 @@ export default function Placements() {
               {partners.map((partner) => {
                 const hasRealLogo = partner.logo && partner.logo !== '/images/placeholder.svg'
                 const content = (
-                  <div className="flex h-24 w-full flex-col items-center justify-center rounded-2xl bg-white border border-slate-200 p-4 shadow-xs hover:border-brand-300 hover:shadow-md transition-all text-center group">
+                  <div className="flex h-24 w-full flex-col items-center justify-center rounded-2xl bg-white border border-[#E2E8F0] p-4 shadow-xs hover:border-[#60A5FA] hover:shadow-md transition-all text-center group">
                     {hasRealLogo ? (
                       <img
                         src={partner.logo}
@@ -145,8 +145,8 @@ export default function Placements() {
                       />
                     ) : null}
                     <div className={`flex flex-col items-center ${hasRealLogo ? 'hidden' : ''}`}>
-                      <Building2 size={24} className="text-brand-500 mb-1" />
-                      <span className="text-xs font-bold text-slate-800 line-clamp-1">
+                      <Building2 size={24} className="text-[#2563EB] mb-1" />
+                      <span className="text-xs font-bold text-[#1E3A5F] line-clamp-1">
                         {partner.companyName.replace(' (placeholder)', '')}
                       </span>
                     </div>
@@ -179,13 +179,13 @@ export default function Placements() {
       {achievements.length > 0 && (
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold text-brand-600 uppercase tracking-wider">
+            <span className="text-xs font-bold text-[#2563EB] uppercase tracking-wider">
               Recent Placements
             </span>
-            <h2 className="mt-2 text-3xl font-extrabold text-slate-900 tracking-tight">
+            <h2 className="mt-2 text-3xl font-extrabold text-[#1E3A5F] tracking-tight">
               Student Career Transformations
             </h2>
-            <p className="mt-3 text-sm text-slate-600">
+            <p className="mt-3 text-sm text-[#475569]">
               Celebrating our students who transitioned into professional developer and analyst positions.
             </p>
           </div>
@@ -196,14 +196,14 @@ export default function Placements() {
               return (
                 <div
                   key={item.id}
-                  className="rounded-2xl bg-white p-6 border border-slate-200 shadow-xs hover:shadow-md transition-all flex items-center gap-4 group"
+                  className="rounded-2xl bg-white p-6 border border-[#E2E8F0] shadow-xs hover:shadow-md transition-all flex items-center gap-4 group"
                 >
                   <div className="relative h-16 w-16 shrink-0">
                     {hasRealImage ? (
                       <img
                         src={item.image}
                         alt={item.studentName || 'Placed student'}
-                        className="h-16 w-16 rounded-full object-cover border-2 border-brand-500 shadow-sm"
+                        className="h-16 w-16 rounded-full object-cover border-2 border-[#2563EB] shadow-sm"
                         onError={(e) => {
                           e.currentTarget.style.display = 'none'
                           const fallback = e.currentTarget.nextElementSibling
@@ -212,7 +212,7 @@ export default function Placements() {
                       />
                     ) : null}
                     <div
-                      className={`flex h-16 w-16 items-center justify-center rounded-full bg-brand-100 text-brand-700 font-bold ${
+                      className={`flex h-16 w-16 items-center justify-center rounded-full bg-[#EAF4FF] text-[#2563EB] font-bold ${
                         hasRealImage ? 'hidden' : ''
                       }`}
                     >
@@ -222,15 +222,15 @@ export default function Placements() {
 
                   <div>
                     {item.studentName ? (
-                      <h4 className="text-base font-bold text-slate-900 group-hover:text-brand-600 transition-colors">
+                      <h4 className="text-base font-bold text-[#1E3A5F] group-hover:text-[#2563EB] transition-colors">
                         {item.studentName}
                       </h4>
                     ) : (
-                      <h4 className="text-base font-bold text-slate-900">Alumni Placement</h4>
+                      <h4 className="text-base font-bold text-[#1E3A5F]">Alumni Placement</h4>
                     )}
-                    <div className="text-xs font-semibold text-brand-600 mt-0.5">{item.jobRole}</div>
-                    <div className="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
-                      <span className="font-medium text-slate-700">{item.companyName}</span>
+                    <div className="text-xs font-semibold text-[#2563EB] mt-0.5">{item.jobRole}</div>
+                    <div className="text-xs text-[#475569] mt-1 flex items-center gap-1.5">
+                      <span className="font-medium text-[#1E3A5F]">{item.companyName}</span>
                       <span>•</span>
                       <span>{item.year}</span>
                     </div>
@@ -244,15 +244,15 @@ export default function Placements() {
 
       {/* For Employers / Corporate Partnership Box */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-        <div className="rounded-3xl bg-slate-900 text-white p-8 sm:p-12 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="rounded-3xl bg-[#EAF4FF] text-[#1E3A5F] p-8 sm:p-12 border border-[#BFDBFE] shadow-sm flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full bg-brand-500/20 px-3 py-1 text-xs font-semibold text-brand-300">
-              <Handshake size={14} /> Corporate Hiring
+            <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#2563EB] border border-[#BFDBFE]">
+              <Handshake size={14} className="text-[#2563EB]" /> Corporate Hiring
             </div>
-            <h3 className="text-2xl sm:text-3xl font-bold text-white">
+            <h3 className="text-2xl sm:text-3xl font-bold text-[#1E3A5F]">
               Are You an Employer Looking to Hire Skilled Tech Talent?
             </h3>
-            <p className="text-sm text-slate-300 leading-relaxed">
+            <p className="text-sm text-[#475569] leading-relaxed">
               We train students in full-stack engineering, Python, data analytics, and cloud platforms with rigorous hands-on testing. Partner with our placement cell for zero-cost campus hiring drives and immediate job-ready candidates.
             </p>
           </div>
@@ -263,7 +263,7 @@ export default function Placements() {
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white shadow-md hover:bg-emerald-700 transition-colors"
+            className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3.5 text-sm font-bold text-white shadow-md hover:bg-[#1D4ED8] transition-colors"
           >
             <MessageCircle size={18} />
             <span>Connect on WhatsApp to Hire</span>
