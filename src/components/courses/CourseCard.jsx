@@ -1,151 +1,130 @@
-import { useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { Clock, BarChart2, FolderGit2, ArrowRight, MessageCircle } from 'lucide-react'
 import { getCategoryName } from '../../utils/courseHelpers'
 import { getWhatsAppUrl } from '../../utils/whatsapp'
+import usePointerInteraction from '../../hooks/usePointerInteraction'
 
 export default function CourseCard({ course }) {
-  const cardRef = useRef(null)
-  const [tilt, setTilt] = useState({ x: 0, y: 0, glareX: 50, glareY: 50 })
-  const [isHovered, setIsHovered] = useState(false)
-
+  const { ref, canInteract, handlers } = usePointerInteraction({ maxTilt: 2.5 })
   const categoryName = getCategoryName(course.category)
   const courseWhatsAppUrl = getWhatsAppUrl(
     `Hello! I am interested in the "${course.title}" course. Please share the syllabus, fees, and upcoming batch schedule.`
   )
 
-  const handleMouseMove = (e) => {
-    if (!cardRef.current) return
-    const rect = cardRef.current.getBoundingClientRect()
-    const x = e.clientX - rect.left
-    const y = e.clientY - rect.top
-    const centerX = rect.width / 2
-    const centerY = rect.height / 2
-
-    // Max tilt angle 6 degrees for smooth, subtle 3D response
-    const rotateX = ((y - centerY) / centerY) * -6
-    const rotateY = ((x - centerX) / centerX) * 6
-
-    setTilt({
-      x: rotateX,
-      y: rotateY,
-      glareX: (x / rect.width) * 100,
-      glareY: (y / rect.height) * 100,
-    })
-  }
-
-  const handleMouseEnter = () => setIsHovered(true)
-
-  const handleMouseLeave = () => {
-    setIsHovered(false)
-    setTilt({ x: 0, y: 0, glareX: 50, glareY: 50 })
-  }
-
   return (
-    <div
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        transform: isHovered
-          ? `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale3d(1.02, 1.02, 1.02)`
-          : 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)',
-        transition: isHovered
-          ? 'transform 0.1s ease-out'
-          : 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease-out',
-        transformStyle: 'preserve-3d',
-      }}
-      className="group relative flex flex-col overflow-hidden rounded-2xl bg-white border border-[#E2E8F0] shadow-xs hover:shadow-xl will-change-transform"
+    <article
+      ref={ref}
+      {...handlers}
+      style={
+        canInteract
+          ? {
+              transform:
+                'perspective(1200px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(calc(var(--hover-active, 0) * -3px))',
+              transition:
+                'transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, border-color 200ms ease',
+            }
+          : undefined
+      }
+      className="surface-card group relative flex h-full flex-col overflow-hidden transition-[box-shadow,border-color] duration-200 hover:border-border-strong hover:shadow-[var(--shadow-card-hover)]"
     >
-      {/* 3D Dynamic Light Glare Reflection */}
-      {isHovered && (
+      {/* Soft Cursor-Following Spotlight (fine-pointer hover only) */}
+      {canInteract && (
         <div
-          className="pointer-events-none absolute inset-0 z-30 transition-opacity duration-300"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-200"
           style={{
-            background: `radial-gradient(circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 65%)`,
+            opacity: 'var(--hover-active, 0)',
+            background:
+              'radial-gradient(340px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgb(37 99 235 / 0.07), transparent 65%)',
           }}
         />
       )}
 
-      {/* Thumbnail & Badges */}
-      <div className="relative aspect-video w-full overflow-hidden bg-[#F8FAFC]">
+      {/* Thumbnail */}
+      <Link
+        to={`/courses/${course.slug}`}
+        className="relative z-20 aspect-video w-full overflow-hidden bg-canvas block"
+        aria-label={`View ${course.title} course details`}
+      >
         <img
           src={course.thumbnail}
           alt={course.title}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          loading="lazy"
+          className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none"
           onError={(e) => {
             e.currentTarget.src = '/images/placeholder.svg'
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1E3A5F]/70 via-transparent to-transparent opacity-80" />
-
-        {/* Category Pill */}
         <div className="absolute top-3 left-3">
-          <span className="inline-block rounded-lg bg-[#2563EB] px-2.5 py-1 text-xs font-semibold text-white shadow-xs">
+          <span className="inline-block rounded-lg bg-surface/95 backdrop-blur-xs px-2.5 py-1 text-xs font-semibold text-ink border border-border/80 shadow-xs">
             {categoryName}
           </span>
         </div>
+      </Link>
 
-        {/* Level Pill */}
-        <div className="absolute top-3 right-3">
-          <span className="inline-flex items-center gap-1 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-semibold text-[#1E3A5F] capitalize shadow-xs">
-            <BarChart2 size={12} className="text-[#2563EB]" />
-            {course.level}
+      {/* Card Body */}
+      <div className="relative z-20 flex flex-1 flex-col p-6">
+        {/* Scannable Meta Row */}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium text-secondary">
+          <span className="inline-flex items-center gap-1.5">
+            <Clock size={14} className="text-primary shrink-0" aria-hidden="true" />
+            <span>{course.duration}</span>
           </span>
+          <span className="inline-flex items-center gap-1.5 capitalize">
+            <BarChart2 size={14} className="text-primary shrink-0" aria-hidden="true" />
+            <span>{course.level}</span>
+          </span>
+          {course.projects && course.projects.length > 0 && (
+            <span className="inline-flex items-center gap-1.5">
+              <FolderGit2 size={14} className="text-primary shrink-0" aria-hidden="true" />
+              <span>{course.projects.length} Projects</span>
+            </span>
+          )}
         </div>
 
-        {/* Duration indicator at bottom of thumbnail */}
-        <div className="absolute bottom-3 left-3 text-white text-xs font-medium flex items-center gap-1.5 drop-shadow-md">
-          <Clock size={14} className="text-[#60A5FA]" />
-          <span>{course.duration}</span>
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-lg font-bold text-[#1E3A5F] group-hover:text-[#2563EB] transition-colors line-clamp-1">
-          <Link to={`/courses/${course.slug}`}>{course.title}</Link>
+        {/* Title */}
+        <h3 className="mt-3 text-lg font-bold text-ink leading-snug line-clamp-1 group-hover:text-primary transition-colors">
+          <Link to={`/courses/${course.slug}`} className="rounded-sm">
+            {course.title}
+          </Link>
         </h3>
 
-        <p className="mt-2 text-xs text-[#475569] line-clamp-2 leading-relaxed">
+        {/* Description */}
+        <p className="mt-2 text-sm text-secondary line-clamp-2 leading-relaxed">
           {course.shortDescription}
         </p>
 
-        {/* Key Technologies Tags */}
+        {/* Key Technologies */}
         {course.technologies && course.technologies.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-1.5">
-            {course.technologies.slice(0, 4).map((tech, i) => (
+            {course.technologies.slice(0, 3).map((tech, i) => (
               <span
                 key={i}
-                className="inline-block rounded-md bg-[#F8FAFC] border border-[#E2E8F0] px-2 py-0.5 text-[11px] font-medium text-[#475569]"
+                className="inline-block rounded-md bg-canvas border border-border px-2 py-0.5 text-xs font-medium text-secondary"
               >
                 {tech}
               </span>
             ))}
-            {course.technologies.length > 4 && (
-              <span className="inline-block rounded-md bg-[#F8FAFC] border border-[#E2E8F0] px-1.5 py-0.5 text-[11px] font-medium text-[#475569]/70">
-                +{course.technologies.length - 4}
+            {course.technologies.length > 3 && (
+              <span className="inline-block rounded-md bg-canvas border border-border px-2 py-0.5 text-xs font-medium text-muted">
+                +{course.technologies.length - 3}
               </span>
             )}
           </div>
         )}
 
-        {/* Projects highlight */}
-        {course.projects && course.projects.length > 0 && (
-          <div className="mt-3 flex items-center gap-1.5 text-xs text-[#475569]">
-            <FolderGit2 size={14} className="text-[#2563EB] shrink-0" />
-            <span>{course.projects.length} Practical Capstone Projects</span>
-          </div>
-        )}
-
-        <div className="mt-auto pt-5 border-t border-[#E2E8F0] flex items-center gap-2">
+        {/* Footer Actions */}
+        <div className="mt-auto pt-5 border-t border-border flex items-center gap-2.5">
           <Link
             to={`/courses/${course.slug}`}
-            className="flex-1 flex items-center justify-center gap-1.5 rounded-xl bg-[#EAF4FF] px-3.5 py-2.5 text-xs font-semibold text-[#2563EB] hover:bg-[#d8ebff] transition-colors"
+            className="btn btn-primary btn-sm flex-1 group/cta"
           >
             <span>Course Details</span>
-            <ArrowRight size={14} />
+            <ArrowRight
+              size={14}
+              aria-hidden="true"
+              className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover/cta:translate-x-1 motion-reduce:transform-none"
+            />
           </Link>
 
           <a
@@ -153,13 +132,13 @@ export default function CourseCard({ course }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Enquire about ${course.title} on WhatsApp`}
-            className="flex items-center justify-center gap-1.5 rounded-xl bg-[#2563EB] px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-[#1D4ED8] transition-colors"
+            className="btn btn-secondary btn-sm text-whatsapp hover:border-whatsapp/40 hover:bg-whatsapp-soft"
           >
-            <MessageCircle size={14} />
-            <span>WhatsApp</span>
+            <MessageCircle size={15} aria-hidden="true" />
+            <span>Enquire</span>
           </a>
         </div>
       </div>
-    </div>
+    </article>
   )
 }

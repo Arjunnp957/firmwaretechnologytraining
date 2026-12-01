@@ -13,10 +13,14 @@ const NotFound = lazy(() => import('./pages/NotFound'))
 
 function PageLoader() {
   return (
-    <div className="flex min-h-[60vh] items-center justify-center">
+    <div className="flex min-h-[60vh] items-center justify-center bg-canvas">
       <div className="flex flex-col items-center gap-3">
-        <div className="h-9 w-9 animate-spin rounded-full border-3 border-brand-200 border-t-brand-600" />
-        <span className="text-xs font-medium text-slate-500">Loading...</span>
+        <div
+          className="h-9 w-9 animate-spin rounded-full border-3 border-border border-t-primary"
+          role="status"
+          aria-label="Loading page"
+        />
+        <span className="text-xs font-medium text-muted">Loading...</span>
       </div>
     </div>
   )

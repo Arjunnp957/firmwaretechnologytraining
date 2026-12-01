@@ -29,7 +29,7 @@ const institute = {
   mission:
     'Our mission is to deliver structured, hands-on training that bridges theory and real-world execution so learners can step into technical roles with confidence. We back every cohort with guided practice, current industry tools, and supportive mentorship that keeps pace with shifting tech demands.',
   // PLACEHOLDER: replace with the real address
-  address: 'Prabath Annex, Fort road , Kannur, Kerala,',
+  address: 'Prabath Annex, Fort road, Kannur, Kerala',
 
   // PLACEHOLDER: replace with real numbers
   phone: '+91 9400884116',

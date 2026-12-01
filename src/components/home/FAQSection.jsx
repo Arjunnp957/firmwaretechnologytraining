@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 
 const faqs = [
@@ -36,53 +37,67 @@ const faqs = [
 
 export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState(0)
+  const shouldReduceMotion = useReducedMotion()
 
   const toggle = (idx) => {
-    setOpenIndex(openIndex === idx ? -1 : idx)
+    setOpenIndex((prev) => (prev === idx ? -1 : idx))
   }
 
   return (
-    <section className="bg-white py-16 sm:py-24">
+    <section className="bg-canvas py-16 sm:py-24">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
-          <span className="inline-block rounded-full bg-[#EAF4FF] px-3.5 py-1 text-xs font-semibold text-[#2563EB] border border-[#BFDBFE]">
-            Got Questions?
-          </span>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-[#1E3A5F] tracking-tight">
-            Frequently Asked Questions
+        <div className="text-center max-w-2xl mx-auto">
+          <span className="eyebrow">Frequently Asked</span>
+          <h2 className="mt-2.5 text-3xl sm:text-4xl font-bold text-ink tracking-tight">
+            Common Questions About Admissions & Training
           </h2>
-          <p className="mt-3 text-base text-[#475569]">
-            Everything you need to know about our courses, admissions, and placement assistance.
+          <p className="mt-3 text-base text-secondary leading-relaxed">
+            Everything you need to know about our courses, batch modes, and placement assistance.
           </p>
         </div>
 
-        <div className="mt-12 space-y-4">
+        <div className="mt-12 space-y-3">
           {faqs.map((faq, idx) => {
             const isOpen = openIndex === idx
+            const panelId = `faq-panel-${idx}`
             return (
               <div
                 key={idx}
-                className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white transition-colors"
+                className="surface-card overflow-hidden transition-colors"
               >
                 <button
                   type="button"
                   onClick={() => toggle(idx)}
-                  className="w-full flex items-center justify-between p-5 text-left text-base font-bold text-[#1E3A5F] hover:text-[#2563EB] focus:outline-none transition-colors"
+                  className="w-full flex items-center justify-between gap-4 p-5 sm:px-6 text-left text-base font-bold text-ink hover:text-primary transition-colors"
                   aria-expanded={isOpen}
+                  aria-controls={panelId}
                 >
-                  <span className="pr-4">{faq.question}</span>
+                  <span>{faq.question}</span>
                   <ChevronDown
-                    size={20}
-                    className={`shrink-0 text-slate-400 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-[#2563EB]' : ''
+                    size={18}
+                    aria-hidden="true"
+                    className={`shrink-0 text-muted transition-transform duration-200 ${
+                      isOpen ? 'rotate-180 text-primary' : ''
                     }`}
                   />
                 </button>
-                {isOpen && (
-                  <div className="px-5 pb-5 pt-1 text-sm text-[#475569] leading-relaxed border-t border-[#E2E8F0]">
-                    {faq.answer}
-                  </div>
-                )}
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      id={panelId}
+                      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
+                      animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, height: 'auto' }}
+                      exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                      transition={{ duration: 0.18, ease: 'easeOut' }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-5 pb-5 pt-3 sm:px-6 text-sm text-secondary leading-relaxed border-t border-border">
+                        {faq.answer}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             )
           })}
@@ -91,4 +106,3 @@ export default function FAQSection() {
     </section>
   )
 }
-

@@ -1,47 +1,36 @@
-import { Phone, MessageCircle } from 'lucide-react'
-import institute from '../../data/institute'
-import { getWhatsAppUrl } from '../../utils/whatsapp'
+import { Link } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
 
 export default function CTASection() {
-  const whatsappUrl = getWhatsAppUrl(
-    `Hello ${institute.name}! I would like to inquire about course admissions, fees, and batch timings.`
-  )
-
   return (
-    <section className="relative overflow-hidden bg-[#1E3A5F] py-16 sm:py-20 text-white">
-      {/* Decorative patterns */}
-      <div className="absolute top-0 right-0 -translate-y-12 translate-x-12 w-96 h-96 bg-[#2563EB]/20 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 translate-y-12 -translate-x-12 w-96 h-96 bg-[#60A5FA]/15 rounded-full blur-3xl pointer-events-none" />
+    <section className="bg-surface py-12 sm:py-16 border-t border-border">
+      <div className="container-page">
+        <div className="rounded-2xl bg-navy px-6 py-12 sm:px-12 sm:py-16 text-center text-white border border-navy-border shadow-[var(--shadow-elevated)]">
+          <div className="mx-auto max-w-2xl">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+              Ready to Build Your Future in Technology?
+            </h2>
+            <p className="mt-4 text-base sm:text-lg text-slate-200 leading-relaxed">
+              Explore our industry-focused IT courses and take the next step towards a career in technology.
+            </p>
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-        <span className="inline-block rounded-full bg-white/15 backdrop-blur-xs px-4 py-1 text-xs font-semibold uppercase tracking-wider text-white border border-white/20">
-          Begin Your Journey
-        </span>
-        <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
-          Ready to Accelerate Your Career in Tech?
-        </h2>
-        <p className="mt-4 text-base sm:text-lg text-[#EAF4FF] max-w-2xl mx-auto">
-          Get in touch with our tech experts directly on WhatsApp, get your course syllabus, and book a free demo session.
-        </p>
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+              <Link
+                to="/courses"
+                className="btn btn-lg w-full sm:w-auto bg-white text-ink hover:bg-primary-soft shadow-sm"
+              >
+                <span>Explore Courses</span>
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
 
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-7 py-3.5 text-base font-bold text-white shadow-lg hover:bg-[#1D4ED8] transition-all hover:scale-102"
-          >
-            <MessageCircle size={20} />
-            <span>Connect on WhatsApp</span>
-          </a>
-
-          <a
-            href={`tel:${institute.phone}`}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/40 bg-white/10 px-6 py-3.5 text-base font-bold text-white hover:bg-white/20 transition-colors"
-          >
-            <Phone size={18} />
-            <span>Call: {institute.phone}</span>
-          </a>
+              <Link
+                to="/contact"
+                className="btn btn-lg w-full sm:w-auto border border-white/30 bg-white/10 text-white hover:bg-white/20"
+              >
+                <span>Contact Us</span>
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </section>

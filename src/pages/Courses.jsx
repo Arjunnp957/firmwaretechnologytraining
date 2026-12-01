@@ -1,11 +1,19 @@
 import { useState, useMemo } from 'react'
-import { Search, RotateCcw, Filter } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import {
+  Search,
+  RotateCcw,
+  SlidersHorizontal,
+  X,
+  ArrowRight,
+  MessageCircle,
+} from 'lucide-react'
 import SEO from '../components/common/SEO'
-import PageHeader from '../components/common/PageHeader'
 import CourseCard from '../components/courses/CourseCard'
 import { getActiveCourses } from '../utils/courseHelpers'
 import categories from '../data/categories'
-import CTASection from '../components/home/CTASection'
+import institute from '../data/institute'
+import { getWhatsAppUrl } from '../utils/whatsapp'
 
 export default function Courses() {
   const allCourses = useMemo(() => getActiveCourses(), [])
@@ -14,21 +22,30 @@ export default function Courses() {
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [selectedLevel, setSelectedLevel] = useState('all')
 
+  const categoryCounts = useMemo(() => {
+    const counts = {}
+    for (const course of allCourses) {
+      counts[course.category] = (counts[course.category] || 0) + 1
+    }
+    return counts
+  }, [allCourses])
+
   const filteredCourses = useMemo(() => {
+    const query = searchTerm.toLowerCase().trim()
+
     return allCourses.filter((course) => {
-      // Category filter
       if (selectedCategory !== 'all' && course.category !== selectedCategory) {
         return false
       }
 
-      // Level filter
-      if (selectedLevel !== 'all' && course.level.toLowerCase() !== selectedLevel.toLowerCase()) {
+      if (
+        selectedLevel !== 'all' &&
+        course.level.toLowerCase() !== selectedLevel.toLowerCase()
+      ) {
         return false
       }
 
-      // Search term filter (title, description, or technologies)
-      if (searchTerm.trim()) {
-        const query = searchTerm.toLowerCase().trim()
+      if (query) {
         const matchesTitle = course.title.toLowerCase().includes(query)
         const matchesDesc = course.shortDescription.toLowerCase().includes(query)
         const matchesTech = course.technologies?.some((t) =>
@@ -50,7 +67,13 @@ export default function Courses() {
   }
 
   const hasActiveFilters =
-    searchTerm.trim() !== '' || selectedCategory !== 'all' || selectedLevel !== 'all'
+    searchTerm.trim() !== '' ||
+    selectedCategory !== 'all' ||
+    selectedLevel !== 'all'
+
+  const guidanceWhatsAppUrl = getWhatsAppUrl(
+    `Hello ${institute.name}, I would like guidance on choosing the right IT training program.`
+  )
 
   return (
     <div>
@@ -60,145 +83,230 @@ export default function Courses() {
         canonicalUrl="/courses"
       />
 
-      <PageHeader
-        badge="Career Programs"
-        title="Explore Our IT Training Courses"
-        description="Comprehensive, hands-on certification courses led by experienced tech professionals. Find the right program to launch or accelerate your career."
-        breadcrumbs={[{ label: 'Courses' }]}
-      />
-
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-        {/* Search & Filter Controls */}
-        <div className="rounded-2xl bg-white p-6 border border-[#E2E8F0] shadow-xs mb-10 space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-            {/* Search Input */}
-            <div className="md:col-span-8 relative">
-              <Search
-                size={18}
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
-              />
-              <input
-                type="text"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search courses by name or technology (e.g. React, Python, Cloud)..."
-                className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] pl-10 pr-4 py-3 text-sm text-[#1E3A5F] placeholder-slate-400 focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB] transition-colors"
-              />
-              {searchTerm && (
-                <button
-                  type="button"
-                  onClick={() => setSearchTerm('')}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 hover:text-[#2563EB]"
-                >
-                  Clear
-                </button>
-              )}
-            </div>
-
-            {/* Level Selector */}
-            <div className="md:col-span-4 flex items-center gap-2">
-              <label htmlFor="level-filter" className="text-xs font-bold text-[#1E3A5F] uppercase tracking-wider shrink-0 flex items-center gap-1">
-                <Filter size={14} className="text-[#2563EB]" /> Level:
-              </label>
-              <select
-                id="level-filter"
-                value={selectedLevel}
-                onChange={(e) => setSelectedLevel(e.target.value)}
-                className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-3 text-sm text-[#1E3A5F] focus:border-[#2563EB] focus:outline-none focus:ring-1 focus:ring-[#2563EB] transition-colors"
-              >
-                <option value="all">All Skill Levels</option>
-                <option value="beginner">Beginner</option>
-                <option value="intermediate">Intermediate</option>
-                <option value="advanced">Advanced</option>
-              </select>
-            </div>
+      <section className="bg-canvas pt-10 pb-16 sm:pt-14 sm:pb-20">
+        <div className="container-page">
+          {/* A. Page Introduction */}
+          <div className="mb-8 pb-8 border-b border-border">
+            <span className="eyebrow">Career Programs</span>
+            <h1 className="mt-2 text-3xl sm:text-4xl font-bold text-ink tracking-tight">
+              Explore Our IT Training Programs
+            </h1>
+            <p className="mt-2.5 text-sm sm:text-base text-secondary max-w-2xl leading-relaxed">
+              Discover practical, career-focused courses designed to help you develop the technical skills employers value.
+            </p>
           </div>
 
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#E2E8F0]">
-            <span className="text-xs font-bold text-[#1E3A5F] uppercase tracking-wider mr-2">
-              Category:
-            </span>
-            <button
-              type="button"
-              onClick={() => setSelectedCategory('all')}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                selectedCategory === 'all'
-                  ? 'bg-[#2563EB] text-white shadow-xs'
-                  : 'bg-[#F8FAFC] text-[#475569] border border-[#E2E8F0] hover:bg-[#EAF4FF] hover:text-[#2563EB]'
-              }`}
-            >
-              All Courses ({allCourses.length})
-            </button>
-            {categories.map((cat) => {
-              const count = allCourses.filter((c) => c.category === cat.slug).length
-              if (count === 0) return null
-              return (
+          {/* B. Search & Filter Interface */}
+          <div className="surface-card p-4 sm:p-6 mb-8 space-y-5">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+              {/* Search Input */}
+              <div className="md:col-span-8">
+                <label
+                  htmlFor="course-search"
+                  className="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5"
+                >
+                  Search Programs
+                </label>
+                <div className="relative">
+                  <Search
+                    size={17}
+                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
+                    aria-hidden="true"
+                  />
+                  <input
+                    id="course-search"
+                    type="text"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    placeholder="Search by course or skill (e.g. React, Python, Cloud)..."
+                    className="input-field !pl-10 !pr-10"
+                  />
+                  {searchTerm && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchTerm('')}
+                      aria-label="Clear search query"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted hover:bg-canvas hover:text-ink transition-colors"
+                    >
+                      <X size={15} aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Skill Level Selector */}
+              <div className="md:col-span-4">
+                <label
+                  htmlFor="level-filter"
+                  className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted mb-1.5"
+                >
+                  <SlidersHorizontal size={13} className="text-primary" aria-hidden="true" />
+                  <span>Skill Level</span>
+                </label>
+                <select
+                  id="level-filter"
+                  value={selectedLevel}
+                  onChange={(e) => setSelectedLevel(e.target.value)}
+                  className="input-field"
+                >
+                  <option value="all">All Skill Levels</option>
+                  <option value="beginner">Beginner</option>
+                  <option value="intermediate">Intermediate</option>
+                  <option value="advanced">Advanced</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Category Filter Strip (Horizontally scrollable on mobile, wrapping on md+) */}
+            <div className="pt-4 border-t border-border">
+              <div className="flex items-center justify-between gap-2 mb-2.5">
+                <span className="text-xs font-semibold uppercase tracking-wider text-muted">
+                  Filter by Domain
+                </span>
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    onClick={handleResetFilters}
+                    className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold text-primary hover:bg-primary-soft transition-colors"
+                  >
+                    <RotateCcw size={13} aria-hidden="true" />
+                    <span>Reset filters</span>
+                  </button>
+                )}
+              </div>
+
+              <div
+                className="flex flex-nowrap md:flex-wrap items-center gap-2 overflow-x-auto md:overflow-visible pb-1.5 md:pb-0 -mx-1 px-1"
+                role="group"
+                aria-label="Course categories"
+              >
                 <button
-                  key={cat.slug}
                   type="button"
-                  onClick={() => setSelectedCategory(cat.slug)}
-                  className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                    selectedCategory === cat.slug
-                      ? 'bg-[#2563EB] text-white shadow-xs'
-                      : 'bg-[#F8FAFC] text-[#475569] border border-[#E2E8F0] hover:bg-[#EAF4FF] hover:text-[#2563EB]'
+                  onClick={() => setSelectedCategory('all')}
+                  aria-pressed={selectedCategory === 'all'}
+                  className={`shrink-0 whitespace-nowrap inline-flex items-center min-h-10 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors ${
+                    selectedCategory === 'all'
+                      ? 'bg-primary text-white border border-primary'
+                      : 'bg-canvas text-secondary border border-border hover:bg-primary-soft hover:text-primary hover:border-primary/25'
                   }`}
                 >
-                  {cat.name} ({count})
+                  All Courses ({allCourses.length})
                 </button>
-              )
-            })}
+
+                {categories.map((cat) => {
+                  const count = categoryCounts[cat.slug] || 0
+                  if (count === 0) return null
+                  const isActive = selectedCategory === cat.slug
+                  return (
+                    <button
+                      key={cat.slug}
+                      type="button"
+                      onClick={() => setSelectedCategory(cat.slug)}
+                      aria-pressed={isActive}
+                      className={`shrink-0 whitespace-nowrap inline-flex items-center min-h-10 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors ${
+                        isActive
+                          ? 'bg-primary text-white border border-primary'
+                          : 'bg-canvas text-secondary border border-border hover:bg-primary-soft hover:text-primary hover:border-primary/25'
+                      }`}
+                    >
+                      {cat.name} ({count})
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
           </div>
-        </div>
 
-        {/* Results Summary & Clear Action */}
-        <div className="flex items-center justify-between mb-6">
-          <p className="text-sm font-medium text-[#475569]">
-            Showing <span className="font-bold text-[#1E3A5F]">{filteredCourses.length}</span> of {allCourses.length} programs
-          </p>
+          {/* Results Summary */}
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <p className="text-sm text-secondary" aria-live="polite">
+              Showing{' '}
+              <span className="font-semibold text-ink">
+                {filteredCourses.length}
+              </span>{' '}
+              of {allCourses.length} programs
+            </p>
 
-          {hasActiveFilters && (
-            <button
-              type="button"
-              onClick={handleResetFilters}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors"
-            >
-              <RotateCcw size={13} />
-              <span>Reset all filters</span>
-            </button>
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={handleResetFilters}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary-hover transition-colors"
+              >
+                <RotateCcw size={13} aria-hidden="true" />
+                <span>Clear all filters</span>
+              </button>
+            )}
+          </div>
+
+          {/* C. Course Listing / D. Empty State */}
+          {filteredCourses.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredCourses.map((course) => (
+                <CourseCard key={course.id} course={course} />
+              ))}
+            </div>
+          ) : (
+            <div className="surface-card border-dashed border-border-strong p-10 sm:p-14 text-center my-4">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-primary-soft text-primary mb-4">
+                <Search size={22} aria-hidden="true" />
+              </div>
+              <h2 className="text-lg font-bold text-ink">
+                No courses found matching your criteria
+              </h2>
+              <p className="mt-2 text-sm text-secondary max-w-md mx-auto leading-relaxed">
+                {searchTerm.trim()
+                  ? `We couldn't find any programs matching "${searchTerm.trim()}". Try searching another skill like Python, React, or Cloud, or reset your filters.`
+                  : 'Try selecting a different skill level or switching back to All Courses.'}
+              </p>
+              <button
+                type="button"
+                onClick={handleResetFilters}
+                className="btn btn-primary mt-6"
+              >
+                <RotateCcw size={15} aria-hidden="true" />
+                <span>Reset Filters</span>
+              </button>
+            </div>
           )}
         </div>
+      </section>
 
-        {/* Courses Grid or Empty State */}
-        {filteredCourses.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredCourses.map((course) => (
-              <CourseCard key={course.id} course={course} />
-            ))}
-          </div>
-        ) : (
-          <div className="rounded-2xl border border-dashed border-[#E2E8F0] bg-white p-12 text-center my-8">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#EAF4FF] text-[#2563EB] mb-4">
-              <Search size={28} />
+      {/* E. Final Restrained CTA */}
+      <section className="bg-surface py-12 sm:py-16 border-t border-border">
+        <div className="container-page">
+          <div className="rounded-2xl bg-navy px-6 py-10 sm:px-10 sm:py-12 text-white border border-navy-border shadow-[var(--shadow-elevated)] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="max-w-2xl">
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                Need Guidance Choosing the Right Course?
+              </h2>
+              <p className="mt-2.5 text-sm sm:text-base text-slate-200 leading-relaxed">
+                Speak with our academic counselors for curriculum details, batch schedules, and personalized career track advice.
+              </p>
             </div>
-            <h3 className="text-lg font-bold text-[#1E3A5F]">No courses found matching your criteria</h3>
-            <p className="mt-1 text-sm text-[#475569] max-w-sm mx-auto">
-              Try adjusting your search terms, selecting "All Courses", or resetting filters.
-            </p>
-            <button
-              type="button"
-              onClick={handleResetFilters}
-              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8] transition-colors"
-            >
-              <RotateCcw size={15} />
-              <span>Reset Filters</span>
-            </button>
-          </div>
-        )}
-      </div>
 
-      <CTASection />
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+              <Link
+                to="/contact"
+                className="btn bg-white text-ink hover:bg-primary-soft shadow-sm"
+              >
+                <span>Contact Us</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+
+              <a
+                href={guidanceWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn border border-white/30 bg-white/10 text-white hover:bg-white/20"
+              >
+                <MessageCircle size={16} aria-hidden="true" />
+                <span>Chat on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }
-

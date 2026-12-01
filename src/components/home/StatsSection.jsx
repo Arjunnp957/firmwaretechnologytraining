@@ -1,53 +1,66 @@
-import { Users, Briefcase, Award, GraduationCap } from 'lucide-react'
-
-const stats = [
-  {
-    icon: Users,
-    number: '5,000+',
-    label: 'Students Trained',
-    desc: 'Across front-end, full stack, python, and cloud programs',
-  },
-  {
-    icon: Briefcase,
-    number: '95%',
-    label: 'Placement Support',
-    desc: 'Resume reviews, mock interviews, and recruiter referrals',
-  },
-  {
-    icon: Award,
-    number: '50+',
-    label: 'Hiring Partners',
-    desc: 'Leading tech firms and growing software consultancies',
-  },
-  {
-    icon: GraduationCap,
-    number: '10+',
-    label: 'Years of Training Excellence',
-    desc: 'Guided by seasoned architects & senior software engineers',
-  },
-]
+import { BookOpen, Layers, Wrench, Briefcase } from 'lucide-react'
+import { getActiveCourses } from '../../utils/courseHelpers'
+import categories from '../../data/categories'
 
 export default function StatsSection() {
+  const activeCoursesCount = getActiveCourses().length
+  const categoriesCount = categories.length
+
+  const highlights = [
+    {
+      icon: BookOpen,
+      value: `${activeCoursesCount}`,
+      label: 'IT & Tech Courses',
+      desc: 'Structured programs across software, cloud, security & hardware',
+    },
+    {
+      icon: Layers,
+      value: `${categoriesCount}`,
+      label: 'Career Domains',
+      desc: 'Focused skill tracks aligned with industry role requirements',
+    },
+    {
+      icon: Wrench,
+      value: 'Lab-First',
+      label: 'Practical Learning',
+      desc: 'Hands-on exercises, tooling, and real-world capstone projects',
+    },
+    {
+      icon: Briefcase,
+      value: 'Dedicated',
+      label: 'Placement Assistance',
+      desc: 'Resume guidance, portfolio reviews, and interview preparation',
+    },
+  ]
+
   return (
-    <section className="border-b border-[#E2E8F0] bg-white py-12">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-          {stats.map((stat, idx) => {
-            const Icon = stat.icon
+    <section
+      aria-label="Institute Highlights"
+      className="border-b border-border bg-surface py-10 sm:py-12"
+    >
+      <div className="container-page">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-border">
+          {highlights.map((item, idx) => {
+            const Icon = item.icon
             return (
-              <div key={idx} className="flex flex-col items-center sm:items-start text-center sm:text-left">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#2563EB] mb-3">
-                  <Icon size={24} />
+              <div
+                key={idx}
+                className="flex items-start gap-4 rounded-xl border border-border bg-canvas/50 p-4 lg:rounded-none lg:border-0 lg:bg-transparent lg:py-1 lg:px-6 lg:first:pl-0 lg:last:pr-0"
+              >
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
+                  <Icon size={20} aria-hidden="true" />
                 </div>
-                <div className="text-3xl sm:text-4xl font-extrabold text-[#1E3A5F] tracking-tight">
-                  {stat.number}
+                <div className="min-w-0">
+                  <div className="font-heading text-2xl sm:text-[1.75rem] font-bold text-ink leading-none tracking-tight">
+                    {item.value}
+                  </div>
+                  <div className="mt-1.5 text-sm font-semibold text-navy">
+                    {item.label}
+                  </div>
+                  <p className="mt-1 text-xs text-secondary leading-relaxed">
+                    {item.desc}
+                  </p>
                 </div>
-                <div className="mt-1 text-sm font-semibold text-[#2563EB]">
-                  {stat.label}
-                </div>
-                <p className="mt-1 text-xs text-[#475569] leading-relaxed hidden sm:block">
-                  {stat.desc}
-                </p>
               </div>
             )
           })}

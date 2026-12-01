@@ -5,7 +5,7 @@ import ScrollToTop from '../components/common/ScrollToTop'
 
 export default function MainLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#475569]">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-canvas text-secondary">
       <ScrollToTop />
       <Navbar />
       <main className="flex-1">

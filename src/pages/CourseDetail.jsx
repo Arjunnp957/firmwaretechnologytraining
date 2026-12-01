@@ -1,21 +1,24 @@
 import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
   Clock,
   BarChart2,
-  CheckCircle,
+  BookOpen,
   FolderGit2,
   Briefcase,
   ChevronDown,
-  Layers,
+  ChevronRight,
+  Home,
   Phone,
+  Mail,
+  MapPin,
   MessageCircle,
-  Award,
   ArrowRight,
-  Sparkles,
+  CheckCircle2,
+  Code2,
 } from 'lucide-react'
 import SEO from '../components/common/SEO'
-import PageHeader from '../components/common/PageHeader'
 import CourseCard from '../components/courses/CourseCard'
 import {
   getCourseBySlug,
@@ -28,127 +31,200 @@ import institute from '../data/institute'
 export default function CourseDetail() {
   const { slug } = useParams()
   const course = getCourseBySlug(slug)
+  const shouldReduceMotion = useReducedMotion()
 
-  // Expand all syllabus modules by default or keep first open
-  const [openModules, setOpenModules] = useState([0])
+  const [openModulesState, setOpenModulesState] = useState({
+    slug,
+    indices: [0],
+  })
+  const openModules =
+    openModulesState.slug === slug ? openModulesState.indices : [0]
 
   if (!course) {
     return (
-      <div className="py-24 text-center px-4">
+      <section className="bg-canvas py-20 sm:py-28">
         <SEO title="Course Not Found" />
-        <h1 className="text-3xl font-extrabold text-slate-900">Course Not Found</h1>
-        <p className="mt-3 text-slate-600">The requested course could not be found or has been moved.</p>
-        <div className="mt-6">
-          <Link
-            to="/courses"
-            className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
-          >
-            <span>Back to all courses</span>
-            <ArrowRight size={16} />
-          </Link>
+        <div className="container-page text-center max-w-lg">
+          <span className="eyebrow">404</span>
+          <h1 className="mt-2 text-3xl font-bold text-ink tracking-tight">
+            Course Not Found
+          </h1>
+          <p className="mt-3 text-base text-secondary leading-relaxed">
+            The requested course could not be found or is no longer active.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <Link to="/courses" className="btn btn-primary">
+              <span>Browse All Courses</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <Link to="/contact" className="btn btn-secondary">
+              <span>Contact Us</span>
+            </Link>
+          </div>
         </div>
-      </div>
+      </section>
     )
   }
 
   const categoryName = getCategoryName(course.category)
   const relatedCourses = getRelatedCourses(course, 3)
+  const moduleCount = course.syllabus?.length || 0
+  const projectCount = course.projects?.length || 0
+
+  const courseWhatsAppUrl = getWhatsAppUrl(
+    `Hello ${institute.name}, I would like to enquire about the "${course.title}" course. Please share batch details and fee information.`
+  )
 
   const toggleModule = (index) => {
-    if (openModules.includes(index)) {
-      setOpenModules(openModules.filter((i) => i !== index))
-    } else {
-      setOpenModules([...openModules, index])
-    }
+    setOpenModulesState((prev) => {
+      const current = prev.slug === slug ? prev.indices : [0]
+      const next = current.includes(index)
+        ? current.filter((i) => i !== index)
+        : [...current, index]
+      return { slug, indices: next }
+    })
   }
 
   const toggleAllModules = () => {
-    if (openModules.length === course.syllabus?.length) {
-      setOpenModules([])
+    if (!course.syllabus) return
+    if (openModules.length === course.syllabus.length) {
+      setOpenModulesState({ slug, indices: [] })
     } else {
-      setOpenModules(course.syllabus?.map((_, idx) => idx) || [])
+      setOpenModulesState({
+        slug,
+        indices: course.syllabus.map((_, idx) => idx),
+      })
     }
   }
 
   return (
-    <div>
+    <div className="bg-canvas">
       <SEO
-        title={`${course.title} Course & Certification`}
+        title={`${course.title} Course`}
         description={course.shortDescription}
         canonicalUrl={`/courses/${course.slug}`}
       />
 
-      {/* Header Banner */}
-      <PageHeader
-        badge={categoryName}
-        title={course.title}
-        description={course.shortDescription}
-        breadcrumbs={[
-          { label: 'Courses', path: '/courses' },
-          { label: course.title },
-        ]}
-      />
+      {/* Editorial Course Introduction */}
+      <section className="bg-surface border-b border-border pt-8 pb-10 sm:pt-12 sm:pb-12">
+        <div className="container-page">
+          {/* Breadcrumbs */}
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-1.5 text-xs text-muted mb-6"
+          >
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1 hover:text-primary transition-colors rounded-sm"
+            >
+              <Home size={13} aria-hidden="true" />
+              <span>Home</span>
+            </Link>
+            <ChevronRight size={13} aria-hidden="true" />
+            <Link
+              to="/courses"
+              className="hover:text-primary transition-colors rounded-sm"
+            >
+              Courses
+            </Link>
+            <ChevronRight size={13} aria-hidden="true" />
+            <span className="font-semibold text-ink" aria-current="page">
+              {course.title}
+            </span>
+          </nav>
 
-      {/* Main Content Area */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Left Column (8 cols): Course Details & Syllabus */}
-          <div className="lg:col-span-8 space-y-12">
-            {/* Overview */}
-            <section className="rounded-2xl bg-white p-7 border border-[#E2E8F0] shadow-xs">
-              <h2 className="text-2xl font-bold text-[#1E3A5F] mb-4">Course Overview</h2>
-              <p className="text-base text-[#475569] leading-relaxed">
+          <div className="max-w-3xl">
+            <span className="eyebrow">{categoryName}</span>
+            <h1 className="mt-2.5 text-3xl sm:text-4xl font-bold text-ink tracking-tight leading-tight">
+              {course.title}
+            </h1>
+            <p className="mt-3.5 text-base sm:text-lg text-secondary leading-relaxed">
+              {course.shortDescription}
+            </p>
+
+            {/* Verified Metadata Strip */}
+            <div className="mt-6 flex flex-wrap items-center gap-3 text-xs sm:text-sm font-medium text-ink">
+              <div className="inline-flex items-center gap-2 rounded-xl border border-border bg-canvas px-3.5 py-2">
+                <Clock size={15} className="text-primary shrink-0" aria-hidden="true" />
+                <span>{course.duration}</span>
+              </div>
+              <div className="inline-flex items-center gap-2 rounded-xl border border-border bg-canvas px-3.5 py-2 capitalize">
+                <BarChart2 size={15} className="text-primary shrink-0" aria-hidden="true" />
+                <span>{course.level} Level</span>
+              </div>
+              {moduleCount > 0 && (
+                <div className="inline-flex items-center gap-2 rounded-xl border border-border bg-canvas px-3.5 py-2">
+                  <BookOpen size={15} className="text-primary shrink-0" aria-hidden="true" />
+                  <span>{moduleCount} Modules</span>
+                </div>
+              )}
+              {projectCount > 0 && (
+                <div className="inline-flex items-center gap-2 rounded-xl border border-border bg-canvas px-3.5 py-2">
+                  <FolderGit2 size={15} className="text-primary shrink-0" aria-hidden="true" />
+                  <span>{projectCount} Projects</span>
+                </div>
+              )}
+            </div>
+
+            {/* Mobile/Tablet Quick Actions (keeps CTAs accessible before scrolling) */}
+            <div className="mt-6 flex flex-col sm:flex-row gap-3 lg:hidden">
+              <Link to="/contact" className="btn btn-primary sm:flex-1">
+                <span>Enquire About Course</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+              <a
+                href={courseWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-secondary sm:flex-1 text-whatsapp hover:border-whatsapp/40 hover:bg-whatsapp-soft"
+              >
+                <MessageCircle size={16} aria-hidden="true" />
+                <span>Chat on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Content + Desktop Sticky Sidebar */}
+      <div className="container-page py-10 sm:py-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left Column (8 cols): Course Details */}
+          <div className="lg:col-span-8 space-y-8">
+            {/* Course Overview */}
+            <section className="surface-card p-6 sm:p-7">
+              <h2 className="text-xl sm:text-2xl font-bold text-ink">
+                Course Overview
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-secondary leading-relaxed">
                 {course.description}
               </p>
-
-              <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 border-t border-[#E2E8F0]">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#2563EB]">
-                    <Clock size={20} />
-                  </div>
-                  <div>
-                    <div className="text-xs text-[#475569]">Duration</div>
-                    <div className="text-sm font-bold text-[#1E3A5F]">{course.duration}</div>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#2563EB]">
-                    <BarChart2 size={20} />
-                  </div>
-                  <div>
-                    <div className="text-xs text-[#475569]">Skill Level</div>
-                    <div className="text-sm font-bold text-[#1E3A5F] capitalize">{course.level}</div>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#2563EB]">
-                    <Layers size={20} />
-                  </div>
-                  <div>
-                    <div className="text-xs text-[#475569]">Format</div>
-                    <div className="text-sm font-bold text-[#1E3A5F]">80% Practical Labs</div>
-                  </div>
-                </div>
-              </div>
             </section>
 
             {/* Technologies Covered */}
             {course.technologies && course.technologies.length > 0 && (
-              <section className="rounded-2xl bg-white p-7 border border-[#E2E8F0] shadow-xs">
-                <h2 className="text-xl font-bold text-[#1E3A5F] mb-4 flex items-center gap-2">
-                  <Sparkles size={20} className="text-[#2563EB]" />
-                  <span>Technologies & Tools Covered</span>
-                </h2>
-                <div className="flex flex-wrap gap-2.5">
+              <section className="surface-card p-6 sm:p-7">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-soft text-primary">
+                    <Code2 size={18} aria-hidden="true" />
+                  </div>
+                  <h2 className="text-xl font-bold text-ink">
+                    Technologies &amp; Tools Covered
+                  </h2>
+                </div>
+
+                <div className="mt-5 flex flex-wrap gap-2">
                   {course.technologies.map((tech, idx) => (
                     <span
                       key={idx}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#F8FAFC] hover:bg-[#EAF4FF] hover:text-[#2563EB] px-4 py-2 text-sm font-semibold text-[#1E3A5F] transition-colors border border-[#E2E8F0]"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-canvas px-3.5 py-2 text-xs sm:text-sm font-medium text-ink"
                     >
-                      <CheckCircle size={14} className="text-[#2563EB]" />
-                      {tech}
+                      <CheckCircle2
+                        size={14}
+                        className="text-primary shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>{tech}</span>
                     </span>
                   ))}
                 </div>
@@ -156,21 +232,24 @@ export default function CourseDetail() {
             )}
 
             {/* Syllabus Modules Accordion */}
-            {course.syllabus && course.syllabus.length > 0 && (
-              <section className="rounded-2xl bg-white p-7 border border-[#E2E8F0] shadow-xs">
-                <div className="flex items-center justify-between mb-6">
+            {moduleCount > 0 && (
+              <section className="surface-card p-6 sm:p-7">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                   <div>
-                    <h2 className="text-2xl font-bold text-[#1E3A5F]">Curriculum & Syllabus</h2>
-                    <p className="text-xs text-[#475569] mt-1">
-                      {course.syllabus.length} comprehensive hands-on learning modules
+                    <h2 className="text-xl sm:text-2xl font-bold text-ink">
+                      Curriculum &amp; Modules
+                    </h2>
+                    <p className="mt-1 text-xs sm:text-sm text-secondary">
+                      {moduleCount} structured modules covering core concepts and practical implementation
                     </p>
                   </div>
+
                   <button
                     type="button"
                     onClick={toggleAllModules}
-                    className="text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
+                    className="inline-flex min-h-9 items-center rounded-lg px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary-soft transition-colors"
                   >
-                    {openModules.length === course.syllabus.length
+                    {openModules.length === moduleCount
                       ? 'Collapse All'
                       : 'Expand All'}
                   </button>
@@ -179,35 +258,65 @@ export default function CourseDetail() {
                 <div className="space-y-3">
                   {course.syllabus.map((mod, idx) => {
                     const isOpen = openModules.includes(idx)
+                    const panelId = `syllabus-module-${idx}`
+                    const moduleNumber = String(idx + 1).padStart(2, '0')
                     return (
                       <div
                         key={idx}
-                        className="rounded-xl border border-[#E2E8F0] overflow-hidden transition-colors"
+                        className="rounded-xl border border-border bg-surface overflow-hidden transition-colors"
                       >
                         <button
                           type="button"
                           onClick={() => toggleModule(idx)}
-                          className="w-full flex items-center justify-between p-4 text-left font-bold text-[#1E3A5F] hover:bg-[#F8FAFC] transition-colors"
                           aria-expanded={isOpen}
+                          aria-controls={panelId}
+                          className="w-full flex items-center justify-between gap-4 p-4 sm:px-5 text-left hover:bg-canvas/70 transition-colors"
                         >
-                          <div className="flex items-center gap-3">
-                            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EAF4FF] text-xs font-extrabold text-[#2563EB]">
-                              {idx + 1}
+                          <div className="flex items-center gap-3 min-w-0">
+                            <span className="font-mono-label flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary font-semibold">
+                              {moduleNumber}
                             </span>
-                            <span className="text-base">{mod.moduleTitle}</span>
+                            <span className="text-sm sm:text-base font-bold text-ink">
+                              {mod.moduleTitle}
+                            </span>
                           </div>
                           <ChevronDown
                             size={18}
-                            className={`shrink-0 text-slate-400 transition-transform duration-200 ${
-                              isOpen ? 'rotate-180 text-[#2563EB]' : ''
+                            aria-hidden="true"
+                            className={`shrink-0 text-muted transition-transform duration-200 ${
+                              isOpen ? 'rotate-180 text-primary' : ''
                             }`}
                           />
                         </button>
-                        {isOpen && (
-                          <div className="p-4 pt-1 text-sm text-[#475569] leading-relaxed border-t border-[#E2E8F0] bg-[#F8FAFC]/50">
-                            {mod.moduleDescription}
-                          </div>
-                        )}
+
+                        <AnimatePresence initial={false}>
+                          {isOpen && (
+                            <motion.div
+                              id={panelId}
+                              initial={
+                                shouldReduceMotion
+                                  ? { opacity: 1 }
+                                  : { opacity: 0, height: 0 }
+                              }
+                              animate={
+                                shouldReduceMotion
+                                  ? { opacity: 1 }
+                                  : { opacity: 1, height: 'auto' }
+                              }
+                              exit={
+                                shouldReduceMotion
+                                  ? { opacity: 0 }
+                                  : { opacity: 0, height: 0 }
+                              }
+                              transition={{ duration: 0.18, ease: 'easeOut' }}
+                              className="overflow-hidden"
+                            >
+                              <div className="px-4 pb-4 pt-3 sm:px-5 text-sm text-secondary leading-relaxed border-t border-border bg-canvas/50">
+                                {mod.moduleDescription}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
                       </div>
                     )
                   })}
@@ -216,31 +325,32 @@ export default function CourseDetail() {
             )}
 
             {/* Practical Projects */}
-            {course.projects && course.projects.length > 0 && (
-              <section className="rounded-2xl bg-white p-7 border border-[#E2E8F0] shadow-xs">
-                <h2 className="text-xl font-bold text-[#1E3A5F] mb-2 flex items-center gap-2">
-                  <FolderGit2 size={20} className="text-[#2563EB]" />
-                  <span>Real-World Capstone Projects</span>
-                </h2>
-                <p className="text-sm text-[#475569] mb-5">
-                  Build complete portfolio projects that prove your competence to hiring managers.
+            {projectCount > 0 && (
+              <section className="surface-card p-6 sm:p-7">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-soft text-primary">
+                    <FolderGit2 size={18} aria-hidden="true" />
+                  </div>
+                  <h2 className="text-xl font-bold text-ink">
+                    Practical Projects
+                  </h2>
+                </div>
+                <p className="mt-2 text-sm text-secondary">
+                  Hands-on projects included in this course:
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {course.projects.map((project, idx) => (
                     <div
                       key={idx}
-                      className="rounded-xl bg-[#F8FAFC] p-4 border border-[#E2E8F0] flex items-start gap-3"
+                      className="rounded-xl border border-border bg-canvas/70 p-4 flex items-start gap-3"
                     >
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EAF4FF] text-[#2563EB] mt-0.5">
-                        <CheckCircle size={16} />
-                      </div>
-                      <div>
-                        <h4 className="text-sm font-bold text-[#1E3A5F]">{project}</h4>
-                        <p className="text-xs text-[#475569] mt-0.5">
-                          Production-grade architecture with real-world deployment
-                        </p>
-                      </div>
+                      <span className="font-mono-label mt-0.5 rounded-md bg-primary-soft px-2 py-0.5 text-[11px] font-semibold text-primary shrink-0">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <h3 className="text-sm font-semibold text-ink leading-snug">
+                        {project}
+                      </h3>
                     </div>
                   ))}
                 </div>
@@ -248,137 +358,157 @@ export default function CourseDetail() {
             )}
 
             {/* Career Opportunities */}
-            {course.careerOpportunities && course.careerOpportunities.length > 0 && (
-              <section className="rounded-2xl bg-white p-7 border border-[#E2E8F0] shadow-xs">
-                <h2 className="text-xl font-bold text-[#1E3A5F] mb-2 flex items-center gap-2">
-                  <Briefcase size={20} className="text-[#2563EB]" />
-                  <span>Target Career Opportunities</span>
-                </h2>
-                <p className="text-sm text-[#475569] mb-5">
-                  Job roles and professional profiles this course equips you to target upon graduation:
-                </p>
+            {course.careerOpportunities &&
+              course.careerOpportunities.length > 0 && (
+                <section className="surface-card p-6 sm:p-7">
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-soft text-primary">
+                      <Briefcase size={18} aria-hidden="true" />
+                    </div>
+                    <h2 className="text-xl font-bold text-ink">
+                      Career Opportunities
+                    </h2>
+                  </div>
+                  <p className="mt-2 text-sm text-secondary">
+                    Relevant job roles aligned with the skills covered in this program:
+                  </p>
 
-                <div className="flex flex-wrap gap-2.5">
-                  {course.careerOpportunities.map((role, idx) => (
-                    <span
-                      key={idx}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#EAF4FF] px-3.5 py-1.5 text-xs font-semibold text-[#1E3A5F] border border-[#BFDBFE]"
-                    >
-                      <Award size={14} className="text-[#2563EB]" />
-                      {role}
-                    </span>
-                  ))}
-                </div>
-              </section>
-            )}
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {course.careerOpportunities.map((role, idx) => (
+                      <span
+                        key={idx}
+                        className="inline-flex items-center rounded-xl border border-primary/15 bg-primary-soft/70 px-3.5 py-2 text-xs sm:text-sm font-semibold text-navy"
+                      >
+                        {role}
+                      </span>
+                    ))}
+                  </div>
+                </section>
+              )}
           </div>
 
-          {/* Right Column (4 cols): Sticky Enrollment & Fact Card */}
-          <div className="lg:col-span-4">
-            <div className="sticky top-28 space-y-6">
-              {/* Summary Enrollment Card */}
-              <div className="rounded-2xl bg-white p-6 border border-[#E2E8F0] shadow-md">
-                <div className="mb-4">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
-                    Course Snapshot
-                  </span>
-                  <h3 className="text-xl font-bold text-[#1E3A5F] mt-1">{course.title}</h3>
+          {/* Right Column (4 cols): Responsive Enquiry Sidebar */}
+          <aside className="lg:col-span-4 lg:sticky lg:top-24">
+            <div className="surface-card p-6 shadow-[var(--shadow-card-hover)]">
+              <span className="eyebrow">Course Summary</span>
+              <h2 className="mt-1.5 text-lg font-bold text-ink">
+                {course.title}
+              </h2>
+
+              <dl className="mt-4 space-y-3 py-4 border-y border-border text-sm">
+                <div className="flex items-center justify-between gap-4">
+                  <dt className="text-secondary">Category</dt>
+                  <dd className="font-semibold text-ink text-right">
+                    {categoryName}
+                  </dd>
                 </div>
-
-                <div className="space-y-3.5 py-4 border-y border-[#E2E8F0] text-xs">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[#475569]">Duration:</span>
-                    <span className="font-semibold text-[#1E3A5F]">{course.duration}</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-[#475569]">Skill Level:</span>
-                    <span className="font-semibold text-[#1E3A5F] capitalize">{course.level}</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-[#475569]">Training Modes:</span>
-                    <span className="font-semibold text-[#1E3A5F]">Classroom & Online</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-[#475569]">Hands-on Labs:</span>
-                    <span className="font-semibold text-[#2563EB]">80% Practical</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-[#475569]">Placement Support:</span>
-                    <span className="font-semibold text-[#2563EB]">Included</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-[#475569]">Certificate:</span>
-                    <span className="font-semibold text-[#1E3A5F]">Industry Recognized</span>
-                  </div>
+                <div className="flex items-center justify-between gap-4">
+                  <dt className="text-secondary">Duration</dt>
+                  <dd className="font-semibold text-ink">{course.duration}</dd>
                 </div>
-
-                <div className="mt-6 space-y-3">
-                  <a
-                    href={getWhatsAppUrl(
-                      `Hello! I want to enquire about the "${course.title}" course. Please share fee structure and batch timings.`
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-4 py-3.5 text-sm font-bold text-white shadow-md hover:bg-[#1D4ED8] transition-colors"
-                  >
-                    <MessageCircle size={18} />
-                    <span>Enquire on WhatsApp</span>
-                  </a>
-
-                  <a
-                    href={getWhatsAppUrl(
-                      `Hello! I would like to book a free demo session for "${course.title}".`
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 rounded-xl border border-[#2563EB] bg-[#EAF4FF] px-4 py-2.5 text-xs font-bold text-[#2563EB] hover:bg-[#2563EB] hover:text-white transition-colors"
-                  >
-                    <MessageCircle size={16} />
-                    <span>Book Free Demo on WhatsApp</span>
-                  </a>
+                <div className="flex items-center justify-between gap-4">
+                  <dt className="text-secondary">Skill Level</dt>
+                  <dd className="font-semibold text-ink capitalize">
+                    {course.level}
+                  </dd>
                 </div>
-
-                <div className="mt-6 pt-5 border-t border-[#E2E8F0] text-center">
-                  <p className="text-xs text-[#475569]">
-                    Have questions about syllabus or batches?
-                  </p>
-                  <div className="mt-3 flex items-center justify-center gap-4">
-                    <a
-                      href={`tel:${institute.phone}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
-                    >
-                      <Phone size={13} /> Call Us
-                    </a>
-                    <span className="text-slate-300">•</span>
-                    <a
-                      href={`https://wa.me/${institute.whatsappNumber}?text=${encodeURIComponent(
-                        `Hi, I have questions about the ${course.title} course.`
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
-                    >
-                      <MessageCircle size={13} /> WhatsApp
-                    </a>
+                {moduleCount > 0 && (
+                  <div className="flex items-center justify-between gap-4">
+                    <dt className="text-secondary">Modules</dt>
+                    <dd className="font-semibold text-ink">{moduleCount}</dd>
                   </div>
+                )}
+                {projectCount > 0 && (
+                  <div className="flex items-center justify-between gap-4">
+                    <dt className="text-secondary">Projects</dt>
+                    <dd className="font-semibold text-ink">{projectCount}</dd>
+                  </div>
+                )}
+              </dl>
+
+              {/* Single Prominent Contact/Enquire CTA + One Secondary WhatsApp Action */}
+              <div className="mt-5 space-y-3">
+                <Link to="/contact" className="btn btn-primary w-full">
+                  <span>Enquire About This Course</span>
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+
+                <a
+                  href={courseWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary w-full text-whatsapp hover:border-whatsapp/40 hover:bg-whatsapp-soft"
+                >
+                  <MessageCircle size={16} aria-hidden="true" />
+                  <span>Chat on WhatsApp</span>
+                </a>
+              </div>
+
+              {/* Verified Institute Contact Details */}
+              <div className="mt-6 pt-5 border-t border-border space-y-2.5 text-xs text-secondary">
+                <p className="font-semibold uppercase tracking-wider text-muted">
+                  Admissions Desk
+                </p>
+                <a
+                  href={`tel:${institute.phone}`}
+                  className="flex items-center gap-2.5 py-1 text-ink hover:text-primary transition-colors font-medium"
+                >
+                  <Phone
+                    size={14}
+                    className="text-primary shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{institute.phone}</span>
+                </a>
+                <a
+                  href={`mailto:${institute.email}`}
+                  className="flex items-center gap-2.5 py-1 text-ink hover:text-primary transition-colors break-all"
+                >
+                  <Mail
+                    size={14}
+                    className="text-primary shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{institute.email}</span>
+                </a>
+                <div className="flex items-start gap-2.5 pt-1 text-secondary">
+                  <MapPin
+                    size={14}
+                    className="text-primary shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <span>{institute.address}</span>
                 </div>
               </div>
             </div>
-          </div>
+          </aside>
         </div>
 
-        {/* Related Courses Section */}
+        {/* Related Courses */}
         {relatedCourses.length > 0 && (
-          <div className="mt-20 pt-12 border-t border-[#E2E8F0]">
-            <h2 className="text-2xl font-bold text-[#1E3A5F] mb-6">
-              Related Courses in {categoryName}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <section className="mt-16 pt-12 border-t border-border">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <span className="eyebrow">Related Programs</span>
+                <h2 className="mt-2 text-2xl font-bold text-ink">
+                  More Courses in {categoryName}
+                </h2>
+              </div>
+              <Link
+                to="/courses"
+                className="btn btn-secondary btn-sm self-start sm:self-auto"
+              >
+                <span>All Courses</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {relatedCourses.map((rel) => (
                 <CourseCard key={rel.id} course={rel} />
               ))}
             </div>
-          </div>
+          </section>
         )}
       </div>
     </div>

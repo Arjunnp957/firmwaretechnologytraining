@@ -5,7 +5,7 @@ export default function SEO({
   title,
   description,
   canonicalUrl,
-  ogImage = '/images/logo.svg',
+  ogImage = institute.logo,
   ogType = 'website',
 }) {
   const pageTitle = title

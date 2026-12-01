@@ -59,25 +59,23 @@ export default function HeroSection() {
             className="lg:col-span-7 space-y-6"
           >
             {/* Admissions Banner Pill */}
-            <div className="inline-flex items-center gap-2 rounded-full bg-white border border-[#E2E8F0] px-3.5 py-1.5 text-xs font-semibold text-[#1E3A5F] shadow-xs">
-              <Sparkles size={14} className="text-[#2563EB] animate-pulse" />
-              <span>Admissions Open for 2026 Batches</span>
-              <span className="hidden sm:inline text-[#60A5FA]">•</span>
-              <span className="hidden sm:inline text-[#2563EB] font-bold">Online & Classroom</span>
+            <div className="inline-flex items-center gap-2 rounded-full bg-white border border-[#E2E8F0] px-3.5 py-1.5 text-xs font-semibold tracking-wider text-[#1E3A5F] shadow-xs">
+              <Sparkles size={14} className="text-[#2563EB]" aria-hidden="true" />
+              <span>BUILD SKILLS. BUILD YOUR CAREER.</span>
             </div>
 
             {/* Main Headline: Navy Blue with Primary Blue Accent */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#1E3A5F] leading-[1.12]">
-              {hero.title.split('Technology')[0]}
+              Turn Your Passion for{' '}
               <span className="text-[#2563EB]">
                 Technology
-              </span>
-              {hero.title.split('Technology')[1] || ''}
+              </span>{' '}
+              Into a Career.
             </h1>
 
             {/* Subtitle: Slate Gray */}
             <p className="text-lg sm:text-xl text-[#475569] leading-relaxed max-w-2xl font-normal">
-              {hero.subtitle} Master in-demand programming, web development, data, and cloud stacks with 80% practical labs and assured placement assistance.
+              Learn in-demand IT skills through practical training, real-world projects, and expert guidance. Get career-ready with TTI.
             </p>
 
             {/* Trust Points */}
@@ -107,7 +105,7 @@ export default function HeroSection() {
                 to={hero.buttonUrl || '/courses'}
                 className="flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3.5 text-base font-bold text-white shadow-md hover:bg-[#1D4ED8] hover:shadow-lg transition-all active:scale-98"
               >
-                <span>{hero.buttonText || 'Explore Courses'}</span>
+                <span>Explore Courses</span>
                 <ArrowRight size={18} />
               </Link>
 
@@ -119,7 +117,7 @@ export default function HeroSection() {
                 className="flex items-center justify-center gap-2 rounded-xl border-2 border-[#2563EB] bg-white px-6 py-3.5 text-base font-bold text-[#2563EB] hover:bg-[#EAF4FF] hover:border-[#1D4ED8] hover:text-[#1D4ED8] transition-all shadow-xs"
               >
                 <MessageCircle size={19} className="text-[#2563EB]" />
-                <span>Book Demo on WhatsApp</span>
+                <span>Contact Us</span>
               </a>
             </div>
 

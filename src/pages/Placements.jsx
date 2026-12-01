@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import {
   FileText,
   Code2,
@@ -5,138 +6,217 @@ import {
   CalendarCheck,
   Building2,
   Handshake,
-  CheckCircle2,
   Briefcase,
   MessageCircle,
+  ArrowRight,
 } from 'lucide-react'
 import SEO from '../components/common/SEO'
-import PageHeader from '../components/common/PageHeader'
-import CTASection from '../components/home/CTASection'
-import { getActivePartners, getPublishedAchievements } from '../utils/placementHelpers'
+import institute from '../data/institute'
+import {
+  getActivePartners,
+  getPublishedAchievements,
+} from '../utils/placementHelpers'
 import { getWhatsAppUrl } from '../utils/whatsapp'
+import usePointerInteraction from '../hooks/usePointerInteraction'
 
-const steps = [
+const preparationPhases = [
   {
     icon: FileText,
-    step: 'Phase 1',
-    title: 'ATS Resume & GitHub Portfolio',
+    step: '01',
+    title: 'Resume & Portfolio Review',
     description:
-      'We help you craft an industry-standard technical resume, optimize your LinkedIn profile, and present deployable code projects on GitHub.',
+      'Guidance on structuring technical resumes, updating LinkedIn profiles, and organizing project repositories on GitHub.',
   },
   {
     icon: Code2,
-    step: 'Phase 2',
-    title: 'Technical Screening & Mock Coding',
+    step: '02',
+    title: 'Technical & Mock Interviews',
     description:
-      'Practice data structures, algorithmic challenges, and live whiteboard coding rounds mirroring actual corporate interview patterns.',
+      'Practice coding exercises, core subject revision, and mock technical screenings aligned with hiring formats.',
   },
   {
     icon: Users2,
-    step: 'Phase 3',
-    title: 'HR & Behavioral Interview Prep',
+    step: '03',
+    title: 'HR & Communication Prep',
     description:
-      'Master effective communication, scenario-based questioning, salary negotiation strategies, and cultural fit assessments.',
+      'Support with clear technical communication, behavioral interview questions, and professional readiness.',
   },
   {
     icon: CalendarCheck,
-    step: 'Phase 4',
-    title: 'Recruitment Drives & Referral Connects',
+    step: '04',
+    title: 'Employer Connects & Referrals',
     description:
-      'Get direct interviews lined up through our dedicated corporate partner network and internal alumni referrals.',
+      'Coordination of interview opportunities with hiring organizations and placement desk referrals as openings arise.',
   },
 ]
 
+function AchievementCard({ item }) {
+  const { ref, canInteract, handlers } = usePointerInteraction({ maxTilt: 2.5 })
+  const hasRealImage =
+    item.image && item.image !== '/images/placeholder.svg'
+
+  return (
+    <article
+      ref={ref}
+      {...handlers}
+      style={
+        canInteract
+          ? {
+              transform:
+                'perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(calc(var(--hover-active, 0) * -2px))',
+              transition:
+                'transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, border-color 200ms ease',
+            }
+          : undefined
+      }
+      className="surface-card p-5 flex items-center gap-4 transition-[box-shadow,border-color] duration-200 hover:border-primary/40 hover:shadow-[var(--shadow-card-hover)]"
+    >
+      <div className="relative h-14 w-14 shrink-0">
+        {hasRealImage ? (
+          <img
+            src={item.image}
+            alt={item.studentName || 'Placed alumni'}
+            loading="lazy"
+            className="h-14 w-14 rounded-full object-cover object-top border border-border"
+            onError={(e) => {
+              e.currentTarget.style.display = 'none'
+              const fallback = e.currentTarget.nextElementSibling
+              if (fallback) fallback.classList.remove('hidden')
+            }}
+          />
+        ) : null}
+        <div
+          className={`flex h-14 w-14 items-center justify-center rounded-full bg-primary-soft text-primary ${
+            hasRealImage ? 'hidden' : ''
+          }`}
+        >
+          <Briefcase size={22} aria-hidden="true" />
+        </div>
+      </div>
+
+      <div className="min-w-0">
+        <h3 className="text-base font-bold text-ink truncate">
+          {item.studentName || 'Alumni Placement'}
+        </h3>
+        <div className="text-sm font-medium text-primary truncate">
+          {item.jobRole}
+        </div>
+        <div className="mt-0.5 text-xs text-secondary flex items-center gap-1.5">
+          <span className="font-semibold text-navy">{item.companyName}</span>
+          {item.year && (
+            <>
+              <span aria-hidden="true">•</span>
+              <span>{item.year}</span>
+            </>
+          )}
+        </div>
+      </div>
+    </article>
+  )
+}
+
 export default function Placements() {
-  const partners = getActivePartners()
-  const achievements = getPublishedAchievements()
+  const partners = getActivePartners().filter((p) => Boolean(p?.companyName))
+  const achievements = getPublishedAchievements().filter((item) =>
+    Boolean(item?.companyName && item?.jobRole)
+  )
+
+  const placementWhatsAppUrl = getWhatsAppUrl(
+    `Hello ${institute.name}, I would like to know more about placement support and career preparation.`
+  )
+
+  const employerWhatsAppUrl = getWhatsAppUrl(
+    `Hello ${institute.name}, I represent an organization and would like to discuss hiring trained candidates.`
+  )
 
   return (
     <div>
       <SEO
         title="Placements & Career Support"
-        description="Comprehensive placement assistance for tech students: resume reviews, technical mock interviews, and hiring partner connections."
+        description="Career preparation and placement assistance for IT students: resume reviews, technical mock interviews, and employer introductions."
         canonicalUrl="/placements"
       />
 
-      <PageHeader
-        badge="Career Services"
-        title="100% Placement Support & Industry Connects"
-        description="We don't just teach code; we mentor you until you secure your dream software engineering and IT position."
-        breadcrumbs={[{ label: 'Placements' }]}
-      />
-
-      {/* Placement Preparation Roadmap */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <span className="text-xs font-bold text-[#2563EB] uppercase tracking-wider">
-            Placement Process
-          </span>
-          <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#1E3A5F] tracking-tight">
-            How Our Placement Cell Prepares You
-          </h2>
-          <p className="mt-3 text-base text-[#475569]">
-            A battle-tested 4-stage career assistance framework to ensure every student walks into job interviews fully prepared.
-          </p>
+      {/* 1. Editorial Introduction */}
+      <section className="bg-canvas pt-10 pb-14 sm:pt-14 sm:pb-16 border-b border-border">
+        <div className="container-page">
+          <div className="max-w-3xl">
+            <span className="eyebrow">Career Services</span>
+            <h1 className="mt-2.5 text-3xl sm:text-4xl font-bold text-ink tracking-tight leading-tight">
+              Placement Assistance &amp; Career Support
+            </h1>
+            <p className="mt-3.5 text-base sm:text-lg text-secondary leading-relaxed">
+              Structured career preparation, portfolio reviews, and interview readiness designed to help students transition into technical roles.
+            </p>
+          </div>
         </div>
+      </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {steps.map((item, idx) => {
-            const Icon = item.icon
-            return (
-              <div
-                key={idx}
-                className="rounded-2xl bg-white p-6 border border-[#E2E8F0] shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF4FF] text-[#2563EB]">
-                      <Icon size={22} />
-                    </div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#2563EB] bg-[#EAF4FF] px-2.5 py-1 rounded-md">
-                      {item.step}
-                    </span>
-                  </div>
-                  <h3 className="text-base font-bold text-[#1E3A5F]">{item.title}</h3>
-                  <p className="mt-2 text-xs text-[#475569] leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
+      {/* 2. Placement Achievements */}
+      <section className="bg-surface py-16 sm:py-20 border-b border-border">
+        <div className="container-page">
+          <div className="max-w-2xl mb-10">
+            <span className="eyebrow">Placement Highlights</span>
+            <h2 className="mt-2.5 text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+              Recent Student Placements
+            </h2>
+            <p className="mt-2.5 text-sm sm:text-base text-secondary leading-relaxed">
+              Published alumni placement updates shared with student permission.
+            </p>
+          </div>
 
-                <div className="mt-6 pt-4 border-t border-[#E2E8F0] flex items-center gap-1.5 text-xs text-[#2563EB] font-semibold">
-                  <CheckCircle2 size={14} className="text-[#2563EB]" /> Guided by Placement Mentors
-                </div>
+          {achievements.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {achievements.map((item) => (
+                <AchievementCard key={item.id} item={item} />
+              ))}
+            </div>
+          ) : (
+            <div className="surface-card border-dashed border-border-strong p-8 sm:p-10 text-center">
+              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-primary-soft text-primary mb-3">
+                <Briefcase size={20} aria-hidden="true" />
               </div>
-            )
-          })}
-        </div>
-      </div>
-
-      {/* Hiring Partners Section */}
-      {partners.length > 0 && (
-        <div className="bg-[#F8FAFC] py-16 border-y border-[#E2E8F0]">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="text-xs font-bold text-[#2563EB] uppercase tracking-wider">
-                Our Network
-              </span>
-              <h2 className="mt-2 text-3xl font-extrabold text-[#1E3A5F] tracking-tight">
-                Hiring Partners & Recruiters
-              </h2>
-              <p className="mt-3 text-sm text-[#475569]">
-                Companies where our certified students and alumni find lucrative technical roles.
+              <h3 className="text-base font-bold text-ink">
+                No placement records published yet
+              </h3>
+              <p className="mt-1.5 text-sm text-secondary max-w-md mx-auto">
+                Verified alumni placement highlights will appear here once published. Contact our admissions desk for recent batch details.
               </p>
             </div>
+          )}
+        </div>
+      </section>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6">
+      {/* 3. Hiring Partners */}
+      <section className="bg-canvas py-16 sm:py-20 border-b border-border">
+        <div className="container-page">
+          <div className="max-w-2xl mb-10">
+            <span className="eyebrow">Hiring Network</span>
+            <h2 className="mt-2.5 text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+              Companies &amp; Recruiting Organizations
+            </h2>
+            <p className="mt-2.5 text-sm sm:text-base text-secondary leading-relaxed">
+              Organizations across software, IT infrastructure, and technology services.
+            </p>
+          </div>
+
+          {partners.length > 0 ? (
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
               {partners.map((partner) => {
-                const hasRealLogo = partner.logo && partner.logo !== '/images/placeholder.svg'
-                const content = (
-                  <div className="flex h-24 w-full flex-col items-center justify-center rounded-2xl bg-white border border-[#E2E8F0] p-4 shadow-xs hover:border-[#60A5FA] hover:shadow-md transition-all text-center group">
+                const hasRealLogo =
+                  partner.logo && partner.logo !== '/images/placeholder.svg'
+                const cleanCompany = partner.companyName
+                  .replace(' (placeholder)', '')
+                  .trim()
+
+                const cardInner = (
+                  <div className="flex h-22 w-full flex-col items-center justify-center rounded-xl bg-surface border border-border p-4 transition-colors duration-150 hover:border-border-strong text-center">
                     {hasRealLogo ? (
                       <img
                         src={partner.logo}
-                        alt={`${partner.companyName} logo`}
-                        className="max-h-12 max-w-[120px] w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                        alt={`${cleanCompany} logo`}
+                        loading="lazy"
+                        className="max-h-10 max-w-[112px] w-auto object-contain"
                         onError={(e) => {
                           e.currentTarget.style.display = 'none'
                           const fallback = e.currentTarget.nextElementSibling
@@ -144,10 +224,18 @@ export default function Placements() {
                         }}
                       />
                     ) : null}
-                    <div className={`flex flex-col items-center ${hasRealLogo ? 'hidden' : ''}`}>
-                      <Building2 size={24} className="text-[#2563EB] mb-1" />
-                      <span className="text-xs font-bold text-[#1E3A5F] line-clamp-1">
-                        {partner.companyName.replace(' (placeholder)', '')}
+                    <div
+                      className={`flex flex-col items-center gap-1 ${
+                        hasRealLogo ? 'hidden' : ''
+                      }`}
+                    >
+                      <Building2
+                        size={20}
+                        className="text-primary"
+                        aria-hidden="true"
+                      />
+                      <span className="text-xs font-semibold text-ink line-clamp-1">
+                        {cleanCompany}
                       </span>
                     </div>
                   </div>
@@ -160,118 +248,132 @@ export default function Placements() {
                       href={partner.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      title={partner.companyName}
-                      className="block focus:outline-none"
+                      title={cleanCompany}
+                      className="block rounded-xl"
                     >
-                      {content}
+                      {cardInner}
                     </a>
                   )
                 }
 
-                return <div key={partner.id}>{content}</div>
+                return <div key={partner.id}>{cardInner}</div>
               })}
             </div>
-          </div>
+          ) : (
+            <div className="surface-card border-dashed border-border-strong p-8 text-center">
+              <p className="text-sm text-secondary">
+                Active recruiting organization listings are currently being updated.
+              </p>
+            </div>
+          )}
         </div>
-      )}
+      </section>
 
-      {/* Student Placement Highlights (if published) */}
-      {achievements.length > 0 && (
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold text-[#2563EB] uppercase tracking-wider">
-              Recent Placements
-            </span>
-            <h2 className="mt-2 text-3xl font-extrabold text-[#1E3A5F] tracking-tight">
-              Student Career Transformations
+      {/* 4. Career Preparation */}
+      <section className="bg-surface py-16 sm:py-20 border-b border-border">
+        <div className="container-page">
+          <div className="max-w-2xl mb-10">
+            <span className="eyebrow">Career Preparation</span>
+            <h2 className="mt-2.5 text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+              How Our Placement Cell Prepares You
             </h2>
-            <p className="mt-3 text-sm text-[#475569]">
-              Celebrating our students who transitioned into professional developer and analyst positions.
+            <p className="mt-2.5 text-sm sm:text-base text-secondary leading-relaxed">
+              A four-step preparation workflow that supports students from project completion through job interviews.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {achievements.map((item) => {
-              const hasRealImage = item.image && item.image !== '/images/placeholder.svg'
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {preparationPhases.map((phase) => {
+              const Icon = phase.icon
               return (
                 <div
-                  key={item.id}
-                  className="rounded-2xl bg-white p-6 border border-[#E2E8F0] shadow-xs hover:shadow-md transition-all flex items-center gap-4 group"
+                  key={phase.step}
+                  className="rounded-2xl border border-border bg-canvas/60 p-6 flex flex-col justify-between"
                 >
-                  <div className="relative h-16 w-16 shrink-0">
-                    {hasRealImage ? (
-                      <img
-                        src={item.image}
-                        alt={item.studentName || 'Placed student'}
-                        className="h-16 w-16 rounded-full object-cover border-2 border-[#2563EB] shadow-sm"
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none'
-                          const fallback = e.currentTarget.nextElementSibling
-                          if (fallback) fallback.classList.remove('hidden')
-                        }}
-                      />
-                    ) : null}
-                    <div
-                      className={`flex h-16 w-16 items-center justify-center rounded-full bg-[#EAF4FF] text-[#2563EB] font-bold ${
-                        hasRealImage ? 'hidden' : ''
-                      }`}
-                    >
-                      <Briefcase size={26} />
-                    </div>
-                  </div>
-
                   <div>
-                    {item.studentName ? (
-                      <h4 className="text-base font-bold text-[#1E3A5F] group-hover:text-[#2563EB] transition-colors">
-                        {item.studentName}
-                      </h4>
-                    ) : (
-                      <h4 className="text-base font-bold text-[#1E3A5F]">Alumni Placement</h4>
-                    )}
-                    <div className="text-xs font-semibold text-[#2563EB] mt-0.5">{item.jobRole}</div>
-                    <div className="text-xs text-[#475569] mt-1 flex items-center gap-1.5">
-                      <span className="font-medium text-[#1E3A5F]">{item.companyName}</span>
-                      <span>•</span>
-                      <span>{item.year}</span>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-soft text-primary">
+                        <Icon size={20} aria-hidden="true" />
+                      </div>
+                      <span className="font-mono-label text-xs text-primary bg-primary-soft px-2.5 py-1 rounded-md">
+                        PHASE {phase.step}
+                      </span>
                     </div>
+                    <h3 className="mt-5 text-base font-bold text-ink">
+                      {phase.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-secondary leading-relaxed">
+                      {phase.description}
+                    </p>
                   </div>
                 </div>
               )
             })}
           </div>
-        </div>
-      )}
 
-      {/* For Employers / Corporate Partnership Box */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-        <div className="rounded-3xl bg-[#EAF4FF] text-[#1E3A5F] p-8 sm:p-12 border border-[#BFDBFE] shadow-sm flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#2563EB] border border-[#BFDBFE]">
-              <Handshake size={14} className="text-[#2563EB]" /> Corporate Hiring
+          {/* Employer Connect Note */}
+          <div className="mt-10 rounded-2xl border border-border bg-canvas p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+                <Handshake size={15} aria-hidden="true" />
+                <span>For Employers</span>
+              </div>
+              <h3 className="mt-2 text-xl font-bold text-ink">
+                Looking to Hire Trained Tech Candidates?
+              </h3>
+              <p className="mt-1.5 text-sm text-secondary leading-relaxed">
+                Connect with our placement cell to coordinate technical hiring discussions for trained learners across software, cloud, networking, and IT support tracks.
+              </p>
             </div>
-            <h3 className="text-2xl sm:text-3xl font-bold text-[#1E3A5F]">
-              Are You an Employer Looking to Hire Skilled Tech Talent?
-            </h3>
-            <p className="text-sm text-[#475569] leading-relaxed">
-              We train students in full-stack engineering, Python, data analytics, and cloud platforms with rigorous hands-on testing. Partner with our placement cell for zero-cost campus hiring drives and immediate job-ready candidates.
-            </p>
+
+            <a
+              href={employerWhatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-secondary shrink-0 self-start md:self-auto text-whatsapp hover:border-whatsapp/40 hover:bg-whatsapp-soft"
+            >
+              <MessageCircle size={16} aria-hidden="true" />
+              <span>Connect on WhatsApp</span>
+            </a>
           </div>
-
-          <a
-            href={getWhatsAppUrl(
-              'Hello! I represent an organization and would like to discuss campus hiring and hiring partnerships with your institute.'
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3.5 text-sm font-bold text-white shadow-md hover:bg-[#1D4ED8] transition-colors"
-          >
-            <MessageCircle size={18} />
-            <span>Connect on WhatsApp to Hire</span>
-          </a>
         </div>
-      </div>
+      </section>
 
-      <CTASection />
+      {/* 5. Closing Enquiry CTA */}
+      <section className="bg-surface py-12 sm:py-16">
+        <div className="container-page">
+          <div className="rounded-2xl bg-navy px-6 py-12 sm:px-12 sm:py-16 text-center text-white border border-navy-border shadow-[var(--shadow-elevated)]">
+            <div className="mx-auto max-w-2xl">
+              <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                Have Questions About Career Support?
+              </h2>
+              <p className="mt-4 text-base sm:text-lg text-slate-200 leading-relaxed">
+                Speak with our admissions team to explore course options, practical training schedules, and career preparation guidance.
+              </p>
+
+              <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                <Link
+                  to="/contact"
+                  className="btn btn-lg w-full sm:w-auto bg-white text-ink hover:bg-primary-soft shadow-sm"
+                >
+                  <span>Contact Admissions</span>
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+
+                <a
+                  href={placementWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-lg w-full sm:w-auto border border-white/30 bg-white/10 text-white hover:bg-white/20"
+                >
+                  <MessageCircle size={18} aria-hidden="true" />
+                  <span>Enquire on WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }
