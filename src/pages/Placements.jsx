@@ -1,3 +1,4 @@
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   FileText,
@@ -9,7 +10,9 @@ import {
   Briefcase,
   MessageCircle,
   ArrowRight,
+  User,
 } from 'lucide-react'
+import { motion, useReducedMotion } from 'framer-motion'
 import SEO from '../components/common/SEO'
 import institute from '../data/institute'
 import {
@@ -17,7 +20,15 @@ import {
   getPublishedAchievements,
 } from '../utils/placementHelpers'
 import { getWhatsAppUrl } from '../utils/whatsapp'
-import usePointerInteraction from '../hooks/usePointerInteraction'
+import { colors, sharedStyles } from '../styles/theme'
+
+const EASE_OUT = [0.22, 1, 0.36, 1]
+
+function cleanCompanyName(name) {
+  return String(name || '')
+    .replace(/\s*\(placeholder\)\s*/gi, '')
+    .trim()
+}
 
 const preparationPhases = [
   {
@@ -50,75 +61,152 @@ const preparationPhases = [
   },
 ]
 
-function AchievementCard({ item }) {
-  const { ref, canInteract, handlers } = usePointerInteraction({ maxTilt: 2.5 })
-  const hasRealImage =
-    item.image && item.image !== '/images/placeholder.svg'
+const styles = {
+  mediaFallback: {
+    width: '100%',
+    height: '100%',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#f8fafc',
+    color: colors.primary,
+  },
+  partnerTile: {
+    display: 'flex',
+    height: '5.5rem',
+    width: '100%',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: '0.75rem',
+    backgroundColor: colors.surface,
+    border: `1px solid ${colors.border}`,
+    padding: '1rem',
+    textAlign: 'center',
+    '--ui-bg': colors.surface,
+    '--ui-bg-hover': colors.surface,
+    '--ui-border': colors.border,
+    '--ui-border-hover': colors.borderStrong,
+  },
+  phaseCard: {
+    borderRadius: '1rem',
+    border: `1px solid ${colors.border}`,
+    backgroundColor: 'rgb(248 250 252 / 0.6)',
+    padding: '1.25rem',
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'space-between',
+  },
+}
+
+function StudentProfileCard({ item, idx, shouldReduceMotion }) {
+  const [photoError, setPhotoError] = useState(false)
+
+  const displayName = item.studentName || 'Placed Graduate'
+  const cleanCompany = cleanCompanyName(item.companyName)
+  const hasRealPhoto =
+    Boolean(item.image) && item.image !== '/images/placeholder.svg' && !photoError
+
+  const altParts = [item.studentName || 'Placed student']
+  if (item.jobRole) altParts.push(item.jobRole)
+  if (cleanCompany) altParts.push(`at ${cleanCompany}`)
 
   return (
-    <article
-      ref={ref}
-      {...handlers}
-      style={
-        canInteract
-          ? {
-              transform:
-                'perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(calc(var(--hover-active, 0) * -2px))',
-              transition:
-                'transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, border-color 200ms ease',
-            }
-          : undefined
-      }
-      className="surface-card p-5 flex items-center gap-4 transition-[box-shadow,border-color] duration-200 hover:border-primary/40 hover:shadow-[var(--shadow-card-hover)]"
+    <motion.article
+      className="sp-card"
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{
+        duration: shouldReduceMotion ? 0 : 0.4,
+        delay: shouldReduceMotion ? 0 : Math.min(idx, 4) * 0.045,
+        ease: EASE_OUT,
+      }}
     >
-      <div className="relative h-14 w-14 shrink-0">
-        {hasRealImage ? (
+      <div className="sp-media">
+        {hasRealPhoto ? (
           <img
             src={item.image}
-            alt={item.studentName || 'Placed alumni'}
-            loading="lazy"
-            className="h-14 w-14 rounded-full object-cover object-top border border-border"
-            onError={(e) => {
-              e.currentTarget.style.display = 'none'
-              const fallback = e.currentTarget.nextElementSibling
-              if (fallback) fallback.classList.remove('hidden')
-            }}
+            alt={altParts.join(' ')}
+            loading={idx < 5 ? 'eager' : 'lazy'}
+            decoding="async"
+            className="sp-media-img"
+            onError={() => setPhotoError(true)}
           />
-        ) : null}
-        <div
-          className={`flex h-14 w-14 items-center justify-center rounded-full bg-primary-soft text-primary ${
-            hasRealImage ? 'hidden' : ''
-          }`}
-        >
-          <Briefcase size={22} aria-hidden="true" />
-        </div>
+        ) : (
+          <div style={styles.mediaFallback} aria-hidden="true">
+            <User size={32} strokeWidth={1.6} />
+          </div>
+        )}
       </div>
 
-      <div className="min-w-0">
-        <h3 className="text-base font-bold text-ink truncate">
-          {item.studentName || 'Alumni Placement'}
-        </h3>
-        <div className="text-sm font-medium text-primary truncate">
-          {item.jobRole}
-        </div>
-        <div className="mt-0.5 text-xs text-secondary flex items-center gap-1.5">
-          <span className="font-semibold text-navy">{item.companyName}</span>
-          {item.year && (
-            <>
-              <span aria-hidden="true">•</span>
-              <span>{item.year}</span>
-            </>
-          )}
-        </div>
+      <div className="sp-body">
+        <h3 className="sp-name truncate-1">{displayName}</h3>
+        {cleanCompany && (
+          <p className="sp-company truncate-1">{cleanCompany}</p>
+        )}
+        {item.jobRole && (
+          <p className="sp-role truncate-1">{item.jobRole}</p>
+        )}
       </div>
-    </article>
+    </motion.article>
   )
 }
 
+function HiringPartnerCard({ partner }) {
+  const [logoError, setLogoError] = useState(false)
+  const hasRealLogo =
+    partner.logo && partner.logo !== '/images/placeholder.svg' && !logoError
+  const cleanCompany = cleanCompanyName(partner.companyName)
+
+  const cardInner = (
+    <div className="ui-hover-surface" style={styles.partnerTile}>
+      {hasRealLogo ? (
+        <img
+          src={partner.logo}
+          alt={`${cleanCompany} logo`}
+          loading="lazy"
+          style={{ maxHeight: '2.5rem', maxWidth: '112px', width: 'auto', objectFit: 'contain' }}
+          onError={() => setLogoError(true)}
+        />
+      ) : (
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.25rem' }}>
+          <Building2 size={20} style={{ color: colors.primary }} aria-hidden="true" />
+          <span className="clamp-1" style={{ fontSize: '0.75rem', fontWeight: 600, color: colors.ink }}>
+            {cleanCompany}
+          </span>
+        </div>
+      )}
+    </div>
+  )
+
+  if (partner.website) {
+    return (
+      <a
+        href={partner.website}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={cleanCompany}
+        style={{ display: 'block', borderRadius: '0.75rem' }}
+      >
+        {cardInner}
+      </a>
+    )
+  }
+
+  return <div>{cardInner}</div>
+}
+
 export default function Placements() {
-  const partners = getActivePartners().filter((p) => Boolean(p?.companyName))
-  const achievements = getPublishedAchievements().filter((item) =>
-    Boolean(item?.companyName && item?.jobRole)
+  const shouldReduceMotion = useReducedMotion()
+
+  const partners = useMemo(
+    () => getActivePartners().filter((p) => Boolean(p?.companyName)),
+    []
+  )
+  const achievements = useMemo(
+    () => getPublishedAchievements().filter((item) => Boolean(item?.companyName || item?.jobRole || item?.studentName)),
+    []
   )
 
   const placementWhatsAppUrl = getWhatsAppUrl(
@@ -137,49 +225,72 @@ export default function Placements() {
         canonicalUrl="/placements"
       />
 
-      {/* 1. Editorial Introduction */}
-      <section className="bg-canvas pt-10 pb-14 sm:pt-14 sm:pb-16 border-b border-border">
+      {/* Intro */}
+      <section
+        className="r-section-pt-10-14-pb-14-16"
+        style={{ backgroundColor: colors.canvas, borderBottom: `1px solid ${colors.border}` }}
+      >
         <div className="container-page">
-          <div className="max-w-3xl">
-            <span className="eyebrow">Career Services</span>
-            <h1 className="mt-2.5 text-3xl sm:text-4xl font-bold text-ink tracking-tight leading-tight">
+          <div style={{ maxWidth: '48rem' }}>
+            <span style={sharedStyles.eyebrow}>Career Services</span>
+            <h1 className="r-h1-30-36" style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em', lineHeight: 1.2 }}>
               Placement Assistance &amp; Career Support
             </h1>
-            <p className="mt-3.5 text-base sm:text-lg text-secondary leading-relaxed">
+            <p className="r-lead-16-18" style={{ marginTop: '0.875rem', color: colors.secondary, lineHeight: 1.625 }}>
               Structured career preparation, portfolio reviews, and interview readiness designed to help students transition into technical roles.
             </p>
           </div>
         </div>
       </section>
 
-      {/* 2. Placement Achievements */}
-      <section className="bg-surface py-16 sm:py-20 border-b border-border">
+      {/* Clean Minimal Student Profile Grid */}
+      <section
+        aria-labelledby="recent-placements-heading"
+        className="r-section-py-16-20"
+        style={{ backgroundColor: colors.surface, borderBottom: `1px solid ${colors.border}` }}
+      >
         <div className="container-page">
-          <div className="max-w-2xl mb-10">
-            <span className="eyebrow">Placement Highlights</span>
-            <h2 className="mt-2.5 text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+          <div style={{ maxWidth: '42rem', marginBottom: '1.75rem' }}>
+            <span style={sharedStyles.eyebrow}>Placement Highlights</span>
+            <h2
+              id="recent-placements-heading"
+              className="r-h2-24-30"
+              style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em' }}
+            >
               Recent Student Placements
             </h2>
-            <p className="mt-2.5 text-sm sm:text-base text-secondary leading-relaxed">
+            <p className="r-body-14-16" style={{ marginTop: '0.625rem', color: colors.secondary, lineHeight: 1.625 }}>
               Published alumni placement updates shared with student permission.
             </p>
           </div>
 
           {achievements.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {achievements.map((item) => (
-                <AchievementCard key={item.id} item={item} />
+            <div className="sp-grid">
+              {achievements.map((item, idx) => (
+                <StudentProfileCard
+                  key={item.id}
+                  item={item}
+                  idx={idx}
+                  shouldReduceMotion={shouldReduceMotion}
+                />
               ))}
             </div>
           ) : (
-            <div className="surface-card border-dashed border-border-strong p-8 sm:p-10 text-center">
-              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-primary-soft text-primary mb-3">
+            <div
+              style={{
+                ...sharedStyles.surfaceCard,
+                border: `1px dashed ${colors.borderStrong}`,
+                padding: '2.5rem',
+                textAlign: 'center',
+              }}
+            >
+              <div style={{ ...sharedStyles.iconWell, height: '2.75rem', width: '2.75rem', marginInline: 'auto', marginBottom: '0.75rem' }}>
                 <Briefcase size={20} aria-hidden="true" />
               </div>
-              <h3 className="text-base font-bold text-ink">
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: colors.ink }}>
                 No placement records published yet
               </h3>
-              <p className="mt-1.5 text-sm text-secondary max-w-md mx-auto">
+              <p style={{ marginTop: '0.375rem', fontSize: '0.875rem', color: colors.secondary, maxWidth: '28rem', marginInline: 'auto' }}>
                 Verified alumni placement highlights will appear here once published. Contact our admissions desk for recent batch details.
               </p>
             </div>
@@ -187,81 +298,38 @@ export default function Placements() {
         </div>
       </section>
 
-      {/* 3. Hiring Partners */}
-      <section className="bg-canvas py-16 sm:py-20 border-b border-border">
+      {/* Hiring Partners */}
+      <section
+        className="r-section-py-16-20"
+        style={{ backgroundColor: colors.canvas, borderBottom: `1px solid ${colors.border}` }}
+      >
         <div className="container-page">
-          <div className="max-w-2xl mb-10">
-            <span className="eyebrow">Hiring Network</span>
-            <h2 className="mt-2.5 text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+          <div style={{ maxWidth: '42rem', marginBottom: '1.75rem' }}>
+            <span style={sharedStyles.eyebrow}>Hiring Network</span>
+            <h2 className="r-h2-24-30" style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em' }}>
               Companies &amp; Recruiting Organizations
             </h2>
-            <p className="mt-2.5 text-sm sm:text-base text-secondary leading-relaxed">
+            <p className="r-body-14-16" style={{ marginTop: '0.625rem', color: colors.secondary, lineHeight: 1.625 }}>
               Organizations across software, IT infrastructure, and technology services.
             </p>
           </div>
 
           {partners.length > 0 ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
-              {partners.map((partner) => {
-                const hasRealLogo =
-                  partner.logo && partner.logo !== '/images/placeholder.svg'
-                const cleanCompany = partner.companyName
-                  .replace(' (placeholder)', '')
-                  .trim()
-
-                const cardInner = (
-                  <div className="flex h-22 w-full flex-col items-center justify-center rounded-xl bg-surface border border-border p-4 transition-colors duration-150 hover:border-border-strong text-center">
-                    {hasRealLogo ? (
-                      <img
-                        src={partner.logo}
-                        alt={`${cleanCompany} logo`}
-                        loading="lazy"
-                        className="max-h-10 max-w-[112px] w-auto object-contain"
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none'
-                          const fallback = e.currentTarget.nextElementSibling
-                          if (fallback) fallback.classList.remove('hidden')
-                        }}
-                      />
-                    ) : null}
-                    <div
-                      className={`flex flex-col items-center gap-1 ${
-                        hasRealLogo ? 'hidden' : ''
-                      }`}
-                    >
-                      <Building2
-                        size={20}
-                        className="text-primary"
-                        aria-hidden="true"
-                      />
-                      <span className="text-xs font-semibold text-ink line-clamp-1">
-                        {cleanCompany}
-                      </span>
-                    </div>
-                  </div>
-                )
-
-                if (partner.website) {
-                  return (
-                    <a
-                      key={partner.id}
-                      href={partner.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={cleanCompany}
-                      className="block rounded-xl"
-                    >
-                      {cardInner}
-                    </a>
-                  )
-                }
-
-                return <div key={partner.id}>{cardInner}</div>
-              })}
+            <div className="r-partners-grid" style={{ gap: '1rem' }}>
+              {partners.map((partner) => (
+                <HiringPartnerCard key={partner.id} partner={partner} />
+              ))}
             </div>
           ) : (
-            <div className="surface-card border-dashed border-border-strong p-8 text-center">
-              <p className="text-sm text-secondary">
+            <div
+              style={{
+                ...sharedStyles.surfaceCard,
+                border: `1px dashed ${colors.borderStrong}`,
+                padding: '2rem',
+                textAlign: 'center',
+              }}
+            >
+              <p style={{ fontSize: '0.875rem', color: colors.secondary }}>
                 Active recruiting organization listings are currently being updated.
               </p>
             </div>
@@ -269,40 +337,48 @@ export default function Placements() {
         </div>
       </section>
 
-      {/* 4. Career Preparation */}
-      <section className="bg-surface py-16 sm:py-20 border-b border-border">
+      {/* Career Preparation */}
+      <section
+        className="r-section-py-16-20"
+        style={{ backgroundColor: colors.surface, borderBottom: `1px solid ${colors.border}` }}
+      >
         <div className="container-page">
-          <div className="max-w-2xl mb-10">
-            <span className="eyebrow">Career Preparation</span>
-            <h2 className="mt-2.5 text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+          <div style={{ maxWidth: '42rem', marginBottom: '1.75rem' }}>
+            <span style={sharedStyles.eyebrow}>Career Preparation</span>
+            <h2 className="r-h2-24-30" style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em' }}>
               How Our Placement Cell Prepares You
             </h2>
-            <p className="mt-2.5 text-sm sm:text-base text-secondary leading-relaxed">
+            <p className="r-body-14-16" style={{ marginTop: '0.625rem', color: colors.secondary, lineHeight: 1.625 }}>
               A four-step preparation workflow that supports students from project completion through job interviews.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="r-grid-2-sm-4-lg" style={{ gap: '1.125rem' }}>
             {preparationPhases.map((phase) => {
               const Icon = phase.icon
               return (
-                <div
-                  key={phase.step}
-                  className="rounded-2xl border border-border bg-canvas/60 p-6 flex flex-col justify-between"
-                >
+                <div key={phase.step} style={styles.phaseCard}>
                   <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-soft text-primary">
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+                      <div style={sharedStyles.iconWell}>
                         <Icon size={20} aria-hidden="true" />
                       </div>
-                      <span className="font-mono-label text-xs text-primary bg-primary-soft px-2.5 py-1 rounded-md">
+                      <span
+                        style={{
+                          ...sharedStyles.monoLabel,
+                          color: colors.primary,
+                          backgroundColor: colors.primarySoft,
+                          padding: '0.25rem 0.625rem',
+                          borderRadius: '0.375rem',
+                        }}
+                      >
                         PHASE {phase.step}
                       </span>
                     </div>
-                    <h3 className="mt-5 text-base font-bold text-ink">
+                    <h3 style={{ marginTop: '1.25rem', fontSize: '1rem', fontWeight: 700, color: colors.ink }}>
                       {phase.title}
                     </h3>
-                    <p className="mt-2 text-sm text-secondary leading-relaxed">
+                    <p style={{ marginTop: '0.5rem', fontSize: '0.875rem', color: colors.secondary, lineHeight: 1.625 }}>
                       {phase.description}
                     </p>
                   </div>
@@ -311,17 +387,26 @@ export default function Placements() {
             })}
           </div>
 
-          {/* Employer Connect Note */}
-          <div className="mt-10 rounded-2xl border border-border bg-canvas p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+          {/* Employer Connect */}
+          <div
+            className="r-section-header r-card-pad-lg"
+            style={{
+              marginTop: '1.75rem',
+              borderRadius: '1rem',
+              border: `1px solid ${colors.border}`,
+              backgroundColor: colors.canvas,
+              alignItems: 'center',
+            }}
+          >
+            <div style={{ maxWidth: '42rem' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em', color: colors.primary }}>
                 <Handshake size={15} aria-hidden="true" />
                 <span>For Employers</span>
               </div>
-              <h3 className="mt-2 text-xl font-bold text-ink">
+              <h3 style={{ marginTop: '0.5rem', fontSize: '1.25rem', fontWeight: 700, color: colors.ink }}>
                 Looking to Hire Trained Tech Candidates?
               </h3>
-              <p className="mt-1.5 text-sm text-secondary leading-relaxed">
+              <p style={{ marginTop: '0.375rem', fontSize: '0.875rem', color: colors.secondary, lineHeight: 1.625 }}>
                 Connect with our placement cell to coordinate technical hiring discussions for trained learners across software, cloud, networking, and IT support tracks.
               </p>
             </div>
@@ -330,7 +415,8 @@ export default function Placements() {
               href={employerWhatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-secondary shrink-0 self-start md:self-auto text-whatsapp hover:border-whatsapp/40 hover:bg-whatsapp-soft"
+              className="ui-btn"
+              style={{ ...sharedStyles.btnSecondaryWhatsapp, flexShrink: 0, alignSelf: 'flex-start' }}
             >
               <MessageCircle size={16} aria-hidden="true" />
               <span>Connect on WhatsApp</span>
@@ -339,22 +425,23 @@ export default function Placements() {
         </div>
       </section>
 
-      {/* 5. Closing Enquiry CTA */}
-      <section className="bg-surface py-12 sm:py-16">
+      {/* Closing CTA */}
+      <section className="r-section-py-12-16" style={{ backgroundColor: colors.surface }}>
         <div className="container-page">
-          <div className="rounded-2xl bg-navy px-6 py-12 sm:px-12 sm:py-16 text-center text-white border border-navy-border shadow-[var(--shadow-elevated)]">
-            <div className="mx-auto max-w-2xl">
-              <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          <div className="r-cta-card" style={{ ...sharedStyles.darkBannerCard, textAlign: 'center' }}>
+            <div style={{ marginInline: 'auto', maxWidth: '42rem' }}>
+              <h2 className="r-h2-30-36" style={{ fontWeight: 700, color: colors.white, letterSpacing: '-0.025em' }}>
                 Have Questions About Career Support?
               </h2>
-              <p className="mt-4 text-base sm:text-lg text-slate-200 leading-relaxed">
+              <p className="r-lead-16-18" style={{ marginTop: '1rem', color: colors.slate200, lineHeight: 1.625 }}>
                 Speak with our admissions team to explore course options, practical training schedules, and career preparation guidance.
               </p>
 
-              <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+              <div className="r-cta-row" style={{ marginTop: '1.5rem' }}>
                 <Link
                   to="/contact"
-                  className="btn btn-lg w-full sm:w-auto bg-white text-ink hover:bg-primary-soft shadow-sm"
+                  className="ui-btn ui-btn-lg r-btn-w-auto-sm"
+                  style={sharedStyles.btnOnDarkWhite}
                 >
                   <span>Contact Admissions</span>
                   <ArrowRight size={18} aria-hidden="true" />
@@ -364,7 +451,8 @@ export default function Placements() {
                   href={placementWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-lg w-full sm:w-auto border border-white/30 bg-white/10 text-white hover:bg-white/20"
+                  className="ui-btn ui-btn-lg r-btn-w-auto-sm"
+                  style={sharedStyles.btnOnDarkGhost}
                 >
                   <MessageCircle size={18} aria-hidden="true" />
                   <span>Enquire on WhatsApp</span>

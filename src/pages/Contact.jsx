@@ -12,6 +12,65 @@ import SEO from '../components/common/SEO'
 import institute from '../data/institute'
 import { getActiveCourses } from '../utils/courseHelpers'
 import { getWhatsAppUrl } from '../utils/whatsapp'
+import { colors, shadows, sharedStyles } from '../styles/theme'
+
+const styles = {
+  infoCard: {
+    ...sharedStyles.surfaceCard,
+    padding: '1rem 1.125rem',
+    display: 'flex',
+    alignItems: 'flex-start',
+    gap: '0.875rem',
+  },
+  fieldLabel: {
+    display: 'block',
+    fontSize: '0.75rem',
+    fontWeight: 600,
+    textTransform: 'uppercase',
+    letterSpacing: '0.05em',
+    color: colors.ink,
+    marginBottom: '0.375rem',
+  },
+  errorText: {
+    marginTop: '0.375rem',
+    fontSize: '0.75rem',
+    fontWeight: 500,
+    color: colors.red600,
+  },
+  contactLink: {
+    display: 'inline-flex',
+    minHeight: '2.5rem',
+    alignItems: 'center',
+    paddingBlock: '0.25rem',
+    fontWeight: 500,
+    borderRadius: '0.125rem',
+    '--ui-bg': 'transparent',
+    '--ui-bg-hover': 'transparent',
+    '--ui-color': colors.secondary,
+    '--ui-color-hover': colors.primary,
+    '--ui-border': 'transparent',
+    '--ui-border-hover': 'transparent',
+    color: colors.secondary,
+  },
+  mapsLink: {
+    marginTop: '0.375rem',
+    display: 'inline-flex',
+    minHeight: '2.5rem',
+    alignItems: 'center',
+    gap: '0.375rem',
+    paddingBlock: '0.375rem',
+    fontSize: '0.75rem',
+    fontWeight: 600,
+    borderRadius: '0.125rem',
+    '--ui-bg': 'transparent',
+    '--ui-bg-hover': 'transparent',
+    '--ui-color': colors.primary,
+    '--ui-color-hover': colors.primaryHover,
+    '--ui-border': 'transparent',
+    '--ui-border-hover': 'transparent',
+    color: colors.primary,
+  },
+}
 
 export default function Contact() {
   const courses = getActiveCourses()
@@ -119,15 +178,18 @@ export default function Contact() {
         canonicalUrl="/contact"
       />
 
-      {/* 1. Editorial Introduction */}
-      <section className="bg-canvas pt-10 pb-12 sm:pt-14 sm:pb-14 border-b border-border">
+      {/* Editorial Introduction */}
+      <section
+        className="r-section-pt-10-14-pb-14-16"
+        style={{ backgroundColor: colors.canvas, borderBottom: `1px solid ${colors.border}` }}
+      >
         <div className="container-page">
-          <div className="max-w-2xl">
-            <span className="eyebrow">Admissions &amp; Contact</span>
-            <h1 className="mt-2.5 text-3xl sm:text-4xl font-bold text-ink tracking-tight leading-tight">
+          <div style={{ maxWidth: '42rem' }}>
+            <span style={sharedStyles.eyebrow}>Admissions &amp; Contact</span>
+            <h1 className="r-h1-30-36" style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em', lineHeight: 1.2 }}>
               Let&apos;s Start Your Learning Journey.
             </h1>
-            <p className="mt-3 text-base sm:text-lg text-secondary leading-relaxed">
+            <p className="r-lead-16-18" style={{ marginTop: '0.75rem', color: colors.secondary, lineHeight: 1.625 }}>
               Have questions about course syllabi, schedules, or admissions? Reach our team directly or send a structured course enquiry.
             </p>
           </div>
@@ -135,32 +197,32 @@ export default function Contact() {
       </section>
 
       {/* Main Two-Column Contact Layout */}
-      <section className="bg-surface py-12 sm:py-16">
+      <section className="r-section-py-12-16" style={{ backgroundColor: colors.surface }}>
         <div className="container-page">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* Left Column (5 cols): Verified Contact Info, Location & Direct WhatsApp */}
-            <div className="lg:col-span-5 space-y-5">
+          <div className="r-grid-12-lg" style={{ gap: '1.75rem 2.25rem', alignItems: 'flex-start' }}>
+            {/* Left Column */}
+            <div className="r-lg-col-span-5" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               <div>
-                <h2 className="text-xl sm:text-2xl font-bold text-ink">
+                <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: colors.ink }}>
                   Contact Information
                 </h2>
-                <p className="mt-1.5 text-sm text-secondary leading-relaxed">
+                <p style={{ marginTop: '0.375rem', fontSize: '0.875rem', color: colors.secondary, lineHeight: 1.625 }}>
                   Reach {institute.name} through phone, email, campus visit, or WhatsApp.
                 </p>
               </div>
 
-              {/* Phone */}
-              <div className="surface-card p-5 flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
+              <div style={styles.infoCard}>
+                <div style={sharedStyles.iconWell}>
                   <Phone size={19} aria-hidden="true" />
                 </div>
-                <div className="min-w-0">
-                  <h3 className="text-sm font-bold text-ink">Phone</h3>
-                  <div className="mt-1 space-y-0.5 text-sm">
+                <div style={{ minWidth: 0 }}>
+                  <h3 style={{ fontSize: '0.875rem', fontWeight: 700, color: colors.ink }}>Phone</h3>
+                  <div style={{ marginTop: '0.25rem', display: 'flex', flexDirection: 'column', gap: '0.125rem', fontSize: '0.875rem' }}>
                     <div>
                       <a
                         href={`tel:${institute.phone}`}
-                        className="inline-flex min-h-10 items-center py-1 font-medium text-secondary hover:text-primary transition-colors rounded-sm"
+                        className="ui-hover-surface"
+                        style={styles.contactLink}
                       >
                         {institute.phone}
                       </a>
@@ -169,11 +231,12 @@ export default function Contact() {
                       <div>
                         <a
                           href={`tel:${institute.alternatePhone}`}
-                          className="inline-flex min-h-10 items-center py-1 font-medium text-secondary hover:text-primary transition-colors rounded-sm"
+                          className="ui-hover-surface"
+                          style={styles.contactLink}
                         >
                           <span>
                             {institute.alternatePhone}{' '}
-                            <span className="text-xs text-muted">(Alternate)</span>
+                            <span style={{ fontSize: '0.75rem', color: colors.muted }}>(Alternate)</span>
                           </span>
                         </a>
                       </div>
@@ -182,17 +245,17 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* Email */}
-              <div className="surface-card p-5 flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
+              <div style={styles.infoCard}>
+                <div style={sharedStyles.iconWell}>
                   <Mail size={19} aria-hidden="true" />
                 </div>
-                <div className="min-w-0">
-                  <h3 className="text-sm font-bold text-ink">Email</h3>
-                  <p className="mt-1 text-sm">
+                <div style={{ minWidth: 0 }}>
+                  <h3 style={{ fontSize: '0.875rem', fontWeight: 700, color: colors.ink }}>Email</h3>
+                  <p style={{ marginTop: '0.25rem', fontSize: '0.875rem' }}>
                     <a
                       href={`mailto:${institute.email}`}
-                      className="inline-flex min-h-10 items-center py-1 font-medium text-secondary hover:text-primary transition-colors break-all rounded-sm"
+                      className="ui-hover-surface"
+                      style={{ ...styles.contactLink, wordBreak: 'break-all' }}
                     >
                       {institute.email}
                     </a>
@@ -200,16 +263,15 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* Location / Address */}
-              <div className="surface-card p-5 flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
+              <div style={styles.infoCard}>
+                <div style={sharedStyles.iconWell}>
                   <MapPin size={19} aria-hidden="true" />
                 </div>
-                <div className="min-w-0">
-                  <h3 className="text-sm font-bold text-ink">
+                <div style={{ minWidth: 0 }}>
+                  <h3 style={{ fontSize: '0.875rem', fontWeight: 700, color: colors.ink }}>
                     Institute Address
                   </h3>
-                  <p className="mt-1.5 text-sm text-secondary leading-relaxed">
+                  <p style={{ marginTop: '0.375rem', fontSize: '0.875rem', color: colors.secondary, lineHeight: 1.625 }}>
                     {institute.address}
                   </p>
                   {institute.googleMapsLink && (
@@ -217,7 +279,8 @@ export default function Contact() {
                       href={institute.googleMapsLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-1.5 inline-flex min-h-10 items-center gap-1.5 py-1.5 text-xs font-semibold text-primary hover:text-primary-hover transition-colors rounded-sm"
+                      className="ui-hover-surface"
+                      style={styles.mapsLink}
                     >
                       <span>View Directions on Google Maps</span>
                       <ExternalLink size={12} aria-hidden="true" />
@@ -226,20 +289,30 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* Single Clear WhatsApp Contact Action */}
               {institute.whatsappNumber && (
-                <div className="rounded-2xl border border-border bg-canvas p-5 space-y-3">
-                  <h3 className="text-sm font-bold text-ink">
+                <div
+                  style={{
+                    borderRadius: '1rem',
+                    border: `1px solid ${colors.border}`,
+                    backgroundColor: colors.canvas,
+                    padding: '1.25rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.75rem',
+                  }}
+                >
+                  <h3 style={{ fontSize: '0.875rem', fontWeight: 700, color: colors.ink }}>
                     Direct WhatsApp Desk
                   </h3>
-                  <p className="text-sm text-secondary leading-relaxed">
+                  <p style={{ fontSize: '0.875rem', color: colors.secondary, lineHeight: 1.625 }}>
                     Prefer a quick message? Chat directly with our admissions counselor for course details and batch availability.
                   </p>
                   <a
                     href={directChatUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-whatsapp w-full sm:w-auto"
+                    className="ui-btn r-btn-w-auto-sm"
+                    style={{ ...sharedStyles.btnWhatsapp, alignSelf: 'flex-start' }}
                   >
                     <MessageCircle size={17} aria-hidden="true" />
                     <span>Chat on WhatsApp</span>
@@ -248,35 +321,54 @@ export default function Contact() {
               )}
             </div>
 
-            {/* Right Column (7 cols): Course Enquiry Form */}
-            <div className="lg:col-span-7">
-              <div className="surface-card p-6 sm:p-8 shadow-[var(--shadow-card-hover)]">
-                <div className="mb-6 pb-5 border-b border-border">
-                  <h2 className="text-xl sm:text-2xl font-bold text-ink">
+            {/* Right Column: Enquiry Form */}
+            <div className="r-lg-col-span-7">
+              <div
+                className="r-card-pad-lg"
+                style={{
+                  ...sharedStyles.surfaceCard,
+                  boxShadow: shadows.cardHover,
+                }}
+              >
+                <div style={{ marginBottom: '1.25rem', paddingBottom: '1rem', borderBottom: `1px solid ${colors.border}` }}>
+                  <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: colors.ink }}>
                     Course &amp; Admissions Enquiry
                   </h2>
-                  <p className="mt-1.5 text-sm text-secondary leading-relaxed">
+                  <p style={{ marginTop: '0.375rem', fontSize: '0.875rem', color: colors.secondary, lineHeight: 1.625 }}>
                     Share your details and preferred program below. Submitting opens a pre-filled WhatsApp enquiry with our team.
                   </p>
                 </div>
 
                 {submittedUrl ? (
-                  <div className="py-10 text-center space-y-4">
-                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp-soft text-whatsapp">
+                  <div style={{ paddingBlock: '2.5rem', textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                    <div
+                      style={{
+                        marginInline: 'auto',
+                        display: 'flex',
+                        height: '3.5rem',
+                        width: '3.5rem',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        borderRadius: '9999px',
+                        backgroundColor: colors.whatsappSoft,
+                        color: colors.whatsapp,
+                      }}
+                    >
                       <CheckCircle2 size={28} aria-hidden="true" />
                     </div>
-                    <h3 className="text-xl font-bold text-ink">
+                    <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: colors.ink }}>
                       Enquiry Prepared for WhatsApp
                     </h3>
-                    <p className="text-sm text-secondary max-w-md mx-auto leading-relaxed">
+                    <p style={{ fontSize: '0.875rem', color: colors.secondary, maxWidth: '28rem', marginInline: 'auto', lineHeight: 1.625 }}>
                       Your course enquiry has been formatted for WhatsApp. If the chat window did not open automatically, use the link below.
                     </p>
-                    <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <div className="r-cta-row" style={{ paddingTop: '0.75rem' }}>
                       <a
                         href={submittedUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn btn-primary w-full sm:w-auto"
+                        className="ui-btn r-btn-w-auto-sm"
+                        style={sharedStyles.btnPrimary}
                       >
                         <span>Open Prepared Enquiry</span>
                         <ArrowRight size={16} aria-hidden="true" />
@@ -284,7 +376,8 @@ export default function Contact() {
                       <button
                         type="button"
                         onClick={handleReset}
-                        className="btn btn-secondary w-full sm:w-auto"
+                        className="ui-btn r-btn-w-auto-sm"
+                        style={sharedStyles.btnSecondary}
                       >
                         New Enquiry
                       </button>
@@ -294,14 +387,11 @@ export default function Contact() {
                   <form
                     onSubmit={handleWhatsAppSubmit}
                     noValidate
-                    className="space-y-5"
+                    style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}
                   >
                     <div>
-                      <label
-                        htmlFor="contact-name"
-                        className="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5"
-                      >
-                        Full Name <span className="text-cta">*</span>
+                      <label htmlFor="contact-name" style={styles.fieldLabel}>
+                        Full Name <span style={{ color: colors.cta }}>*</span>
                       </label>
                       <input
                         id="contact-name"
@@ -312,34 +402,21 @@ export default function Contact() {
                         value={formData.name}
                         onChange={handleChange}
                         aria-invalid={Boolean(errors.name)}
-                        aria-describedby={
-                          errors.name ? 'contact-name-error' : undefined
-                        }
+                        aria-describedby={errors.name ? 'contact-name-error' : undefined}
                         placeholder="Enter your full name"
-                        className={`input-field ${
-                          errors.name
-                            ? '!border-red-500 focus:!ring-red-500/20'
-                            : ''
-                        }`}
+                        className={`ui-input${errors.name ? ' ui-input-error' : ''}`}
                       />
                       {errors.name && (
-                        <p
-                          id="contact-name-error"
-                          role="alert"
-                          className="mt-1.5 text-xs font-medium text-red-600"
-                        >
+                        <p id="contact-name-error" role="alert" style={styles.errorText}>
                           {errors.name}
                         </p>
                       )}
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="r-grid-2-sm" style={{ gap: '1rem' }}>
                       <div>
-                        <label
-                          htmlFor="contact-phone"
-                          className="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5"
-                        >
-                          Phone / WhatsApp <span className="text-cta">*</span>
+                        <label htmlFor="contact-phone" style={styles.fieldLabel}>
+                          Phone / WhatsApp <span style={{ color: colors.cta }}>*</span>
                         </label>
                         <input
                           id="contact-phone"
@@ -351,34 +428,21 @@ export default function Contact() {
                           value={formData.phone}
                           onChange={handleChange}
                           aria-invalid={Boolean(errors.phone)}
-                          aria-describedby={
-                            errors.phone ? 'contact-phone-error' : undefined
-                          }
+                          aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
                           placeholder="+91 98765 43210"
-                          className={`input-field ${
-                            errors.phone
-                              ? '!border-red-500 focus:!ring-red-500/20'
-                              : ''
-                          }`}
+                          className={`ui-input${errors.phone ? ' ui-input-error' : ''}`}
                         />
                         {errors.phone && (
-                          <p
-                            id="contact-phone-error"
-                            role="alert"
-                            className="mt-1.5 text-xs font-medium text-red-600"
-                          >
+                          <p id="contact-phone-error" role="alert" style={styles.errorText}>
                             {errors.phone}
                           </p>
                         )}
                       </div>
 
                       <div>
-                        <label
-                          htmlFor="contact-email"
-                          className="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5"
-                        >
+                        <label htmlFor="contact-email" style={styles.fieldLabel}>
                           Email Address{' '}
-                          <span className="text-muted font-normal normal-case">
+                          <span style={{ color: colors.muted, fontWeight: 400, textTransform: 'none' }}>
                             (Optional)
                           </span>
                         </label>
@@ -390,42 +454,29 @@ export default function Contact() {
                           value={formData.email}
                           onChange={handleChange}
                           aria-invalid={Boolean(errors.email)}
-                          aria-describedby={
-                            errors.email ? 'contact-email-error' : undefined
-                          }
+                          aria-describedby={errors.email ? 'contact-email-error' : undefined}
                           placeholder="you@example.com"
-                          className={`input-field ${
-                            errors.email
-                              ? '!border-red-500 focus:!ring-red-500/20'
-                              : ''
-                          }`}
+                          className={`ui-input${errors.email ? ' ui-input-error' : ''}`}
                         />
                         {errors.email && (
-                          <p
-                            id="contact-email-error"
-                            role="alert"
-                            className="mt-1.5 text-xs font-medium text-red-600"
-                          >
+                          <p id="contact-email-error" role="alert" style={styles.errorText}>
                             {errors.email}
                           </p>
                         )}
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="r-grid-2-sm" style={{ gap: '1rem' }}>
                       <div>
-                        <label
-                          htmlFor="contact-course"
-                          className="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5"
-                        >
-                          Course Interested In <span className="text-cta">*</span>
+                        <label htmlFor="contact-course" style={styles.fieldLabel}>
+                          Course Interested In <span style={{ color: colors.cta }}>*</span>
                         </label>
                         <select
                           id="contact-course"
                           name="course"
                           value={formData.course}
                           onChange={handleChange}
-                          className="input-field"
+                          className="ui-input"
                         >
                           {courses.map((course) => (
                             <option key={course.id} value={course.title}>
@@ -436,10 +487,7 @@ export default function Contact() {
                       </div>
 
                       <div>
-                        <label
-                          htmlFor="contact-mode"
-                          className="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5"
-                        >
+                        <label htmlFor="contact-mode" style={styles.fieldLabel}>
                           Preferred Training Mode
                         </label>
                         <select
@@ -447,24 +495,17 @@ export default function Contact() {
                           name="mode"
                           value={formData.mode}
                           onChange={handleChange}
-                          className="input-field"
+                          className="ui-input"
                         >
                           <option value="">Select a mode</option>
-                          <option value="Classroom">
-                            Classroom (In-Person Labs)
-                          </option>
-                          <option value="Live Online">
-                            Live Online (Instructor Led)
-                          </option>
+                          <option value="Classroom">Classroom (In-Person Labs)</option>
+                          <option value="Live Online">Live Online (Instructor Led)</option>
                         </select>
                       </div>
                     </div>
 
                     <div>
-                      <label
-                        htmlFor="contact-timing"
-                        className="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5"
-                      >
+                      <label htmlFor="contact-timing" style={styles.fieldLabel}>
                         Preferred Batch Timing
                       </label>
                       <select
@@ -472,7 +513,7 @@ export default function Contact() {
                         name="timing"
                         value={formData.timing}
                         onChange={handleChange}
-                        className="input-field"
+                        className="ui-input"
                       >
                         <option value="">Select a timing</option>
                         <option value="Morning (10:00 AM - 1:00 PM)">
@@ -485,12 +526,9 @@ export default function Contact() {
                     </div>
 
                     <div>
-                      <label
-                        htmlFor="contact-message"
-                        className="block text-xs font-semibold uppercase tracking-wider text-ink mb-1.5"
-                      >
+                      <label htmlFor="contact-message" style={styles.fieldLabel}>
                         Questions or Notes{' '}
-                        <span className="text-muted font-normal normal-case">
+                        <span style={{ color: colors.muted, fontWeight: 400, textTransform: 'none' }}>
                           (Optional)
                         </span>
                       </label>
@@ -501,16 +539,21 @@ export default function Contact() {
                         value={formData.message}
                         onChange={handleChange}
                         placeholder="Ask about syllabus, fees, or demo sessions..."
-                        className="input-field !min-h-[6rem] resize-y py-2.5"
+                        className="ui-input"
+                        style={{ minHeight: '6rem', resize: 'vertical', paddingBlock: '0.625rem' }}
                       />
                     </div>
 
-                    <div className="pt-1">
-                      <button type="submit" className="btn btn-primary btn-lg w-full">
+                    <div style={{ paddingTop: '0.25rem' }}>
+                      <button
+                        type="submit"
+                        className="ui-btn ui-btn-lg"
+                        style={{ ...sharedStyles.btnPrimary, width: '100%' }}
+                      >
                         <span>Submit Enquiry</span>
                         <ArrowRight size={17} aria-hidden="true" />
                       </button>
-                      <p className="mt-2.5 text-center text-xs text-muted">
+                      <p style={{ marginTop: '0.625rem', textAlign: 'center', fontSize: '0.75rem', color: colors.muted }}>
                         Opens your pre-filled enquiry directly in WhatsApp.
                       </p>
                     </div>

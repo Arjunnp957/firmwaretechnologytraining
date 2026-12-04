@@ -1,23 +1,46 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
+import { colors, sharedStyles } from '../../styles/theme'
+
+const styles = {
+  section: {
+    backgroundColor: colors.surface,
+    borderTop: `1px solid ${colors.border}`,
+  },
+  banner: {
+    ...sharedStyles.darkBannerCard,
+    textAlign: 'center',
+  },
+  heading: {
+    fontWeight: 700,
+    color: colors.white,
+    letterSpacing: '-0.025em',
+  },
+  lead: {
+    marginTop: '1rem',
+    color: colors.slate200,
+    lineHeight: 1.625,
+  },
+}
 
 export default function CTASection() {
   return (
-    <section className="bg-surface py-12 sm:py-16 border-t border-border">
+    <section className="r-section-py-12-16" style={styles.section}>
       <div className="container-page">
-        <div className="rounded-2xl bg-navy px-6 py-12 sm:px-12 sm:py-16 text-center text-white border border-navy-border shadow-[var(--shadow-elevated)]">
-          <div className="mx-auto max-w-2xl">
-            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+        <div className="r-cta-card" style={styles.banner}>
+          <div style={{ marginInline: 'auto', maxWidth: '42rem' }}>
+            <h2 className="r-h2-30-36" style={styles.heading}>
               Ready to Build Your Future in Technology?
             </h2>
-            <p className="mt-4 text-base sm:text-lg text-slate-200 leading-relaxed">
+            <p className="r-lead-16-18" style={styles.lead}>
               Explore our industry-focused IT courses and take the next step towards a career in technology.
             </p>
 
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <div className="r-cta-row" style={{ marginTop: '1.5rem' }}>
               <Link
                 to="/courses"
-                className="btn btn-lg w-full sm:w-auto bg-white text-ink hover:bg-primary-soft shadow-sm"
+                className="ui-btn ui-btn-lg r-btn-w-auto-sm"
+                style={sharedStyles.btnOnDarkWhite}
               >
                 <span>Explore Courses</span>
                 <ArrowRight size={18} aria-hidden="true" />
@@ -25,7 +48,8 @@ export default function CTASection() {
 
               <Link
                 to="/contact"
-                className="btn btn-lg w-full sm:w-auto border border-white/30 bg-white/10 text-white hover:bg-white/20"
+                className="ui-btn ui-btn-lg r-btn-w-auto-sm"
+                style={sharedStyles.btnOnDarkGhost}
               >
                 <span>Contact Us</span>
               </Link>

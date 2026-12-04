@@ -15,6 +15,55 @@ import ImageModal from '../components/gallery/ImageModal'
 import { getActiveCourses, getFeaturedCourses } from '../utils/courseHelpers'
 import gallery from '../data/gallery'
 import { getActiveSorted } from '../utils/dataHelpers'
+import { colors, shadows, sharedStyles } from '../styles/theme'
+
+const styles = {
+  heading: {
+    marginTop: '0.625rem',
+    fontWeight: 700,
+    color: colors.ink,
+    letterSpacing: '-0.025em',
+  },
+  lead: {
+    marginTop: '0.75rem',
+    color: colors.secondary,
+    lineHeight: 1.625,
+  },
+  galleryTile: {
+    position: 'relative',
+    aspectRatio: '4 / 3',
+    width: '100%',
+    overflow: 'hidden',
+    borderRadius: '1rem',
+    border: `1px solid ${colors.border}`,
+    backgroundColor: colors.surface,
+    textAlign: 'left',
+    boxShadow: shadows.card,
+    transition: 'box-shadow 200ms ease',
+    '--ui-bg': colors.surface,
+    '--ui-bg-hover': colors.surface,
+    '--ui-border': colors.border,
+    '--ui-border-hover': colors.borderStrong,
+    '--ui-shadow': shadows.card,
+    '--ui-shadow-hover': shadows.cardHover,
+  },
+  galleryImg: {
+    height: '100%',
+    width: '100%',
+    objectFit: 'cover',
+    transition: 'transform 300ms ease',
+  },
+  galleryOverlay: {
+    position: 'absolute',
+    inset: 0,
+    background: 'linear-gradient(to top, rgb(15 23 42 / 0.8), rgb(15 23 42 / 0.2), transparent)',
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'flex-end',
+    padding: '1rem',
+    color: colors.white,
+  },
+}
 
 export default function Home() {
   const allCoursesCount = getActiveCourses().length
@@ -30,39 +79,35 @@ export default function Home() {
         description="Launch your IT career with practical, job-oriented training in Full Stack Development, Python, Data Analytics, Cloud, and Cyber Security with dedicated placement assistance."
       />
 
-      {/* Protected Hero Banner (Untouched) */}
       <HeroSection />
-
-      {/* A. Institute Statistics / Highlights */}
       <StatsSection />
-
-      {/* B. Why Choose Firmware Technology Training? */}
       <FeaturesSection />
 
-      {/* C. Featured Courses */}
-      <section className="bg-surface py-16 sm:py-24">
+      {/* Featured Courses */}
+      <section className="r-section-py-16-24" style={{ backgroundColor: colors.surface }}>
         <div className="container-page">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
-            <div className="max-w-2xl">
-              <span className="eyebrow">Featured Programs</span>
-              <h2 className="mt-2.5 text-3xl sm:text-4xl font-bold text-ink tracking-tight">
+          <div className="r-section-header" style={{ marginBottom: '2rem' }}>
+            <div style={{ maxWidth: '42rem' }}>
+              <span style={sharedStyles.eyebrow}>Featured Programs</span>
+              <h2 className="r-h2-30-36" style={styles.heading}>
                 Career-Focused IT Courses
               </h2>
-              <p className="mt-3 text-base sm:text-lg text-secondary leading-relaxed">
+              <p className="r-lead-16-18" style={styles.lead}>
                 Explore popular tracks from our catalog of {allCoursesCount} practical technology programs.
               </p>
             </div>
 
             <Link
               to="/courses"
-              className="btn btn-secondary shrink-0 self-start md:self-auto"
+              className="ui-btn"
+              style={{ ...sharedStyles.btnSecondary, flexShrink: 0, alignSelf: 'flex-start' }}
             >
               <span>Explore All Courses ({allCoursesCount})</span>
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="r-grid-2-md-3-lg" style={{ gap: '1.25rem' }}>
             {featuredCourses.map((course) => (
               <CourseCard key={course.id} course={course} />
             ))}
@@ -70,59 +115,79 @@ export default function Home() {
         </div>
       </section>
 
-      {/* D. Learning Path */}
       <LearningPathSection />
-
-      {/* E. Placement Highlights */}
       <PlacementHighlightsSection />
 
       {/* Campus & Practical Labs Preview */}
       {galleryItems.length > 0 && (
-        <section className="bg-canvas py-16 sm:py-24 border-b border-border">
+        <section
+          className="r-section-py-16-24"
+          style={{ backgroundColor: colors.canvas, borderBottom: `1px solid ${colors.border}` }}
+        >
           <div className="container-page">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
-              <div className="max-w-2xl">
-                <span className="eyebrow">Campus & Labs</span>
-                <h2 className="mt-2.5 text-3xl sm:text-4xl font-bold text-ink tracking-tight">
-                  Hands-On Labs & Learning Spaces
+            <div className="r-section-header" style={{ marginBottom: '2rem' }}>
+              <div style={{ maxWidth: '42rem' }}>
+                <span style={sharedStyles.eyebrow}>Campus &amp; Labs</span>
+                <h2 className="r-h2-30-36" style={styles.heading}>
+                  Hands-On Labs &amp; Learning Spaces
                 </h2>
-                <p className="mt-3 text-base sm:text-lg text-secondary leading-relaxed">
+                <p className="r-lead-16-18" style={styles.lead}>
                   A look inside our classrooms, computer labs, and practical training sessions.
                 </p>
               </div>
 
               <Link
                 to="/gallery"
-                className="btn btn-secondary shrink-0 self-start md:self-auto"
+                className="ui-btn"
+                style={{ ...sharedStyles.btnSecondary, flexShrink: 0, alignSelf: 'flex-start' }}
               >
                 <span>View Full Gallery</span>
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="r-grid-2-sm-4-lg" style={{ gap: '1rem' }}>
               {galleryItems.map((item) => (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => setSelectedImage(item)}
                   aria-label={`Preview campus photo: ${item.caption}`}
-                  className="group relative aspect-4/3 w-full overflow-hidden rounded-2xl border border-border bg-surface text-left shadow-[var(--shadow-card)] transition-shadow duration-200 hover:shadow-[var(--shadow-card-hover)]"
+                  className="ui-group ui-hover-surface"
+                  style={styles.galleryTile}
                 >
                   <img
                     src={item.image}
                     alt={item.caption}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="ui-group-zoom"
+                    style={styles.galleryImg}
                     onError={(e) => {
                       e.currentTarget.src = '/images/placeholder.svg'
                     }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 transition-opacity duration-200 flex flex-col justify-end p-4 text-white">
-                    <p className="text-xs font-semibold capitalize line-clamp-1">
+                  <div className="photo-overlay" style={styles.galleryOverlay}>
+                    <p
+                      className="clamp-1"
+                      style={{
+                        fontSize: '0.75rem',
+                        fontWeight: 600,
+                        textTransform: 'capitalize',
+                        color: colors.white,
+                      }}
+                    >
                       {item.caption}
                     </p>
-                    <div className="mt-1 flex items-center gap-1 text-[11px] text-slate-200">
+                    <div
+                      style={{
+                        marginTop: '0.25rem',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '0.25rem',
+                        fontSize: '0.6875rem',
+                        color: colors.slate200,
+                      }}
+                    >
                       <Eye size={12} aria-hidden="true" />
                       <span>Click to view</span>
                     </div>
@@ -134,16 +199,10 @@ export default function Home() {
         </section>
       )}
 
-      {/* F. Testimonials */}
       <TestimonialsSection />
-
-      {/* FAQ Section */}
       <FAQSection />
-
-      {/* G. Final Call to Action */}
       <CTASection />
 
-      {/* Lightbox Modal */}
       <ImageModal
         image={selectedImage}
         isOpen={!!selectedImage}

@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { MapPin, Phone, Mail, ArrowRight } from 'lucide-react'
 import institute from '../../data/institute'
 import { getFeaturedCourses } from '../../utils/courseHelpers'
+import { colors, fonts, shadows } from '../../styles/theme'
 
 const currentYear = new Date().getFullYear()
 
@@ -14,54 +16,191 @@ const quickLinks = [
   { name: 'Contact', path: '/contact' },
 ]
 
+const styles = {
+  footer: {
+    backgroundColor: colors.navy,
+    color: colors.slate200,
+    fontSize: '0.875rem',
+    borderTop: `1px solid ${colors.navyBorder}`,
+  },
+  grid: {
+    gap: '2rem 2rem',
+  },
+  brandCol: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '1rem',
+  },
+  logoPill: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    borderRadius: '0.75rem',
+    backgroundColor: colors.surface,
+    padding: '0.5rem 0.75rem',
+    boxShadow: shadows.xs,
+  },
+  logoImg: {
+    height: '2.25rem',
+    width: 'auto',
+    objectFit: 'contain',
+  },
+  logoFallback: {
+    fontFamily: fonts.heading,
+    fontWeight: 700,
+    fontSize: '1.125rem',
+    color: colors.white,
+  },
+  taglineText: {
+    fontSize: '0.875rem',
+    lineHeight: 1.625,
+    color: colors.slate300,
+    maxWidth: '24rem',
+  },
+  socialWrap: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '0.5rem',
+    paddingTop: '0.25rem',
+  },
+  socialLink: {
+    display: 'inline-flex',
+    minHeight: '2.25rem',
+    alignItems: 'center',
+    borderRadius: '0.5rem',
+    padding: '0.375rem 0.75rem',
+    fontSize: '0.75rem',
+    fontWeight: 500,
+    textTransform: 'capitalize',
+    '--ui-bg': 'rgb(255 255 255 / 0.05)',
+    '--ui-bg-hover': 'rgb(255 255 255 / 0.1)',
+    '--ui-color': colors.slate200,
+    '--ui-color-hover': colors.white,
+    '--ui-border': colors.navyBorder,
+    '--ui-border-hover': colors.skyBlue,
+    backgroundColor: 'rgb(255 255 255 / 0.05)',
+    border: `1px solid ${colors.navyBorder}`,
+    color: colors.slate200,
+  },
+  colHeading: {
+    fontSize: '0.75rem',
+    fontWeight: 600,
+    color: colors.white,
+    textTransform: 'uppercase',
+    letterSpacing: '0.05em',
+    marginBottom: '1rem',
+  },
+  linkList: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '0.25rem',
+    fontSize: '0.875rem',
+  },
+  navLinkItem: {
+    display: 'inline-flex',
+    minHeight: '2.25rem',
+    alignItems: 'center',
+    gap: '0.5rem',
+    borderRadius: '0.125rem',
+    '--ui-bg': 'transparent',
+    '--ui-bg-hover': 'transparent',
+    '--ui-color': colors.slate300,
+    '--ui-color-hover': colors.white,
+    '--ui-border': 'transparent',
+    '--ui-border-hover': 'transparent',
+    color: colors.slate300,
+  },
+  viewAllLink: {
+    display: 'inline-flex',
+    minHeight: '2.25rem',
+    alignItems: 'center',
+    gap: '0.375rem',
+    fontSize: '0.875rem',
+    fontWeight: 600,
+    borderRadius: '0.125rem',
+    '--ui-bg': 'transparent',
+    '--ui-bg-hover': 'transparent',
+    '--ui-color': colors.skyBlue,
+    '--ui-color-hover': colors.white,
+    '--ui-border': 'transparent',
+    '--ui-border-hover': 'transparent',
+    color: colors.skyBlue,
+  },
+  contactList: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '0.5rem',
+    fontSize: '0.875rem',
+    color: colors.slate300,
+  },
+  contactRow: {
+    display: 'flex',
+    alignItems: 'flex-start',
+    gap: '0.625rem',
+    paddingBlock: '0.25rem',
+  },
+  legalBar: {
+    borderTop: `1px solid ${colors.navyBorder}`,
+    backgroundColor: colors.navyDark,
+    paddingBlock: '1rem',
+    fontSize: '0.75rem',
+    color: colors.slate300,
+  },
+  legalInner: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '0.75rem',
+  },
+}
+
 export default function Footer() {
+  const [logoError, setLogoError] = useState(false)
   const featuredCourses = getFeaturedCourses(5)
   const socialEntries = Object.entries(institute.socialLinks || {}).filter(
     ([, url]) => Boolean(url)
   )
 
   return (
-    <footer className="bg-navy text-slate-200 text-sm border-t border-navy-border">
+    <footer style={styles.footer}>
       {/* Main Footer Grid */}
-      <div className="container-page py-12 sm:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+      <div className="container-page r-section-py-12-16">
+        <div className="r-footer-grid" style={styles.grid}>
           {/* Column 1: Brand & Social */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="r-lg-col-span-4" style={styles.brandCol}>
             <Link
               to="/"
-              className="inline-block rounded-xl focus-visible:outline-white"
+              className="focus-outline-white"
+              style={{ display: 'inline-block', borderRadius: '0.75rem', alignSelf: 'flex-start' }}
             >
-              <div className="inline-flex items-center rounded-xl bg-surface px-3 py-2 shadow-xs">
-                <img
-                  src={institute.logo}
-                  alt={institute.name}
-                  className="h-9 w-auto object-contain"
-                  onError={(e) => {
-                    e.currentTarget.style.display = 'none'
-                    const fallback =
-                      e.currentTarget.parentElement?.nextElementSibling
-                    if (fallback) fallback.classList.remove('hidden')
-                  }}
-                />
-              </div>
-              <span className="hidden font-heading font-bold text-lg text-white">
-                {institute.name}
-              </span>
+              {!logoError ? (
+                <div style={styles.logoPill}>
+                  <img
+                    src={institute.logo}
+                    alt={institute.name}
+                    style={styles.logoImg}
+                    onError={() => setLogoError(true)}
+                  />
+                </div>
+              ) : (
+                <span style={styles.logoFallback}>{institute.name}</span>
+              )}
             </Link>
 
-            <p className="text-sm leading-relaxed text-slate-300 max-w-sm">
+            <p style={styles.taglineText}>
               {institute.tagline}. Practical IT training, project-based learning, and career preparation.
             </p>
 
             {socialEntries.length > 0 && (
-              <div className="flex flex-wrap gap-2 pt-1">
+              <div style={styles.socialWrap}>
                 {socialEntries.map(([name, url]) => (
                   <a
                     key={name}
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-9 items-center rounded-lg border border-navy-border bg-white/5 px-3 py-1.5 text-xs font-medium capitalize text-slate-200 transition-colors hover:border-sky-blue hover:bg-white/10 hover:text-white focus-visible:outline-white"
+                    className="ui-hover-surface focus-outline-white"
+                    style={styles.socialLink}
                   >
                     {name}
                   </a>
@@ -71,16 +210,15 @@ export default function Footer() {
           </div>
 
           {/* Column 2: Quick Links */}
-          <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold text-white uppercase tracking-wider mb-4">
-              Navigation
-            </h3>
-            <ul className="space-y-1 text-sm">
+          <div className="r-lg-col-span-2">
+            <h3 style={styles.colHeading}>Navigation</h3>
+            <ul style={styles.linkList}>
               {quickLinks.map((link) => (
                 <li key={link.path}>
                   <Link
                     to={link.path}
-                    className="inline-flex min-h-9 items-center text-slate-300 hover:text-white transition-colors rounded-sm focus-visible:outline-white"
+                    className="ui-hover-surface focus-outline-white"
+                    style={styles.navLinkItem}
                   >
                     {link.name}
                   </Link>
@@ -90,30 +228,30 @@ export default function Footer() {
           </div>
 
           {/* Column 3: Featured Programs */}
-          <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold text-white uppercase tracking-wider mb-4">
-              Featured Programs
-            </h3>
-            <ul className="space-y-1 text-sm">
+          <div className="r-lg-col-span-3">
+            <h3 style={styles.colHeading}>Featured Programs</h3>
+            <ul style={styles.linkList}>
               {featuredCourses.map((course) => (
                 <li key={course.id}>
                   <Link
                     to={`/courses/${course.slug}`}
-                    className="inline-flex min-h-9 items-center gap-2 text-slate-300 hover:text-white transition-colors rounded-sm focus-visible:outline-white"
+                    className="ui-hover-surface focus-outline-white"
+                    style={styles.navLinkItem}
                   >
                     <ArrowRight
                       size={13}
-                      className="text-sky-blue shrink-0"
+                      style={{ color: colors.skyBlue, flexShrink: 0 }}
                       aria-hidden="true"
                     />
-                    <span className="line-clamp-1">{course.title}</span>
+                    <span className="clamp-1">{course.title}</span>
                   </Link>
                 </li>
               ))}
-              <li className="pt-1">
+              <li style={{ paddingTop: '0.25rem' }}>
                 <Link
                   to="/courses"
-                  className="inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-sky-blue hover:text-white transition-colors rounded-sm focus-visible:outline-white"
+                  className="ui-hover-surface focus-outline-white"
+                  style={styles.viewAllLink}
                 >
                   <span>View all courses</span>
                   <ArrowRight size={14} aria-hidden="true" />
@@ -123,37 +261,44 @@ export default function Footer() {
           </div>
 
           {/* Column 4: Verified Contact Details */}
-          <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold text-white uppercase tracking-wider mb-4">
-              Contact
-            </h3>
-            <div className="space-y-2 text-sm text-slate-300">
-              <div className="flex items-start gap-2.5 py-1">
+          <div className="r-lg-col-span-3">
+            <h3 style={styles.colHeading}>Contact</h3>
+            <div style={styles.contactList}>
+              <div style={styles.contactRow}>
                 <MapPin
                   size={16}
-                  className="text-sky-blue shrink-0 mt-1"
+                  style={{ color: colors.skyBlue, flexShrink: 0, marginTop: '0.25rem' }}
                   aria-hidden="true"
                 />
-                <span className="leading-relaxed">{institute.address}</span>
+                <span style={{ lineHeight: 1.625, color: colors.slate300 }}>
+                  {institute.address}
+                </span>
               </div>
 
-              <div className="flex items-start gap-2.5">
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.625rem' }}>
                 <Phone
                   size={16}
-                  className="text-sky-blue shrink-0 mt-2.5"
+                  style={{ color: colors.skyBlue, flexShrink: 0, marginTop: '0.625rem' }}
                   aria-hidden="true"
                 />
-                <div className="flex flex-col">
+                <div style={{ display: 'flex', flexDirection: 'column' }}>
                   <a
                     href={`tel:${institute.phone}`}
-                    className="inline-flex min-h-9 items-center text-slate-200 hover:text-white transition-colors font-medium rounded-sm focus-visible:outline-white"
+                    className="ui-hover-surface focus-outline-white"
+                    style={{
+                      ...styles.navLinkItem,
+                      '--ui-color': colors.slate200,
+                      color: colors.slate200,
+                      fontWeight: 500,
+                    }}
                   >
                     {institute.phone}
                   </a>
                   {institute.alternatePhone && (
                     <a
                       href={`tel:${institute.alternatePhone}`}
-                      className="inline-flex min-h-9 items-center text-slate-300 hover:text-white transition-colors rounded-sm focus-visible:outline-white"
+                      className="ui-hover-surface focus-outline-white"
+                      style={styles.navLinkItem}
                     >
                       {institute.alternatePhone}
                     </a>
@@ -161,15 +306,21 @@ export default function Footer() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2.5">
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
                 <Mail
                   size={16}
-                  className="text-sky-blue shrink-0"
+                  style={{ color: colors.skyBlue, flexShrink: 0 }}
                   aria-hidden="true"
                 />
                 <a
                   href={`mailto:${institute.email}`}
-                  className="inline-flex min-h-9 items-center text-slate-200 hover:text-white transition-colors break-all rounded-sm focus-visible:outline-white"
+                  className="ui-hover-surface focus-outline-white"
+                  style={{
+                    ...styles.navLinkItem,
+                    '--ui-color': colors.slate200,
+                    color: colors.slate200,
+                    wordBreak: 'break-all',
+                  }}
                 >
                   {institute.email}
                 </a>
@@ -180,17 +331,34 @@ export default function Footer() {
       </div>
 
       {/* Bottom Legal Bar */}
-      <div className="border-t border-navy-border bg-navy-dark py-5 text-xs text-slate-300">
-        <div className="container-page flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-slate-300">
+      <div style={styles.legalBar}>
+        <div
+          className="container-page r-hero-actions"
+          style={{ justifyContent: 'space-between', alignItems: 'center' }}
+        >
+          <p style={{ color: colors.slate300 }}>
             © {currentYear} {institute.name}. All rights reserved.
           </p>
-          <div className="flex items-center gap-4 text-slate-300">
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '1rem',
+              color: colors.slate300,
+              flexWrap: 'wrap',
+              justifyContent: 'center',
+            }}
+          >
             <span>{institute.tagline}</span>
             <span aria-hidden="true">•</span>
             <Link
               to="/contact"
-              className="inline-flex min-h-9 items-center text-slate-200 hover:text-white transition-colors rounded-sm focus-visible:outline-white"
+              className="ui-hover-surface focus-outline-white"
+              style={{
+                ...styles.navLinkItem,
+                '--ui-color': colors.slate200,
+                color: colors.slate200,
+              }}
             >
               Admissions Enquiry
             </Link>

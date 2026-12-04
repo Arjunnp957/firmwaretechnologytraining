@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import MainLayout from './layouts/MainLayout'
+import { colors } from './styles/theme'
 
 const Home = lazy(() => import('./pages/Home'))
 const Courses = lazy(() => import('./pages/Courses'))
@@ -11,16 +12,45 @@ const Gallery = lazy(() => import('./pages/Gallery'))
 const Contact = lazy(() => import('./pages/Contact'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
+const loaderStyles = {
+  wrapper: {
+    display: 'flex',
+    minHeight: '60vh',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.canvas,
+  },
+  inner: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: '0.75rem',
+  },
+  spinner: {
+    height: '2.25rem',
+    width: '2.25rem',
+    borderRadius: '9999px',
+    border: `3px solid ${colors.border}`,
+    borderTopColor: colors.primary,
+  },
+  label: {
+    fontSize: '0.75rem',
+    fontWeight: 500,
+    color: colors.muted,
+  },
+}
+
 function PageLoader() {
   return (
-    <div className="flex min-h-[60vh] items-center justify-center bg-canvas">
-      <div className="flex flex-col items-center gap-3">
+    <div style={loaderStyles.wrapper}>
+      <div style={loaderStyles.inner}>
         <div
-          className="h-9 w-9 animate-spin rounded-full border-3 border-border border-t-primary"
+          className="anim-spin"
+          style={loaderStyles.spinner}
           role="status"
           aria-label="Loading page"
         />
-        <span className="text-xs font-medium text-muted">Loading...</span>
+        <span style={loaderStyles.label}>Loading...</span>
       </div>
     </div>
   )

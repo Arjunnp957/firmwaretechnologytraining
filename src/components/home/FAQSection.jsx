@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
+import { colors, sharedStyles } from '../../styles/theme'
 
 const faqs = [
   {
@@ -35,6 +36,68 @@ const faqs = [
   },
 ]
 
+const styles = {
+  section: {
+    backgroundColor: colors.canvas,
+  },
+  container: {
+    maxWidth: '56rem',
+  },
+  header: {
+    textAlign: 'center',
+    maxWidth: '42rem',
+    marginInline: 'auto',
+  },
+  heading: {
+    marginTop: '0.625rem',
+    fontWeight: 700,
+    color: colors.ink,
+    letterSpacing: '-0.025em',
+  },
+  lead: {
+    marginTop: '0.75rem',
+    fontSize: '1rem',
+    color: colors.secondary,
+    lineHeight: 1.625,
+  },
+  list: {
+    marginTop: '2rem',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '0.625rem',
+  },
+  card: {
+    ...sharedStyles.surfaceCard,
+    overflow: 'hidden',
+    transition: 'border-color 150ms ease',
+  },
+  button: {
+    width: '100%',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '1rem',
+    padding: '1rem 1.25rem',
+    textAlign: 'left',
+    fontSize: '0.9375rem',
+    fontWeight: 700,
+    '--ui-bg': 'transparent',
+    '--ui-bg-hover': 'transparent',
+    '--ui-color': colors.ink,
+    '--ui-color-hover': colors.primary,
+    '--ui-border': 'transparent',
+    '--ui-border-hover': 'transparent',
+    color: colors.ink,
+  },
+  answerBody: {
+    padding: '0.75rem 1.25rem 1rem',
+    fontSize: '0.875rem',
+    color: colors.secondary,
+    lineHeight: 1.625,
+    borderTop: `1px solid ${colors.border}`,
+  },
+}
+
 export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState(0)
   const shouldReduceMotion = useReducedMotion()
@@ -44,31 +107,29 @@ export default function FAQSection() {
   }
 
   return (
-    <section className="bg-canvas py-16 sm:py-24">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto">
-          <span className="eyebrow">Frequently Asked</span>
-          <h2 className="mt-2.5 text-3xl sm:text-4xl font-bold text-ink tracking-tight">
-            Common Questions About Admissions & Training
+    <section className="r-section-py-16-24" style={styles.section}>
+      <div className="container-page" style={styles.container}>
+        <div style={styles.header}>
+          <span style={sharedStyles.eyebrow}>Frequently Asked</span>
+          <h2 className="r-h2-30-36" style={styles.heading}>
+            Common Questions About Admissions &amp; Training
           </h2>
-          <p className="mt-3 text-base text-secondary leading-relaxed">
+          <p style={styles.lead}>
             Everything you need to know about our courses, batch modes, and placement assistance.
           </p>
         </div>
 
-        <div className="mt-12 space-y-3">
+        <div style={styles.list}>
           {faqs.map((faq, idx) => {
             const isOpen = openIndex === idx
             const panelId = `faq-panel-${idx}`
             return (
-              <div
-                key={idx}
-                className="surface-card overflow-hidden transition-colors"
-              >
+              <div key={idx} style={styles.card}>
                 <button
                   type="button"
                   onClick={() => toggle(idx)}
-                  className="w-full flex items-center justify-between gap-4 p-5 sm:px-6 text-left text-base font-bold text-ink hover:text-primary transition-colors"
+                  className="ui-hover-surface"
+                  style={styles.button}
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                 >
@@ -76,9 +137,12 @@ export default function FAQSection() {
                   <ChevronDown
                     size={18}
                     aria-hidden="true"
-                    className={`shrink-0 text-muted transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-primary' : ''
-                    }`}
+                    style={{
+                      flexShrink: 0,
+                      color: isOpen ? colors.primary : colors.muted,
+                      transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                      transition: 'transform 200ms ease, color 200ms ease',
+                    }}
                   />
                 </button>
 
@@ -90,11 +154,9 @@ export default function FAQSection() {
                       animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, height: 'auto' }}
                       exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
                       transition={{ duration: 0.18, ease: 'easeOut' }}
-                      className="overflow-hidden"
+                      style={{ overflow: 'hidden' }}
                     >
-                      <div className="px-5 pb-5 pt-3 sm:px-6 text-sm text-secondary leading-relaxed border-t border-border">
-                        {faq.answer}
-                      </div>
+                      <div style={styles.answerBody}>{faq.answer}</div>
                     </motion.div>
                   )}
                 </AnimatePresence>

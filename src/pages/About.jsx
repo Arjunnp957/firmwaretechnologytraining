@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   Target,
@@ -12,40 +13,48 @@ import {
   Users,
   ArrowRight,
 } from 'lucide-react'
+import { motion, useReducedMotion } from 'framer-motion'
 import SEO from '../components/common/SEO'
 import institute from '../data/institute'
 import trainers from '../data/trainers'
 import { getActiveSorted } from '../utils/dataHelpers'
 import usePointerInteraction from '../hooks/usePointerInteraction'
+import { colors, fonts, sharedStyles } from '../styles/theme'
+
+const EASE_OUT = [0.22, 1, 0.36, 1]
 
 const learningApproach = [
   {
     step: '01',
     icon: Code2,
+    tone: 'blue',
     title: 'Hands-On Practical Training',
     description:
-      'Concepts are reinforced daily through guided lab assignments, coding exercises, and system troubleshooting.',
+      'Guided lab sessions and practical exercises that strengthen technical skills.',
   },
   {
     step: '02',
     icon: BookOpenCheck,
+    tone: 'white',
     title: 'Industry-Relevant Content',
     description:
-      'Course syllabi align with modern workplace tools and vendor ecosystems including Cisco, Microsoft, and EC-Council.',
+      'Learn technical concepts and tools aligned with modern industry requirements.',
   },
   {
     step: '03',
     icon: FolderGit2,
+    tone: 'white',
     title: 'Real-World Projects',
     description:
-      'Learners complete capstone builds and practical case studies that demonstrate verifiable technical ability.',
+      'Apply your knowledge through practical projects and case studies.',
   },
   {
     step: '04',
     icon: Users2,
+    tone: 'blue',
     title: 'Personal Guidance & Career Prep',
     description:
-      'Individual mentorship, doubt clearing, resume reviews, and interview preparation support your transition into work.',
+      'Receive learning guidance, mentorship, and career preparation support.',
   },
 ]
 
@@ -76,8 +85,60 @@ const facilitySpecs = [
   },
 ]
 
+const styles = {
+  trainerCard: {
+    ...sharedStyles.surfaceCard,
+    display: 'flex',
+    flexDirection: 'column',
+    overflow: 'hidden',
+    transition: 'box-shadow 200ms ease, border-color 200ms ease',
+  },
+  trainerPhotoBox: {
+    aspectRatio: '4 / 3',
+    width: '100%',
+    backgroundColor: colors.canvas,
+    overflow: 'hidden',
+    borderBottom: `1px solid ${colors.border}`,
+  },
+  linkedinBtn: {
+    display: 'inline-flex',
+    height: '2rem',
+    width: '2rem',
+    flexShrink: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: '0.5rem',
+    '--ui-bg': 'transparent',
+    '--ui-bg-hover': colors.primarySoft,
+    '--ui-color': colors.muted,
+    '--ui-color-hover': colors.primary,
+    '--ui-border': 'transparent',
+    '--ui-border-hover': 'transparent',
+    color: colors.muted,
+  },
+  skillChip: {
+    borderRadius: '0.375rem',
+    backgroundColor: colors.canvas,
+    border: `1px solid ${colors.border}`,
+    padding: '0.125rem 0.5rem',
+    fontSize: '0.75rem',
+    fontWeight: 500,
+    color: colors.secondary,
+  },
+  subtleCard: {
+    borderRadius: '1rem',
+    border: `1px solid ${colors.border}`,
+    backgroundColor: 'rgb(248 250 252 / 0.6)',
+    padding: '1.25rem',
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'space-between',
+  },
+}
+
 function TrainerCard({ trainer }) {
   const { ref, canInteract, handlers } = usePointerInteraction({ maxParallax: 4 })
+  const [imgError, setImgError] = useState(false)
   const cleanName = trainer.name.replace(' (placeholder)', '').trim()
   const visibleSkills = trainer.expertise?.slice(0, 5) || []
   const extraSkillsCount =
@@ -89,36 +150,38 @@ function TrainerCard({ trainer }) {
     <article
       ref={ref}
       {...handlers}
-      className="surface-card flex flex-col overflow-hidden transition-[box-shadow,border-color] duration-200 hover:border-border-strong hover:shadow-[var(--shadow-card-hover)]"
+      className="ui-hover-card"
+      style={styles.trainerCard}
     >
-      <div className="aspect-4/3 w-full bg-canvas overflow-hidden border-b border-border">
+      <div style={styles.trainerPhotoBox}>
         <img
-          src={trainer.photo}
+          src={imgError ? '/images/placeholder.svg' : trainer.photo}
           alt={`${cleanName}, ${trainer.designation}`}
           loading="lazy"
-          style={
-            canInteract
+          style={{
+            height: '100%',
+            width: '100%',
+            objectFit: 'cover',
+            objectPosition: 'top',
+            ...(canInteract
               ? {
                   transform:
                     'translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0) scale(calc(1 + var(--hover-active, 0) * 0.05))',
                   transition: 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1)',
                 }
-              : undefined
-          }
-          className="h-full w-full object-cover object-top"
-          onError={(e) => {
-            e.currentTarget.src = '/images/placeholder.svg'
+              : {}),
           }}
+          onError={() => setImgError(true)}
         />
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0">
-            <h3 className="text-base font-bold text-ink truncate">
+      <div style={{ display: 'flex', flex: 1, flexDirection: 'column', padding: '1.25rem' }}>
+        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0.5rem' }}>
+          <div style={{ minWidth: 0 }}>
+            <h3 className="truncate-1" style={{ fontSize: '1rem', fontWeight: 700, color: colors.ink }}>
               {cleanName}
             </h3>
-            <p className="mt-0.5 text-xs font-semibold text-primary leading-snug">
+            <p style={{ marginTop: '0.125rem', fontSize: '0.75rem', fontWeight: 600, color: colors.primary, lineHeight: 1.375 }}>
               {trainer.designation}
             </p>
           </div>
@@ -128,11 +191,12 @@ function TrainerCard({ trainer }) {
               href={trainer.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-primary-soft hover:text-primary transition-colors"
+              className="ui-hover-surface"
+              style={styles.linkedinBtn}
               aria-label={`${cleanName} LinkedIn Profile`}
             >
               <svg
-                className="h-4 w-4 fill-current"
+                style={{ height: '1rem', width: '1rem', fill: 'currentColor' }}
                 viewBox="0 0 24 24"
                 aria-hidden="true"
               >
@@ -143,23 +207,29 @@ function TrainerCard({ trainer }) {
         </div>
 
         {trainer.experience && (
-          <p className="mt-2 font-mono-label text-xs text-muted">
+          <p style={{ ...sharedStyles.monoLabel, marginTop: '0.5rem', color: colors.muted }}>
             {trainer.experience} experience
           </p>
         )}
 
         {visibleSkills.length > 0 && (
-          <div className="mt-4 pt-4 border-t border-border flex flex-wrap gap-1.5">
+          <div
+            style={{
+              marginTop: '1rem',
+              paddingTop: '1rem',
+              borderTop: `1px solid ${colors.border}`,
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '0.375rem',
+            }}
+          >
             {visibleSkills.map((skill, sIdx) => (
-              <span
-                key={sIdx}
-                className="rounded-md bg-canvas border border-border px-2 py-0.5 text-xs font-medium text-secondary"
-              >
+              <span key={sIdx} style={styles.skillChip}>
                 {skill}
               </span>
             ))}
             {extraSkillsCount > 0 && (
-              <span className="rounded-md bg-canvas border border-border px-2 py-0.5 text-xs font-medium text-muted">
+              <span style={{ ...styles.skillChip, color: colors.muted }}>
                 +{extraSkillsCount}
               </span>
             )}
@@ -172,6 +242,7 @@ function TrainerCard({ trainer }) {
 
 export default function About() {
   const activeTrainers = getActiveSorted(trainers)
+  const shouldReduceMotion = useReducedMotion()
 
   return (
     <div>
@@ -181,129 +252,354 @@ export default function About() {
         canonicalUrl="/about"
       />
 
-      {/* Section A: About TTI (Editorial Two-Column Intro + Vision & Mission) */}
-      <section className="bg-canvas pt-10 pb-16 sm:pt-14 sm:pb-20">
+      {/* Intro + Vision & Mission */}
+      <section className="r-section-pt-10-14-pb-16-20" style={{ backgroundColor: colors.canvas }}>
         <div className="container-page">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Editorial Copy */}
-            <div className="lg:col-span-7">
-              <span className="eyebrow">About {institute.name}</span>
-              <h1 className="mt-2.5 text-3xl sm:text-4xl font-bold text-ink tracking-tight leading-tight">
+          <div className="r-grid-12-lg" style={{ gap: '2rem 2.5rem', alignItems: 'center' }}>
+            <motion.div
+              className="r-lg-col-span-7"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.55, ease: EASE_OUT }}
+            >
+              <span style={sharedStyles.eyebrow}>About {institute.name}</span>
+              <h1
+                className="r-h1-30-36"
+                style={{
+                  marginTop: '0.625rem',
+                  fontWeight: 700,
+                  color: colors.ink,
+                  letterSpacing: '-0.025em',
+                  lineHeight: 1.2,
+                }}
+              >
                 Empowering the Next Generation of IT Professionals.
               </h1>
-              <p className="mt-4 text-base sm:text-lg text-secondary leading-relaxed max-w-2xl">
-                At Firmware Technology Training, we focus on helping students develop practical technology skills through structured training, hands-on learning and guidance from experienced trainers.
+              <p
+                className="r-lead-16-18"
+                style={{
+                  marginTop: '1rem',
+                  color: colors.secondary,
+                  lineHeight: 1.65,
+                  maxWidth: '40rem',
+                }}
+              >
+                At Firmware Technology Training, we focus on helping learners build practical technology skills through structured classes, hands-on lab work, and experienced mentorship.
               </p>
-              <p className="mt-4 text-sm sm:text-base text-secondary leading-relaxed max-w-2xl">
-                {institute.about}
+              <p
+                className="r-body-14-16"
+                style={{
+                  marginTop: '0.875rem',
+                  color: colors.secondary,
+                  lineHeight: 1.65,
+                  maxWidth: '40rem',
+                }}
+              >
+                Programs align with global ecosystems including Cisco, Microsoft, and EC-Council across software, cloud, networking, hardware, and IT support tracks.
               </p>
-            </div>
+            </motion.div>
 
-            {/* Authentic Classroom Visual */}
-            <div className="lg:col-span-5">
-              <figure className="surface-card overflow-hidden p-2">
-                <div className="aspect-4/3 w-full overflow-hidden rounded-xl bg-canvas">
+            <motion.div
+              className="r-lg-col-span-5"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: shouldReduceMotion ? 0 : 0.6,
+                delay: shouldReduceMotion ? 0 : 0.08,
+                ease: EASE_OUT,
+              }}
+            >
+              <figure className="about-classroom-frame">
+                <div className="about-classroom-viewport">
                   <img
-                    src="/images/gallery/class.jfif"
-                    alt="Interactive classroom training session at Firmware Technology Training"
-                    className="h-full w-full object-cover object-center"
+                    src="/images/trainers/m3.jpeg"
+                    alt="Druvraj K, CEO and Founder of Firmware Technology Training"
+                    className="about-classroom-img"
                     onError={(e) => {
                       e.currentTarget.src = '/images/placeholder.svg'
                     }}
                   />
                 </div>
+                <figcaption className="about-ceo-caption">
+                  <span className="about-ceo-tag">Meet our CEO and Founder</span>
+                  <span className="about-ceo-name">Druvraj K</span>
+                </figcaption>
               </figure>
-            </div>
+            </motion.div>
           </div>
 
-          {/* Vision & Mission */}
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="surface-card p-6 sm:p-7">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
-                  <Target size={20} aria-hidden="true" />
+          {/* Alternating Vision & Mission Cards */}
+          <div className="r-grid-2-md" style={{ marginTop: '2.25rem', gap: '1.25rem', alignItems: 'stretch' }}>
+            <motion.div
+              className="about-vm-cell"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.5, ease: EASE_OUT }}
+            >
+              <article className="about-vm-card about-vm-card--vision">
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.875rem' }}>
+                    <div className="about-vm-icon about-vm-icon--vision" aria-hidden="true">
+                      <Target size={20} />
+                    </div>
+                    <h2
+                      style={{
+                        fontFamily: fonts.heading,
+                        fontSize: '1.25rem',
+                        fontWeight: 700,
+                        color: colors.white,
+                      }}
+                    >
+                      Our Vision
+                    </h2>
+                  </div>
+                  <p
+                    style={{
+                      marginTop: '1rem',
+                      fontSize: '0.9375rem',
+                      color: colors.primarySoft,
+                      lineHeight: 1.65,
+                    }}
+                  >
+                    To be a trusted launchpad for aspiring technologists—uniting hands-on practice with real-world standards so career-ready IT skills stay clear and attainable for every learner.
+                  </p>
                 </div>
-                <h2 className="text-lg font-bold text-ink">Our Vision</h2>
-              </div>
-              <p className="mt-3.5 text-sm text-secondary leading-relaxed">
-                {institute.vision}
-              </p>
-            </div>
 
-            <div className="surface-card p-6 sm:p-7">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-navy">
-                  <Compass size={20} aria-hidden="true" />
+                <div>
+                  <Link
+                    to="/courses"
+                    className="about-vm-link focus-outline-white"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.375rem',
+                      fontSize: '0.875rem',
+                      fontWeight: 600,
+                      color: colors.white,
+                    }}
+                  >
+                    <span>Explore Programs</span>
+                    <ArrowRight size={16} className="about-vm-arrow" aria-hidden="true" />
+                  </Link>
                 </div>
-                <h2 className="text-lg font-bold text-ink">Our Mission</h2>
-              </div>
-              <p className="mt-3.5 text-sm text-secondary leading-relaxed">
-                {institute.mission}
-              </p>
-            </div>
+              </article>
+            </motion.div>
+
+            <motion.div
+              className="about-vm-cell"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: shouldReduceMotion ? 0 : 0.5,
+                delay: shouldReduceMotion ? 0 : 0.1,
+                ease: EASE_OUT,
+              }}
+            >
+              <article className="about-vm-card about-vm-card--mission">
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.875rem' }}>
+                    <div className="about-vm-icon about-vm-icon--mission" aria-hidden="true">
+                      <Compass size={20} />
+                    </div>
+                    <h2
+                      style={{
+                        fontFamily: fonts.heading,
+                        fontSize: '1.25rem',
+                        fontWeight: 700,
+                        color: colors.ink,
+                      }}
+                    >
+                      Our Mission
+                    </h2>
+                  </div>
+                  <p
+                    style={{
+                      marginTop: '1rem',
+                      fontSize: '0.9375rem',
+                      color: colors.secondary,
+                      lineHeight: 1.65,
+                    }}
+                  >
+                    Deliver structured, hands-on training that bridges theory and real-world execution—backing every learner with guided lab practice, current industry tools, and supportive mentorship.
+                  </p>
+                </div>
+
+                <div>
+                  <Link
+                    to="/placements"
+                    className="about-vm-link"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.375rem',
+                      fontSize: '0.875rem',
+                      fontWeight: 600,
+                      color: colors.primary,
+                    }}
+                  >
+                    <span>Placement Support</span>
+                    <ArrowRight size={16} className="about-vm-arrow" aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Section B: Our Approach to Learning */}
-      <section className="bg-surface py-16 sm:py-20 border-y border-border">
+      {/* Approach */}
+      <section
+        aria-labelledby="about-approach-heading"
+        className="r-section-py-16-20"
+        style={{
+          backgroundColor: colors.surface,
+          borderTop: `1px solid ${colors.border}`,
+          borderBottom: `1px solid ${colors.border}`,
+        }}
+      >
         <div className="container-page">
-          <div className="max-w-2xl">
-            <span className="eyebrow">Our Approach</span>
-            <h2 className="mt-2.5 text-2xl sm:text-3xl font-bold text-ink tracking-tight">
-              Structured Learning Built Around Real Practice
+          <motion.div
+            style={{ maxWidth: '38rem' }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: EASE_OUT }}
+          >
+            <span style={sharedStyles.eyebrow}>Our Approach</span>
+            <h2
+              id="about-approach-heading"
+              className="r-h2-24-30"
+              style={{
+                marginTop: '0.5rem',
+                fontWeight: 700,
+                color: colors.ink,
+                letterSpacing: '-0.025em',
+              }}
+            >
+              Learning That Goes Beyond Theory.
             </h2>
-            <p className="mt-3 text-base text-secondary leading-relaxed">
-              Every program balances foundational clarity with consistent hands-on execution and mentor feedback.
+            <p
+              style={{
+                marginTop: '0.625rem',
+                fontSize: '1rem',
+                color: colors.secondary,
+                lineHeight: 1.6,
+              }}
+            >
+              Practical training designed around real-world skills.
             </p>
-          </div>
+          </motion.div>
 
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {learningApproach.map((item) => {
+          <div className="about-approach-grid" style={{ marginTop: '2rem' }}>
+            {learningApproach.map((item, idx) => {
               const Icon = item.icon
+              const isBlue = item.tone === 'blue'
+
               return (
-                <div
+                <motion.div
                   key={item.step}
-                  className="rounded-2xl border border-border bg-canvas/60 p-6 flex flex-col justify-between"
+                  className="about-approach-cell"
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0 : 0.48,
+                    delay: shouldReduceMotion ? 0 : idx * 0.07,
+                    ease: EASE_OUT,
+                  }}
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-soft text-primary">
-                        <Icon size={20} aria-hidden="true" />
+                  <article
+                    className={
+                      isBlue
+                        ? 'about-approach-card about-approach-card--blue'
+                        : 'about-approach-card about-approach-card--white'
+                    }
+                  >
+                    <div>
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          gap: '0.5rem',
+                        }}
+                      >
+                        <div
+                          className={
+                            isBlue
+                              ? 'about-approach-icon about-approach-icon--blue'
+                              : 'about-approach-icon about-approach-icon--white'
+                          }
+                          aria-hidden="true"
+                        >
+                          <Icon size={20} />
+                        </div>
+                        <span
+                          aria-hidden="true"
+                          className={
+                            isBlue
+                              ? 'about-approach-step about-approach-step--blue'
+                              : 'about-approach-step about-approach-step--white'
+                          }
+                        >
+                          {item.step}
+                        </span>
                       </div>
-                      <span className="font-mono-label text-xs text-muted">
-                        {item.step}
-                      </span>
+
+                      <h3
+                        style={{
+                          marginTop: '1.125rem',
+                          fontFamily: fonts.heading,
+                          fontSize: '1.0625rem',
+                          fontWeight: 700,
+                          color: isBlue ? colors.white : colors.ink,
+                          lineHeight: 1.35,
+                          letterSpacing: '-0.015em',
+                        }}
+                      >
+                        {item.title}
+                      </h3>
+                      <p
+                        style={{
+                          marginTop: '0.5rem',
+                          fontSize: '0.875rem',
+                          color: isBlue ? colors.primarySoft : colors.secondary,
+                          lineHeight: 1.6,
+                        }}
+                      >
+                        {item.description}
+                      </p>
                     </div>
-                    <h3 className="mt-5 text-base font-bold text-ink">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-secondary leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
+                  </article>
+                </motion.div>
               )
             })}
           </div>
         </div>
       </section>
 
-      {/* Section C: Faculty and Training */}
+      {/* Faculty */}
       {activeTrainers.length > 0 && (
-        <section className="bg-canvas py-16 sm:py-20 border-b border-border">
+        <section
+          className="r-section-py-16-20"
+          style={{ backgroundColor: colors.canvas, borderBottom: `1px solid ${colors.border}` }}
+        >
           <div className="container-page">
-            <div className="max-w-2xl">
-              <span className="eyebrow">Faculty &amp; Training</span>
-              <h2 className="mt-2.5 text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+            <div style={{ maxWidth: '42rem' }}>
+              <span style={sharedStyles.eyebrow}>Faculty &amp; Training</span>
+              <h2 className="r-h2-24-30" style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em' }}>
                 Learn From Dedicated Technical Trainers
               </h2>
-              <p className="mt-3 text-base text-secondary leading-relaxed">
+              <p style={{ marginTop: '0.75rem', fontSize: '1rem', color: colors.secondary, lineHeight: 1.625 }}>
                 Our instructors guide students through cloud, full-stack development, hardware systems, and digital marketing tracks.
               </p>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="r-grid-2-sm-4-lg" style={{ marginTop: '1.75rem', gap: '1.25rem' }}>
               {activeTrainers.map((trainer) => (
                 <TrainerCard key={trainer.id} trainer={trainer} />
               ))}
@@ -312,43 +608,42 @@ export default function About() {
         </section>
       )}
 
-      {/* Section D: Facilities and Learning Environment */}
-      <section className="bg-surface py-16 sm:py-20">
+      {/* Facilities */}
+      <section className="r-section-py-16-20" style={{ backgroundColor: colors.surface }}>
         <div className="container-page">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="max-w-2xl">
-              <span className="eyebrow">Facilities &amp; Environment</span>
-              <h2 className="mt-2.5 text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+          <div className="r-section-header">
+            <div style={{ maxWidth: '42rem' }}>
+              <span style={sharedStyles.eyebrow}>Facilities &amp; Environment</span>
+              <h2 className="r-h2-24-30" style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em' }}>
                 Spaces Designed for Focused Technical Training
               </h2>
-              <p className="mt-3 text-base text-secondary leading-relaxed">
+              <p style={{ marginTop: '0.75rem', fontSize: '1rem', color: colors.secondary, lineHeight: 1.625 }}>
                 Explore our computer labs, classrooms, and practical training setups where students build hands-on skills.
               </p>
             </div>
 
             <Link
               to="/gallery"
-              className="btn btn-secondary shrink-0 self-start md:self-auto"
+              className="ui-btn"
+              style={{ ...sharedStyles.btnSecondary, flexShrink: 0, alignSelf: 'flex-start' }}
             >
               <span>View Gallery</span>
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
 
-          {/* Facility Highlights */}
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="r-grid-2-sm-4-lg" style={{ marginTop: '1.75rem', gap: '1.125rem' }}>
             {facilitySpecs.map((spec) => {
               const Icon = spec.icon
               return (
-                <div
-                  key={spec.title}
-                  className="rounded-2xl border border-border bg-canvas/60 p-5"
-                >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-soft text-primary">
+                <div key={spec.title} style={{ ...styles.subtleCard, padding: '1.25rem' }}>
+                  <div style={sharedStyles.iconWell}>
                     <Icon size={20} aria-hidden="true" />
                   </div>
-                  <h3 className="mt-4 text-base font-bold text-ink">{spec.title}</h3>
-                  <p className="mt-1.5 text-sm text-secondary leading-relaxed">
+                  <h3 style={{ marginTop: '1rem', fontSize: '1rem', fontWeight: 700, color: colors.ink }}>
+                    {spec.title}
+                  </h3>
+                  <p style={{ marginTop: '0.375rem', fontSize: '0.875rem', color: colors.secondary, lineHeight: 1.625 }}>
                     {spec.description}
                   </p>
                 </div>
@@ -358,22 +653,29 @@ export default function About() {
         </div>
       </section>
 
-      {/* Section E: Final CTA */}
-      <section className="bg-surface py-12 sm:py-16 border-t border-border">
+      {/* Final CTA */}
+      <section
+        className="r-section-py-12-16"
+        style={{ backgroundColor: colors.surface, borderTop: `1px solid ${colors.border}` }}
+      >
         <div className="container-page">
-          <div className="rounded-2xl bg-navy px-6 py-12 sm:px-12 sm:py-16 text-center text-white border border-navy-border shadow-[var(--shadow-elevated)]">
-            <div className="mx-auto max-w-2xl">
-              <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          <div
+            className="r-cta-card"
+            style={{ ...sharedStyles.darkBannerCard, textAlign: 'center' }}
+          >
+            <div style={{ marginInline: 'auto', maxWidth: '42rem' }}>
+              <h2 className="r-h2-30-36" style={{ fontWeight: 700, color: colors.white, letterSpacing: '-0.025em' }}>
                 Take the Next Step in Your Technology Career.
               </h2>
-              <p className="mt-4 text-base sm:text-lg text-slate-200 leading-relaxed">
+              <p className="r-lead-16-18" style={{ marginTop: '1rem', color: colors.slate200, lineHeight: 1.625 }}>
                 Explore our IT training programs and discover a learning path that matches your goals.
               </p>
 
-              <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+              <div className="r-cta-row" style={{ marginTop: '1.5rem' }}>
                 <Link
                   to="/courses"
-                  className="btn btn-lg w-full sm:w-auto bg-white text-ink hover:bg-primary-soft shadow-sm"
+                  className="ui-btn ui-btn-lg r-btn-w-auto-sm"
+                  style={sharedStyles.btnOnDarkWhite}
                 >
                   <span>Explore Courses</span>
                   <ArrowRight size={18} aria-hidden="true" />
@@ -381,7 +683,8 @@ export default function About() {
 
                 <Link
                   to="/contact"
-                  className="btn btn-lg w-full sm:w-auto border border-white/30 bg-white/10 text-white hover:bg-white/20"
+                  className="ui-btn ui-btn-lg r-btn-w-auto-sm"
+                  style={sharedStyles.btnOnDarkGhost}
                 >
                   <span>Contact Us</span>
                 </Link>

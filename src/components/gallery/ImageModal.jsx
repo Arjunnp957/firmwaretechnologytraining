@@ -1,6 +1,86 @@
 import { useEffect, useRef } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'
+import { colors, shadows, sharedStyles } from '../../styles/theme'
+
+const styles = {
+  dialogWrapper: {
+    position: 'fixed',
+    inset: 0,
+    zIndex: 50,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: '0.75rem',
+  },
+  backdrop: {
+    position: 'fixed',
+    inset: 0,
+    backgroundColor: 'rgb(15 23 42 / 0.85)',
+    backdropFilter: 'blur(4px)',
+  },
+  modalCard: {
+    position: 'relative',
+    zIndex: 10,
+    maxWidth: '56rem',
+    width: '100%',
+    overflow: 'hidden',
+    borderRadius: '1rem',
+    backgroundColor: colors.ink,
+    boxShadow: shadows.xxl,
+    border: '1px solid rgb(255 255 255 / 0.15)',
+  },
+  iconBtnBase: {
+    position: 'absolute',
+    display: 'inline-flex',
+    height: '2.75rem',
+    width: '2.75rem',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: '9999px',
+    '--ui-bg': 'rgb(15 23 42 / 0.8)',
+    '--ui-bg-hover': colors.ink,
+    '--ui-color': colors.white,
+    '--ui-color-hover': colors.white,
+    '--ui-border': 'rgb(255 255 255 / 0.2)',
+    '--ui-border-hover': 'rgb(255 255 255 / 0.2)',
+    backgroundColor: 'rgb(15 23 42 / 0.8)',
+    color: colors.white,
+    border: '1px solid rgb(255 255 255 / 0.2)',
+  },
+  mediaBox: {
+    position: 'relative',
+    backgroundColor: 'rgb(0 0 0 / 0.95)',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  img: {
+    maxHeight: '75vh',
+    width: '100%',
+    objectFit: 'contain',
+  },
+  footer: {
+    padding: '1rem 1.25rem',
+    backgroundColor: colors.ink,
+    borderTop: '1px solid rgb(255 255 255 / 0.1)',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '1rem',
+  },
+  caption: {
+    fontSize: '0.875rem',
+    fontWeight: 500,
+    color: colors.white,
+    textTransform: 'capitalize',
+  },
+  hint: {
+    ...sharedStyles.monoLabel,
+    color: colors.slate300,
+    flexShrink: 0,
+  },
+}
 
 export default function ImageModal({
   image,
@@ -67,47 +147,42 @@ export default function ImageModal({
           role="dialog"
           aria-modal="true"
           aria-labelledby="gallery-modal-caption"
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
+          style={styles.dialogWrapper}
         >
           {/* Backdrop */}
           <motion.div
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.16 }}
             onClick={onClose}
-            className="fixed inset-0 bg-ink/85 backdrop-blur-xs"
+            style={styles.backdrop}
           />
 
           {/* Modal Container */}
           <motion.div
-            initial={
-              shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.96 }
-            }
-            animate={
-              shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }
-            }
-            exit={
-              shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }
-            }
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.96 }}
+            animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
-            className="relative z-10 max-w-4xl w-full overflow-hidden rounded-2xl bg-ink shadow-2xl border border-white/15"
+            style={styles.modalCard}
           >
             <button
               ref={closeButtonRef}
               type="button"
               onClick={onClose}
-              className="absolute right-3 top-3 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full bg-ink/80 text-white border border-white/20 hover:bg-ink transition-colors"
+              className="ui-hover-surface"
+              style={{ ...styles.iconBtnBase, right: '0.75rem', top: '0.75rem', zIndex: 20 }}
               aria-label="Close image preview"
             >
               <X size={20} aria-hidden="true" />
             </button>
 
-            <div className="relative bg-black/95 flex items-center justify-center min-h-[240px] sm:min-h-[380px]">
+            <div className="r-modal-media" style={styles.mediaBox}>
               <img
                 src={image.image}
                 alt={image.caption}
-                className="max-h-[75vh] w-full object-contain"
+                style={styles.img}
                 onError={(e) => {
                   e.currentTarget.src = '/images/placeholder.svg'
                 }}
@@ -118,7 +193,13 @@ export default function ImageModal({
                   type="button"
                   onClick={onPrev}
                   aria-label="Previous photo"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-ink/80 text-white border border-white/20 hover:bg-ink transition-colors"
+                  className="ui-hover-surface"
+                  style={{
+                    ...styles.iconBtnBase,
+                    left: '0.75rem',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                  }}
                 >
                   <ChevronLeft size={20} aria-hidden="true" />
                 </button>
@@ -129,21 +210,24 @@ export default function ImageModal({
                   type="button"
                   onClick={onNext}
                   aria-label="Next photo"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-ink/80 text-white border border-white/20 hover:bg-ink transition-colors"
+                  className="ui-hover-surface"
+                  style={{
+                    ...styles.iconBtnBase,
+                    right: '0.75rem',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                  }}
                 >
                   <ChevronRight size={20} aria-hidden="true" />
                 </button>
               )}
             </div>
 
-            <div className="px-5 py-4 bg-ink border-t border-white/10 flex items-center justify-between gap-4">
-              <p
-                id="gallery-modal-caption"
-                className="text-sm font-medium text-white capitalize"
-              >
+            <div style={styles.footer}>
+              <p id="gallery-modal-caption" style={styles.caption}>
                 {image.caption.replace('Placeholder: ', '')}
               </p>
-              <span className="font-mono-label text-xs text-slate-300 shrink-0 hidden sm:inline">
+              <span className="show-sm-inline" style={styles.hint}>
                 ESC to close
               </span>
             </div>

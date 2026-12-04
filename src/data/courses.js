@@ -43,7 +43,7 @@ const courses = [
     id: 1,
     title: 'Full Stack Development',
     slug: 'full-stack-development',
-    category: 'web-development',
+    category: 'web-development-programming',
     shortDescription: 'Master frontend and backend development by learning to build dynamic, responsive, and database-driven web applications using modern technologies.',
     description:
       'The MERN Stack Full Stack Development course provides comprehensive training in modern web application development, covering both frontend and backend technologies. Students will learn to design interactive user interfaces, develop scalable server-side applications, manage databases, and build RESTful APIs using the MERN technology stack.',
@@ -69,7 +69,7 @@ const courses = [
     id: 2,
     title: 'Front-End Development with React',
     slug: 'front-end-development-react',
-    category: 'web-development',
+    category: 'web-development-programming',
     shortDescription: 'Build fast, interactive user interfaces with modern JavaScript and React.',
     description:
       'The Frontend Development with React.js course is designed to provide practical knowledge of modern frontend web development. Students will learn to create responsive user interfaces, develop interactive web applications, and build reusable components using industry-standard technologies.',
@@ -93,7 +93,7 @@ const courses = [
     id: 3,
     title: 'Python Full Stack Development',
     slug: 'python-full-stack-development',
-    category: 'web-development',
+    category: 'web-development-programming',
     shortDescription: 'Learn to develop dynamic, responsive, and database-driven web applications using Python, Django, HTML, CSS, JavaScript, and modern frontend technologies.',
     description:
       'The Python Full Stack Development course is designed to provide comprehensive training in both frontend and backend web development. Students will learn to build responsive user interfaces, develop powerful backend applications, manage databases, and create RESTful APIs using Python-based technologies.',
@@ -143,7 +143,7 @@ const courses = [
     id: 5,
     title: 'Java Full Stack Development',
     slug: 'java-full-stack-development',
-    category: 'web-development',
+    category: 'web-development-programming',
     shortDescription: 'Learn to build dynamic, scalable, and database-driven web applications using Java, Spring Boot, frontend technologies, and modern development tools.',
     description:
       'The Java Full Stack Development course is designed to provide comprehensive training in frontend and backend application development using Java-based technologies. Students will learn Java programming, object-oriented concepts, database management, frontend development, and enterprise application development.',
@@ -267,7 +267,7 @@ const courses = [
     id: 10,
     title: 'Software Testing and QA',
     slug: 'software-testing-qa',
-    category: 'web-development',
+    category: 'web-development-programming',
     shortDescription: 'Learn how to test software thoroughly and report defects effectively.',
     description:
       'The Software Testing and QA course is designed to provide practical knowledge of testing principles and processes. Students will learn how to design and execute test cases, report defects, and ensure software quality.',
@@ -368,7 +368,7 @@ const courses = [
     id: 14,
     title: 'Artificial Intelligence & Machine Learning',
     slug: 'artificial-intelligence-machine-learning',
-    category: 'web-development',
+    category: 'web-development-programming',
     shortDescription: 'Gain hands-on experience developing, evaluating, and deploying predictive machine learning models and generative AI applications using modern Python frameworks.',
     description:
       'The Artificial Intelligence & Machine Learning course is designed to provide practical knowledge of intelligent systems, predictive modeling, and data-driven technologies. Students will learn how to process data, develop machine learning models, identify patterns, and build AI-powered applications.',
@@ -466,7 +466,7 @@ const courses = [
     id: 18,
     title: 'Linux Administration',
     slug: 'linux-administration',
-    category: 'programming',
+    category: 'web-development-programming',
     shortDescription: 'Learn the fundamentals of Linux system administration.',
     description:
       'This course provides comprehensive training in Linux operating systems, system configuration, user and permission management, server administration, networking, shell scripting, and system security. Students gain hands-on experience managing Linux servers, monitoring system performance, troubleshooting issues, and automating administrative tasks.',

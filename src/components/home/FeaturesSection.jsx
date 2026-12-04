@@ -1,106 +1,145 @@
-import {
-  Code2,
-  Users2,
-  BookOpenCheck,
-  FolderGit2,
-  Compass,
-  Briefcase,
-} from 'lucide-react'
+import { Code2, BookOpenCheck, Users2, FolderGit2 } from 'lucide-react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { colors, fonts, sharedStyles } from '../../styles/theme'
+
+const EASE_OUT = [0.22, 1, 0.36, 1]
 
 const features = [
   {
+    number: '01',
     icon: Code2,
-    title: 'Practical Hands-On Training',
+    title: 'Practical Training',
     description:
-      'Learn by building. Every module pairs core concepts with guided lab work, debugging drills, and production tooling rather than passive slide lectures.',
-    tags: ['Guided Labs', 'Code Reviews', 'Real Tooling'],
-    span: 'lg:col-span-7',
+      'Every module pairs core concepts with guided lab work, debugging drills, and production tooling rather than passive slide lectures.',
+    featured: true,
   },
   {
-    icon: Briefcase,
-    title: 'Dedicated Placement Assistance',
-    description:
-      'From ATS-ready resumes and GitHub portfolio feedback to technical mock interviews, we help prepare you for hiring rounds.',
-    tags: ['Mock Interviews', 'Resume Prep'],
-    span: 'lg:col-span-5',
-  },
-  {
-    icon: Users2,
-    title: 'Experienced Trainers',
-    description:
-      'Guidance from instructors across cloud, DevOps, full stack, hardware, and digital tracks.',
-    span: 'lg:col-span-3',
-  },
-  {
+    number: '02',
     icon: BookOpenCheck,
     title: 'Industry-Relevant Curriculum',
     description:
       'Structured around current engineering practices and global ecosystems like Cisco, Microsoft, and EC-Council.',
-    span: 'lg:col-span-3',
   },
   {
+    number: '03',
+    icon: Users2,
+    title: 'Expert Guidance',
+    description:
+      'Guidance from instructors across cloud, DevOps, full stack, hardware, and digital tracks.',
+  },
+  {
+    number: '04',
     icon: FolderGit2,
-    title: 'Real-World Projects',
+    title: 'Project-Based Learning',
     description:
       'Complete practical capstone builds and technical case studies that demonstrate verifiable skills.',
-    span: 'lg:col-span-3',
-  },
-  {
-    icon: Compass,
-    title: 'Personal Career Guidance',
-    description:
-      'Individual doubt support and track counselling tailored for beginners, students, and upskilling professionals.',
-    span: 'lg:col-span-3',
   },
 ]
 
+const styles = {
+  section: {
+    backgroundColor: colors.canvas,
+    borderBottom: `1px solid ${colors.border}`,
+  },
+  heading: {
+    marginTop: '0.625rem',
+    fontWeight: 700,
+    color: colors.ink,
+    letterSpacing: '-0.025em',
+  },
+  lead: {
+    marginTop: '0.75rem',
+    color: colors.secondary,
+    lineHeight: 1.625,
+  },
+  topRow: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: '1rem',
+  },
+  title: {
+    marginTop: '1.125rem',
+    fontFamily: fonts.heading,
+    fontSize: '1.125rem',
+    fontWeight: 700,
+    color: colors.ink,
+    letterSpacing: '-0.015em',
+    lineHeight: 1.35,
+  },
+  desc: {
+    marginTop: '0.5rem',
+    fontSize: '0.875rem',
+    color: colors.secondary,
+    lineHeight: 1.625,
+  },
+}
+
 export default function FeaturesSection() {
+  const shouldReduceMotion = useReducedMotion()
+
   return (
-    <section className="bg-canvas py-16 sm:py-24 border-b border-border">
+    <section
+      aria-labelledby="features-section-heading"
+      className="r-section-py-12-16"
+      style={styles.section}
+    >
       <div className="container-page">
-        <div className="max-w-2xl">
-          <span className="eyebrow">Why Choose Firmware Technology Training </span>
-          <h2 className="mt-2.5 text-3xl sm:text-4xl font-bold text-ink tracking-tight">
-            Built Around Practical Skills and Career Outcomes
+        <motion.div
+          style={{ maxWidth: '40rem' }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: EASE_OUT }}
+        >
+          <span style={sharedStyles.eyebrow}>Why Choose Us</span>
+          <h2 id="features-section-heading" className="r-h2-30-36" style={styles.heading}>
+            A Better Way to Learn Technology.
           </h2>
-          <p className="mt-3 text-base sm:text-lg text-secondary leading-relaxed">
+          <p className="r-lead-16-18" style={styles.lead}>
             Focused technical instruction designed to bridge classroom fundamentals and real workplace expectations.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5">
+        <div className="feat-grid" style={{ marginTop: '2rem' }}>
           {features.map((feature, idx) => {
             const Icon = feature.icon
-            return (
-              <div
-                key={idx}
-                className={`surface-card p-6 sm:p-7 flex flex-col justify-between transition-colors duration-200 hover:border-border-strong ${feature.span}`}
-              >
-                <div>
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-soft text-primary">
-                    <Icon size={20} aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-5 text-lg font-bold text-ink">
-                    {feature.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-secondary leading-relaxed">
-                    {feature.description}
-                  </p>
-                </div>
 
-                {feature.tags && (
-                  <div className="mt-5 pt-4 border-t border-border flex flex-wrap gap-2">
-                    {feature.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="font-mono-label rounded-md bg-canvas px-2.5 py-1 text-navy border border-border"
-                      >
-                        {tag}
+            return (
+              <motion.div
+                key={feature.number}
+                className="feat-cell"
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 0.48,
+                  delay: shouldReduceMotion ? 0 : idx * 0.07,
+                  ease: EASE_OUT,
+                }}
+              >
+                <article
+                  className={
+                    feature.featured ? 'feat-card feat-card--featured' : 'feat-card'
+                  }
+                >
+                  <span aria-hidden="true" className="feat-card-top-bar" />
+
+                  <div>
+                    <div style={styles.topRow}>
+                      <div className="feat-card-icon" aria-hidden="true">
+                        <Icon size={20} />
+                      </div>
+                      <span aria-hidden="true" className="feat-card-number">
+                        {feature.number}
                       </span>
-                    ))}
+                    </div>
+
+                    <h3 style={styles.title}>{feature.title}</h3>
+                    <p style={styles.desc}>{feature.description}</p>
                   </div>
-                )}
-              </div>
+                </article>
+              </motion.div>
             )
           })}
         </div>

@@ -6,17 +6,94 @@ import ImageModal from '../components/gallery/ImageModal'
 import gallery from '../data/gallery'
 import { getActiveSorted } from '../utils/dataHelpers'
 import usePointerInteraction from '../hooks/usePointerInteraction'
+import { colors, shadows, sharedStyles } from '../styles/theme'
 
 function getGridSpanClass(index) {
   const pattern = [
-    'lg:col-span-7 lg:h-[340px]',
-    'lg:col-span-5 lg:h-[340px]',
-    'lg:col-span-5 lg:h-[320px]',
-    'lg:col-span-7 lg:h-[320px]',
-    'lg:col-span-6 lg:h-[310px]',
-    'lg:col-span-6 lg:h-[310px]',
+    'r-gallery-tile-7-340',
+    'r-gallery-tile-5-340',
+    'r-gallery-tile-5-320',
+    'r-gallery-tile-7-320',
+    'r-gallery-tile-6-310',
+    'r-gallery-tile-6-310',
   ]
   return pattern[index % pattern.length]
+}
+
+const styles = {
+  cardBtn: {
+    position: 'relative',
+    aspectRatio: '4 / 3',
+    width: '100%',
+    overflow: 'hidden',
+    borderRadius: '1rem',
+    border: `1px solid ${colors.border}`,
+    backgroundColor: colors.canvas,
+    textAlign: 'left',
+    boxShadow: shadows.card,
+    transition: 'box-shadow 200ms ease, border-color 200ms ease',
+    '--ui-bg': colors.canvas,
+    '--ui-bg-hover': colors.canvas,
+    '--ui-border': colors.border,
+    '--ui-border-hover': colors.borderStrong,
+    '--ui-shadow': shadows.card,
+    '--ui-shadow-hover': shadows.cardHover,
+  },
+  img: {
+    height: '100%',
+    width: '100%',
+    objectFit: 'cover',
+    objectPosition: '50% 35%',
+    transition: 'transform 300ms ease',
+  },
+  cursorBadge: {
+    pointerEvents: 'none',
+    alignItems: 'center',
+    gap: '0.375rem',
+    position: 'absolute',
+    zIndex: 20,
+    borderRadius: '9999px',
+    backgroundColor: 'rgb(15 23 42 / 0.9)',
+    backdropFilter: 'blur(4px)',
+    padding: '0.375rem 0.75rem',
+    fontSize: '0.75rem',
+    fontWeight: 600,
+    color: colors.white,
+    boxShadow: shadows.lg,
+    border: '1px solid rgb(255 255 255 / 0.15)',
+    whiteSpace: 'nowrap',
+    transition: 'opacity 150ms ease',
+    left: 'clamp(3.75rem, var(--cursor-x, 50%), calc(100% - 3.75rem))',
+    top: 'clamp(2.75rem, var(--cursor-y, 50%), calc(100% - 0.75rem))',
+    opacity: 'var(--hover-active, 0)',
+    transform: 'translate(-50%, -120%)',
+  },
+  captionBar: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    zIndex: 10,
+    background: 'linear-gradient(to top, rgb(15 23 42 / 0.8), rgb(15 23 42 / 0.35), transparent)',
+    padding: '2.5rem 1rem 1rem',
+    display: 'flex',
+    alignItems: 'flex-end',
+    justifyContent: 'space-between',
+    gap: '0.75rem',
+    color: colors.white,
+  },
+  mobileHintIcon: {
+    display: 'inline-flex',
+    height: '2rem',
+    width: '2rem',
+    flexShrink: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: '0.5rem',
+    backgroundColor: 'rgb(255 255 255 / 0.15)',
+    backdropFilter: 'blur(4px)',
+    color: colors.white,
+  },
 }
 
 function GalleryCard({ item, index, onSelect }) {
@@ -30,45 +107,35 @@ function GalleryCard({ item, index, onSelect }) {
       type="button"
       onClick={() => onSelect(index)}
       aria-label={`View photo: ${cleanCaption}`}
-      className={`group relative aspect-4/3 lg:aspect-auto w-full overflow-hidden rounded-2xl border border-border bg-canvas text-left shadow-[var(--shadow-card)] transition-[box-shadow,border-color] duration-200 hover:border-border-strong hover:shadow-[var(--shadow-card-hover)] ${getGridSpanClass(
-        index
-      )}`}
+      className={`ui-group ui-hover-surface ${getGridSpanClass(index)}`}
+      style={styles.cardBtn}
     >
       <img
         src={item.image}
         alt={cleanCaption}
         loading={index < 2 ? 'eager' : 'lazy'}
-        className="h-full w-full object-cover object-[50%_35%] transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none"
+        className="ui-group-zoom"
+        style={styles.img}
         onError={(e) => {
           e.currentTarget.src = '/images/placeholder.svg'
         }}
       />
 
-      {/* Contextual Floating Cursor Indicator (fine-pointer desktop hover only) */}
       {canInteract && (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none hidden md:inline-flex items-center gap-1.5 absolute z-20 rounded-full bg-ink/90 backdrop-blur-xs px-3 py-1.5 text-xs font-semibold text-white shadow-lg border border-white/15 whitespace-nowrap transition-opacity duration-150"
-          style={{
-            left: 'clamp(3.75rem, var(--cursor-x, 50%), calc(100% - 3.75rem))',
-            top: 'clamp(2.75rem, var(--cursor-y, 50%), calc(100% - 0.75rem))',
-            opacity: 'var(--hover-active, 0)',
-            transform: 'translate(-50%, -120%)',
-          }}
-        >
+        <span aria-hidden="true" className="show-md-flex" style={styles.cursorBadge}>
           <Maximize2 size={12} />
           <span>View Image</span>
         </span>
       )}
 
-      <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-ink/80 via-ink/35 to-transparent p-4 pt-10 flex items-end justify-between gap-3 text-white opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 transition-opacity duration-200">
-        <span className="text-sm font-semibold capitalize line-clamp-1">
+      <div className="photo-overlay" style={styles.captionBar}>
+        <span
+          className="clamp-1"
+          style={{ fontSize: '0.875rem', fontWeight: 600, textTransform: 'capitalize' }}
+        >
           {cleanCaption}
         </span>
-        <span
-          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/15 backdrop-blur-xs text-white md:hidden"
-          aria-hidden="true"
-        >
+        <span className="hide-md" style={styles.mobileHintIcon} aria-hidden="true">
           <Maximize2 size={14} />
         </span>
       </div>
@@ -101,26 +168,27 @@ export default function Gallery() {
         canonicalUrl="/gallery"
       />
 
-      {/* Editorial Introduction */}
-      <section className="bg-canvas pt-10 pb-10 sm:pt-14 sm:pb-12 border-b border-border">
+      <section
+        className="r-section-pt-10-14-pb-10-12"
+        style={{ backgroundColor: colors.canvas, borderBottom: `1px solid ${colors.border}` }}
+      >
         <div className="container-page">
-          <div className="max-w-2xl">
-            <span className="eyebrow">Campus Gallery</span>
-            <h1 className="mt-2.5 text-3xl sm:text-4xl font-bold text-ink tracking-tight leading-tight">
+          <div style={{ maxWidth: '42rem' }}>
+            <span style={sharedStyles.eyebrow}>Campus Gallery</span>
+            <h1 className="r-h1-30-36" style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em', lineHeight: 1.2 }}>
               Life at Firmware Technology Training
             </h1>
-            <p className="mt-3 text-base sm:text-lg text-secondary leading-relaxed">
+            <p className="r-lead-16-18" style={{ marginTop: '0.75rem', color: colors.secondary, lineHeight: 1.625 }}>
               A look inside our classrooms, computer labs, workshops, and practical learning sessions.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Editorial Photo Gallery */}
-      <section className="bg-surface py-12 sm:py-16">
+      <section className="r-section-py-12-16" style={{ backgroundColor: colors.surface }}>
         <div className="container-page">
           {allImages.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-5">
+            <div className="r-gallery-grid" style={{ gap: '1rem' }}>
               {allImages.map((item, idx) => (
                 <GalleryCard
                   key={item.id}
@@ -131,14 +199,21 @@ export default function Gallery() {
               ))}
             </div>
           ) : (
-            <div className="surface-card border-dashed border-border-strong p-12 text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-primary-soft text-primary mb-3">
+            <div
+              style={{
+                ...sharedStyles.surfaceCard,
+                border: `1px dashed ${colors.borderStrong}`,
+                padding: '3rem',
+                textAlign: 'center',
+              }}
+            >
+              <div style={{ ...sharedStyles.iconWell, height: '3rem', width: '3rem', marginInline: 'auto', marginBottom: '0.75rem' }}>
                 <ImageIcon size={22} aria-hidden="true" />
               </div>
-              <h2 className="text-base font-bold text-ink">
+              <h2 style={{ fontSize: '1rem', fontWeight: 700, color: colors.ink }}>
                 No gallery photos available yet
               </h2>
-              <p className="mt-1 text-sm text-secondary">
+              <p style={{ marginTop: '0.25rem', fontSize: '0.875rem', color: colors.secondary }}>
                 Campus and lab photographs will appear here once added.
               </p>
             </div>
@@ -146,25 +221,30 @@ export default function Gallery() {
         </div>
       </section>
 
-      {/* Restrained Closing CTA */}
-      <section className="bg-canvas py-12 sm:py-14 border-t border-border">
+      <section
+        className="r-section-py-12-14"
+        style={{ backgroundColor: colors.canvas, borderTop: `1px solid ${colors.border}` }}
+      >
         <div className="container-page">
-          <div className="surface-card p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="max-w-xl">
-              <h2 className="text-xl sm:text-2xl font-bold text-ink">
+          <div
+            className="r-section-header r-card-pad-lg"
+            style={{ ...sharedStyles.surfaceCard, alignItems: 'center' }}
+          >
+            <div style={{ maxWidth: '36rem' }}>
+              <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: colors.ink }}>
                 Visit Our Campus or Explore Training Tracks
               </h2>
-              <p className="mt-1.5 text-sm sm:text-base text-secondary leading-relaxed">
+              <p className="r-body-14-16" style={{ marginTop: '0.375rem', color: colors.secondary, lineHeight: 1.625 }}>
                 See our lab setup in person or browse our courses to find the program that fits your career goals.
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-              <Link to="/courses" className="btn btn-primary">
+            <div className="r-hero-actions" style={{ flexShrink: 0 }}>
+              <Link to="/courses" className="ui-btn" style={sharedStyles.btnPrimary}>
                 <span>Explore Courses</span>
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
-              <Link to="/contact" className="btn btn-secondary">
+              <Link to="/contact" className="ui-btn" style={sharedStyles.btnSecondary}>
                 <span>Contact Us</span>
               </Link>
             </div>
@@ -172,7 +252,6 @@ export default function Gallery() {
         </div>
       </section>
 
-      {/* Lightbox Modal */}
       <ImageModal
         image={selectedImage}
         isOpen={selectedImage !== null}

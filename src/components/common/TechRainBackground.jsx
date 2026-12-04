@@ -466,8 +466,16 @@ export default function TechRainBackground() {
   const [activeItem, setActiveItem] = useState(null)
 
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none select-none">
-      {/* Embedded Rain Animation Keyframes */}
+    <div
+      style={{
+        position: 'absolute',
+        inset: 0,
+        overflow: 'hidden',
+        pointerEvents: 'none',
+        userSelect: 'none',
+      }}
+    >
+      {/* Embedded Rain Animation Keyframes & Interactive Styles */}
       <style>{`
         @keyframes techRainDrop {
           0% {
@@ -498,15 +506,84 @@ export default function TechRainBackground() {
           animation-play-state: paused !important;
           z-index: 50 !important;
         }
+
+        .tech-rain-pill {
+          display: flex;
+          align-items: center;
+          gap: 0.375rem;
+          padding: 0.125rem 0.5rem;
+          border-radius: 9999px;
+          border: 1px solid #BFDBFE;
+          background-color: rgb(255 255 255 / 0.9);
+          box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+          transition: all 200ms ease;
+        }
+
+        .tech-rain-pill.is-selected,
+        .tech-rain-stream:hover .tech-rain-pill {
+          background-color: #ffffff;
+          border-color: #2563EB;
+          box-shadow: 0 4px 6px -1px rgb(59 130 246 / 0.25);
+          transform: scale(1.1);
+        }
+
+        .tech-rain-pill.is-selected {
+          transform: scale(1.15);
+          outline: 2px solid rgb(96 165 250 / 0.4);
+        }
+
+        .tech-rain-label {
+          font-size: 0.625rem;
+          font-weight: 700;
+          color: #1E3A5F;
+          letter-spacing: -0.025em;
+          white-space: nowrap;
+        }
+
+        .tech-rain-trail {
+          width: 1.5px;
+          height: 2rem;
+          background: linear-gradient(to top, rgb(96 165 250 / 0.6), rgb(37 99 235 / 0.25), transparent);
+          transition: opacity 300ms ease;
+        }
+
+        .tech-rain-stream:hover .tech-rain-trail {
+          opacity: 1 !important;
+        }
+
+        @media (min-width: 640px) {
+          .tech-rain-pill {
+            padding: 0.25rem 0.625rem;
+          }
+          .tech-rain-label {
+            font-size: 0.75rem;
+          }
+          .tech-rain-trail {
+            height: 3rem;
+          }
+        }
       `}</style>
 
       {/* Subtle Digital Rain Streaks in Far Background */}
-      <div className="absolute inset-0 opacity-20 pointer-events-none">
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          opacity: 0.2,
+          pointerEvents: 'none',
+        }}
+      >
         {[10, 25, 40, 55, 70, 85].map((colX, i) => (
           <div
             key={i}
-            className="absolute top-0 bottom-0 w-[1px] bg-gradient-to-b from-transparent via-[#2563EB]/40 to-transparent"
-            style={{ left: `${colX}%` }}
+            style={{
+              position: 'absolute',
+              top: 0,
+              bottom: 0,
+              width: '1px',
+              background: 'linear-gradient(to bottom, transparent, rgb(37 99 235 / 0.4), transparent)',
+              left: `${colX}%`,
+            }}
           />
         ))}
       </div>
@@ -516,11 +593,10 @@ export default function TechRainBackground() {
         const IconComponent = item.icon
         const isSelected = activeItem?.name === item.name
 
-        // Depth parameters
         let scale = 1.0
         let opacity = 0.92
         let zIndex = 6
-        let blurClass = ''
+        let pillBlur = undefined
 
         if (item.depth === 'midground') {
           scale = 0.85
@@ -530,11 +606,10 @@ export default function TechRainBackground() {
           scale = 0.72
           opacity = 0.42
           zIndex = 2
-          blurClass = 'backdrop-blur-[0.5px]'
+          pillBlur = 'blur(0.5px)'
         }
 
-        // Slight natural rotation sway
-        const rotationAngle = (index % 5) - 2 // -2deg to +2deg
+        const rotationAngle = (index % 5) - 2
 
         return (
           <div
@@ -542,8 +617,14 @@ export default function TechRainBackground() {
             onClick={() => setActiveItem(isSelected ? null : item)}
             onMouseEnter={() => setActiveItem(item)}
             onMouseLeave={() => setActiveItem(null)}
-            className="tech-rain-stream group absolute pointer-events-auto cursor-pointer flex flex-col items-center"
+            className="tech-rain-stream"
             style={{
+              position: 'absolute',
+              pointerEvents: 'auto',
+              cursor: 'pointer',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
               left: `${item.left}%`,
               animationDuration: `${item.duration}s`,
               animationDelay: `${item.delay}s`,
@@ -555,7 +636,7 @@ export default function TechRainBackground() {
           >
             {/* Luminous Raindrop Trail / Light Stream */}
             <div
-              className="w-[1.5px] h-8 sm:h-12 bg-gradient-to-t from-[#60A5FA]/60 via-[#2563EB]/25 to-transparent transition-opacity duration-300 group-hover:opacity-100"
+              className="tech-rain-trail"
               style={{
                 opacity: item.depth === 'background' ? 0.35 : 0.6,
               }}
@@ -563,16 +644,18 @@ export default function TechRainBackground() {
 
             {/* Tech Stack Glass Badge */}
             <div
-              className={`flex items-center gap-1.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full border shadow-2xs transition-all duration-200 ${blurClass} ${
-                isSelected
-                  ? 'bg-white border-[#2563EB] shadow-md shadow-blue-500/25 scale-115 ring-2 ring-blue-400/40'
-                  : 'bg-white/90 border-[#BFDBFE] group-hover:bg-white group-hover:border-[#2563EB] group-hover:shadow-md group-hover:scale-110'
-              }`}
+              className={`tech-rain-pill${isSelected ? ' is-selected' : ''}`}
+              style={pillBlur ? { backdropFilter: pillBlur } : undefined}
             >
-              {/* Tech Icon */}
               <div
-                className="w-4 h-4 rounded-full flex items-center justify-center shrink-0 transition-transform group-hover:scale-115"
                 style={{
+                  width: '1rem',
+                  height: '1rem',
+                  borderRadius: '9999px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
                   backgroundColor: item.bgColor,
                   color: item.color,
                 }}
@@ -580,24 +663,40 @@ export default function TechRainBackground() {
                 <IconComponent size={10} strokeWidth={2.4} />
               </div>
 
-              {/* Tech Name */}
-              <span className="text-[10px] sm:text-xs font-bold text-[#1E3A5F] tracking-tight whitespace-nowrap">
-                {item.name}
-              </span>
+              <span className="tech-rain-label">{item.name}</span>
 
-              {/* Micro Glowing Particle for Foreground Drops */}
               {item.depth === 'foreground' && (
                 <span
-                  className="w-1.5 h-1.5 rounded-full animate-pulse"
-                  style={{ backgroundColor: item.color }}
+                  className="anim-pulse"
+                  style={{
+                    width: '0.375rem',
+                    height: '0.375rem',
+                    borderRadius: '9999px',
+                    backgroundColor: item.color,
+                  }}
                 />
               )}
             </div>
 
-            {/* Interactive Tooltip showing which Course this tech belongs to */}
             {isSelected && (
-              <div className="absolute -top-7 px-2.5 py-0.5 rounded-md bg-[#1E3A5F] text-white text-[10px] font-medium tracking-wide shadow-xl whitespace-nowrap pointer-events-none animate-in fade-in zoom-in-95 duration-150 z-50">
-                <span className="text-[#60A5FA] font-bold">Course:</span> {item.course}
+              <div
+                style={{
+                  position: 'absolute',
+                  top: '-1.75rem',
+                  padding: '0.125rem 0.625rem',
+                  borderRadius: '0.375rem',
+                  backgroundColor: '#1E3A5F',
+                  color: '#ffffff',
+                  fontSize: '0.625rem',
+                  fontWeight: 500,
+                  letterSpacing: '0.025em',
+                  boxShadow: '0 20px 25px -5px rgb(0 0 0 / 0.1)',
+                  whiteSpace: 'nowrap',
+                  pointerEvents: 'none',
+                  zIndex: 50,
+                }}
+              >
+                <span style={{ color: '#60A5FA', fontWeight: 700 }}>Course:</span> {item.course}
               </div>
             )}
           </div>

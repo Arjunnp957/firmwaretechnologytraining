@@ -13,8 +13,7 @@
  */
 
 const categories = [
-  { name: 'Web Development', slug: 'web-development' },
-  { name: 'Programming', slug: 'programming' },
+  { name: 'Web Development & Programming', slug: 'web-development-programming' },
   { name: 'Data & Analytics', slug: 'data-analytics' },
   { name: 'Networking & Cloud', slug: 'networking-cloud' },
   { name: 'Cyber Security', slug: 'cyber-security' },

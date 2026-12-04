@@ -1,38 +1,61 @@
 import { Link } from 'react-router-dom'
 import { Home, BookOpen, Compass } from 'lucide-react'
 import SEO from '../components/common/SEO'
+import { colors, sharedStyles } from '../styles/theme'
 
 export default function NotFound() {
   return (
-    <section className="bg-canvas py-20 sm:py-28">
+    <section className="r-section-py-20-28" style={{ backgroundColor: colors.canvas }}>
       <SEO title="Page Not Found" />
-      <div className="container-page flex flex-col items-center text-center max-w-lg">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-soft text-primary mb-6">
+      <div
+        className="container-page"
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          textAlign: 'center',
+          maxWidth: '32rem',
+        }}
+      >
+        <div
+          style={{
+            marginInline: 'auto',
+            display: 'flex',
+            height: '4rem',
+            width: '4rem',
+            alignItems: 'center',
+            justifyContent: 'center',
+            borderRadius: '1rem',
+            backgroundColor: colors.primarySoft,
+            color: colors.primary,
+            marginBottom: '1.5rem',
+          }}
+        >
           <Compass size={30} aria-hidden="true" />
         </div>
 
-        <span className="eyebrow">404 Error</span>
+        <span style={sharedStyles.eyebrow}>404 Error</span>
 
-        <h1 className="mt-2.5 text-3xl sm:text-4xl font-bold text-ink tracking-tight">
+        <h1 className="r-h1-30-36" style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em' }}>
           Page Not Found
         </h1>
 
-        <p className="mt-3 text-base text-secondary leading-relaxed">
+        <p style={{ marginTop: '0.75rem', fontSize: '1rem', color: colors.secondary, lineHeight: 1.625 }}>
           The link you followed may be broken, or the page may have been moved.
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Link to="/" className="btn btn-primary">
+        <div style={{ marginTop: '2rem', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '0.75rem' }}>
+          <Link to="/" className="ui-btn" style={sharedStyles.btnPrimary}>
             <Home size={16} aria-hidden="true" />
             <span>Go to Homepage</span>
           </Link>
 
-          <Link to="/courses" className="btn btn-secondary">
+          <Link to="/courses" className="ui-btn" style={sharedStyles.btnSecondary}>
             <BookOpen size={16} aria-hidden="true" />
             <span>Browse Courses</span>
           </Link>
 
-          <Link to="/contact" className="btn btn-secondary">
+          <Link to="/contact" className="ui-btn" style={sharedStyles.btnSecondary}>
             <span>Contact Us</span>
           </Link>
         </div>

@@ -1,6 +1,106 @@
 import { Link } from 'react-router-dom'
 import { Home, ChevronRight } from 'lucide-react'
 import TechRainBackground from './TechRainBackground'
+import { colors, shadows } from '../../styles/theme'
+
+const styles = {
+  wrapper: {
+    position: 'relative',
+    overflow: 'hidden',
+    borderBottom: `1px solid ${colors.border}`,
+    backgroundColor: colors.lightBlue,
+    display: 'flex',
+    alignItems: 'center',
+  },
+  glowLeft: {
+    position: 'absolute',
+    top: 0,
+    left: '-5rem',
+    width: '20rem',
+    height: '20rem',
+    backgroundColor: 'rgb(37 99 235 / 0.08)',
+    borderRadius: '9999px',
+    filter: 'blur(64px)',
+    pointerEvents: 'none',
+  },
+  glowRight: {
+    position: 'absolute',
+    top: '2.5rem',
+    right: 0,
+    width: '24rem',
+    height: '24rem',
+    backgroundColor: 'rgb(96 165 250 / 0.12)',
+    borderRadius: '9999px',
+    filter: 'blur(64px)',
+    pointerEvents: 'none',
+  },
+  bottomFade: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    height: '3.5rem',
+    background: 'linear-gradient(to top, #EAF4FF, rgb(234 244 255 / 0.6), transparent)',
+    pointerEvents: 'none',
+    zIndex: 10,
+  },
+  content: {
+    position: 'relative',
+    zIndex: 20,
+    width: '100%',
+  },
+  breadcrumbNav: {
+    marginBottom: '1rem',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '0.5rem',
+    fontSize: '0.75rem',
+    color: colors.secondary,
+    flexWrap: 'wrap',
+  },
+  crumbLink: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '0.25rem',
+    '--ui-bg': 'transparent',
+    '--ui-bg-hover': 'transparent',
+    '--ui-color': colors.secondary,
+    '--ui-color-hover': colors.primary,
+    '--ui-border': 'transparent',
+    '--ui-border-hover': 'transparent',
+    color: colors.secondary,
+  },
+  badge: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    borderRadius: '9999px',
+    backgroundColor: 'rgb(255 255 255 / 0.95)',
+    backdropFilter: 'blur(12px)',
+    padding: '0.25rem 0.875rem',
+    fontSize: '0.75rem',
+    fontWeight: 600,
+    color: colors.primary,
+    border: '1px solid #BFDBFE',
+    marginBottom: '0.875rem',
+    boxShadow: shadows.xs,
+  },
+  title: {
+    fontWeight: 800,
+    letterSpacing: '-0.025em',
+    color: colors.navy,
+  },
+  description: {
+    marginTop: '0.875rem',
+    color: colors.secondary,
+    lineHeight: 1.625,
+    maxWidth: '42rem',
+    backgroundColor: 'rgb(255 255 255 / 0.45)',
+    backdropFilter: 'blur(4px)',
+    borderRadius: '0.75rem',
+    padding: '0.25rem',
+    marginLeft: '-0.25rem',
+  },
+}
 
 export default function PageHeader({
   badge,
@@ -10,54 +110,51 @@ export default function PageHeader({
   action,
 }) {
   return (
-    <div className="relative overflow-hidden border-b border-[#E2E8F0] bg-[#EAF4FF] py-14 sm:py-20 min-h-[260px] sm:min-h-[300px] flex items-center">
-      {/* Full-width 3D Tech Stack Rain Effect across the entire header */}
+    <div className="r-page-header" style={styles.wrapper}>
       <TechRainBackground />
 
-      {/* Decorative subtle ambient background glows */}
-      <div className="absolute top-0 -left-20 w-80 h-80 bg-[#2563EB]/8 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-10 right-0 w-96 h-96 bg-[#60A5FA]/12 rounded-full blur-3xl pointer-events-none" />
+      <div style={styles.glowLeft} aria-hidden="true" />
+      <div style={styles.glowRight} aria-hidden="true" />
+      <div style={styles.bottomFade} aria-hidden="true" />
 
-      {/* Subtle bottom gradient veil so rain drops vanish smoothly at the border */}
-      <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#EAF4FF] via-[#EAF4FF]/60 to-transparent pointer-events-none z-10" />
-
-      <div className="relative z-20 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
-        {/* Breadcrumbs */}
-        <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-2 text-xs text-[#475569]">
-          <Link to="/" className="flex items-center gap-1 hover:text-[#2563EB] transition-colors">
-            <Home size={13} className="text-[#2563EB]" />
+      <div className="container-page" style={styles.content}>
+        <nav aria-label="Breadcrumb" style={styles.breadcrumbNav}>
+          <Link to="/" className="ui-hover-surface" style={styles.crumbLink}>
+            <Home size={13} style={{ color: colors.primary }} aria-hidden="true" />
             <span>Home</span>
           </Link>
           {breadcrumbs.map((crumb, idx) => (
-            <div key={idx} className="flex items-center gap-2">
-              <ChevronRight size={12} className="text-slate-400" />
+            <div
+              key={idx}
+              style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+            >
+              <ChevronRight size={12} style={{ color: colors.slate400 }} aria-hidden="true" />
               {crumb.path ? (
-                <Link to={crumb.path} className="hover:text-[#2563EB] transition-colors">
+                <Link
+                  to={crumb.path}
+                  className="ui-hover-surface"
+                  style={styles.crumbLink}
+                >
                   {crumb.label}
                 </Link>
               ) : (
-                <span className="text-[#1E3A5F] font-semibold">{crumb.label}</span>
+                <span style={{ color: colors.navy, fontWeight: 600 }}>{crumb.label}</span>
               )}
             </div>
           ))}
         </nav>
 
-        <div className="max-w-3xl">
-          {badge && (
-            <span className="inline-flex items-center rounded-full bg-white/95 backdrop-blur-md px-3.5 py-1 text-xs font-semibold text-[#2563EB] border border-[#BFDBFE] mb-3.5 shadow-2xs">
-              {badge}
-            </span>
-          )}
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#1E3A5F] drop-shadow-2xs">
+        <div style={{ maxWidth: '48rem' }}>
+          {badge && <span style={styles.badge}>{badge}</span>}
+          <h1 className="r-hero-h1" style={styles.title}>
             {title}
           </h1>
           {description && (
-            <p className="mt-3.5 text-base sm:text-lg text-[#475569] leading-relaxed max-w-2xl bg-white/45 backdrop-blur-xs rounded-xl p-1 -ml-1">
+            <p className="r-lead-16-18" style={styles.description}>
               {description}
             </p>
           )}
-
-          {action && <div className="mt-6 shrink-0">{action}</div>}
+          {action && <div style={{ marginTop: '1.5rem', flexShrink: 0 }}>{action}</div>}
         </div>
       </div>
     </div>

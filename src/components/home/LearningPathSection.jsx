@@ -1,97 +1,195 @@
-import { Compass, Terminal, FolderGit2, Briefcase, ArrowRight } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { ArrowRight, Compass, Terminal, FolderGit2, Briefcase } from 'lucide-react'
+import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { colors, fonts, sharedStyles } from '../../styles/theme'
+
+const EASE_OUT = [0.22, 1, 0.36, 1]
+const MOBILE_QUERY = '(max-width: 639px)'
 
 const steps = [
   {
     step: '01',
     icon: Compass,
-    title: 'Track Selection & Guidance',
+    title: 'Learn',
     description:
-      'Discuss your background and goals with our advisors to choose the right IT, software, or infrastructure track.',
+      'Understand the fundamentals of your chosen software, cloud, or hardware track.',
   },
   {
     step: '02',
     icon: Terminal,
-    title: 'Foundations & Practical Labs',
+    title: 'Practice',
     description:
-      'Build technical fluency through structured classroom instruction and daily hands-on lab assignments.',
+      'Develop your skills through structured classes and guided practical lab sessions.',
   },
   {
     step: '03',
     icon: FolderGit2,
-    title: 'Real-World Projects',
+    title: 'Build',
     description:
-      'Apply core tools and frameworks to build practical projects reviewed by experienced trainers.',
+      'Apply core tools and frameworks to complete practical exercises and projects reviewed by trainers.',
   },
   {
     step: '04',
     icon: Briefcase,
-    title: 'Career & Interview Preparation',
+    title: 'Grow',
     description:
-      'Polish your resume, organize your project portfolio, and practice technical and HR interviews.',
+      'Develop confidence through portfolio review and prepare for professional opportunities.',
   },
 ]
 
+const styles = {
+  section: {
+    backgroundColor: colors.canvas,
+    borderTop: `1px solid ${colors.border}`,
+    borderBottom: `1px solid ${colors.border}`,
+  },
+  heading: {
+    marginTop: '0.625rem',
+    fontWeight: 700,
+    color: colors.ink,
+    letterSpacing: '-0.025em',
+  },
+  lead: {
+    marginTop: '0.75rem',
+    color: colors.secondary,
+    lineHeight: 1.625,
+  },
+  title: {
+    fontFamily: fonts.heading,
+    fontSize: '1.125rem',
+    fontWeight: 700,
+    color: colors.ink,
+    letterSpacing: '-0.015em',
+    lineHeight: 1.3,
+  },
+  desc: {
+    marginTop: '0.5rem',
+    fontSize: '0.875rem',
+    color: colors.secondary,
+    lineHeight: 1.625,
+  },
+}
+
+function useIsMobileTimeline() {
+  const [isMobile, setIsMobile] = useState(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return false
+    }
+    return window.matchMedia(MOBILE_QUERY).matches
+  })
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return undefined
+    }
+    const media = window.matchMedia(MOBILE_QUERY)
+    const onChange = (e) => setIsMobile(e.matches)
+    media.addEventListener('change', onChange)
+    return () => media.removeEventListener('change', onChange)
+  }, [])
+
+  return isMobile
+}
+
 export default function LearningPathSection() {
+  const journeyRef = useRef(null)
+  const shouldReduceMotion = useReducedMotion()
+  const isInView = useInView(journeyRef, { once: true, amount: 0.25 })
+  const isMobile = useIsMobileTimeline()
+
+  const lineVisible = Boolean(shouldReduceMotion || isInView)
+
   return (
-    <section className="bg-canvas py-16 sm:py-24 border-y border-border">
+    <section
+      aria-labelledby="learning-path-heading"
+      className="r-section-py-12-16"
+      style={styles.section}
+    >
       <div className="container-page">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="max-w-2xl">
-            <span className="eyebrow">Learning Pathway</span>
-            <h2 className="mt-2.5 text-3xl sm:text-4xl font-bold text-ink tracking-tight">
-              From Core Fundamentals to Career Readiness
+        <motion.div
+          className="r-section-header"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: EASE_OUT }}
+        >
+          <div style={{ maxWidth: '40rem' }}>
+            <span style={sharedStyles.eyebrow}>Your Learning Journey</span>
+            <h2 id="learning-path-heading" className="r-h2-30-36" style={styles.heading}>
+              Learn. Practice. Build. Grow.
             </h2>
-            <p className="mt-3 text-base sm:text-lg text-secondary leading-relaxed">
-              A clear, step-by-step progression built to take learners from foundational concepts to practical competence.
+            <p className="r-lead-16-18" style={styles.lead}>
+              A structured journey that helps you develop practical knowledge and prepare for professional opportunities.
             </p>
           </div>
 
           <Link
             to="/courses"
-            className="btn btn-secondary shrink-0 self-start md:self-auto"
+            className="ui-btn"
+            style={{ ...sharedStyles.btnSecondary, flexShrink: 0, alignSelf: 'flex-start' }}
           >
             <span>Browse Curriculum</span>
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
-        </div>
+        </motion.div>
 
-        <div className="mt-12 relative">
-          {/* Desktop horizontal connector line */}
-          <div
-            className="hidden lg:block absolute top-11 left-[12.5%] right-[12.5%] h-px bg-border"
-            aria-hidden="true"
-          />
+        <div ref={journeyRef} className="journey-grid" style={{ marginTop: '2rem' }}>
+          {steps.map((item, idx) => {
+            const Icon = item.icon
+            const fillScaleStyle = isMobile
+              ? { scaleY: lineVisible ? 1 : 0, transformOrigin: 'top center' }
+              : { scaleX: lineVisible ? 1 : 0, transformOrigin: 'left center' }
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 relative">
-            {steps.map((item) => {
-              const Icon = item.icon
-              return (
-                <div
-                  key={item.step}
-                  className="surface-card p-6 flex flex-col justify-between relative"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-soft text-primary border border-primary/15">
-                        <Icon size={18} aria-hidden="true" />
-                      </div>
-                      <span className="font-mono-label text-xs font-semibold text-primary bg-primary-soft px-2.5 py-1 rounded-md">
-                        STEP {item.step}
-                      </span>
-                    </div>
+            return (
+              <motion.div
+                key={item.step}
+                className="journey-step"
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 0.48,
+                  delay: shouldReduceMotion ? 0 : idx * 0.08,
+                  ease: EASE_OUT,
+                }}
+              >
+                <div className="journey-step-rail">
+                  <span
+                    className={`journey-circle ${lineVisible ? 'journey-circle--active' : ''}`}
+                    style={{
+                      transitionDelay: shouldReduceMotion ? '0ms' : `${idx * 110}ms`,
+                    }}
+                  >
+                    {item.step}
+                  </span>
 
-                    <h3 className="mt-5 text-base font-bold text-ink">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-secondary leading-relaxed">
-                      {item.description}
-                    </p>
+                  <div className="journey-connector" aria-hidden="true">
+                    <motion.div
+                      className="journey-connector-fill"
+                      initial={false}
+                      animate={fillScaleStyle}
+                      transition={{
+                        duration: shouldReduceMotion ? 0 : 0.5,
+                        delay: shouldReduceMotion ? 0 : 0.12 + idx * 0.14,
+                        ease: EASE_OUT,
+                      }}
+                    />
                   </div>
                 </div>
-              )
-            })}
-          </div>
+
+                <div className="journey-body">
+                  <div className="journey-title-row">
+                    <span className="journey-icon-pill" aria-hidden="true">
+                      <Icon size={14} strokeWidth={2.2} />
+                    </span>
+                    <h3 style={styles.title}>{item.title}</h3>
+                  </div>
+                  <p style={styles.desc}>{item.description}</p>
+                </div>
+              </motion.div>
+            )
+          })}
         </div>
       </div>
     </section>

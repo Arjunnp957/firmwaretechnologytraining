@@ -3,6 +3,122 @@ import { Clock, BarChart2, FolderGit2, ArrowRight, MessageCircle } from 'lucide-
 import { getCategoryName } from '../../utils/courseHelpers'
 import { getWhatsAppUrl } from '../../utils/whatsapp'
 import usePointerInteraction from '../../hooks/usePointerInteraction'
+import { colors, shadows, sharedStyles } from '../../styles/theme'
+
+const styles = {
+  article: {
+    ...sharedStyles.surfaceCard,
+    position: 'relative',
+    display: 'flex',
+    height: '100%',
+    flexDirection: 'column',
+    overflow: 'hidden',
+    transition: 'box-shadow 200ms ease, border-color 200ms ease',
+  },
+  spotlight: {
+    pointerEvents: 'none',
+    position: 'absolute',
+    inset: 0,
+    zIndex: 10,
+    opacity: 'var(--hover-active, 0)',
+    background:
+      'radial-gradient(340px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgb(37 99 235 / 0.07), transparent 65%)',
+    transition: 'opacity 200ms ease',
+  },
+  thumbLink: {
+    position: 'relative',
+    zIndex: 20,
+    aspectRatio: '16 / 9',
+    width: '100%',
+    overflow: 'hidden',
+    backgroundColor: colors.canvas,
+    display: 'block',
+  },
+  thumbImg: {
+    height: '100%',
+    width: '100%',
+    objectFit: 'cover',
+    objectPosition: 'center',
+    transition: 'transform 300ms ease',
+  },
+  categoryWrap: {
+    position: 'absolute',
+    top: '0.75rem',
+    left: '0.75rem',
+  },
+  categoryPill: {
+    display: 'inline-block',
+    borderRadius: '0.5rem',
+    backgroundColor: 'rgb(255 255 255 / 0.95)',
+    backdropFilter: 'blur(4px)',
+    padding: '0.25rem 0.625rem',
+    fontSize: '0.75rem',
+    fontWeight: 600,
+    color: colors.ink,
+    border: '1px solid rgb(226 232 240 / 0.8)',
+    boxShadow: shadows.xs,
+  },
+  body: {
+    position: 'relative',
+    zIndex: 20,
+    display: 'flex',
+    flex: 1,
+    flexDirection: 'column',
+  },
+  metaRow: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: '0.375rem 0.875rem',
+    fontSize: '0.75rem',
+    fontWeight: 500,
+    color: colors.secondary,
+  },
+  metaItem: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '0.375rem',
+  },
+  title: {
+    marginTop: '0.625rem',
+    fontSize: '1.0625rem',
+    fontWeight: 700,
+    color: colors.ink,
+    lineHeight: 1.375,
+    transition: 'color 150ms ease',
+  },
+  description: {
+    marginTop: '0.375rem',
+    fontSize: '0.875rem',
+    color: colors.secondary,
+    lineHeight: 1.6,
+  },
+  techList: {
+    marginTop: '0.75rem',
+    marginBottom: '0.875rem',
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '0.375rem',
+  },
+  techTag: {
+    display: 'inline-block',
+    borderRadius: '0.375rem',
+    backgroundColor: colors.canvas,
+    border: `1px solid ${colors.border}`,
+    padding: '0.125rem 0.5rem',
+    fontSize: '0.75rem',
+    fontWeight: 500,
+    color: colors.secondary,
+  },
+  footer: {
+    marginTop: 'auto',
+    paddingTop: '0.875rem',
+    borderTop: `1px solid ${colors.border}`,
+    display: 'flex',
+    alignItems: 'center',
+    gap: '0.625rem',
+  },
+}
 
 export default function CourseCard({ course }) {
   const { ref, canInteract, handlers } = usePointerInteraction({ maxTilt: 2.5 })
@@ -11,119 +127,115 @@ export default function CourseCard({ course }) {
     `Hello! I am interested in the "${course.title}" course. Please share the syllabus, fees, and upcoming batch schedule.`
   )
 
+  const interactiveStyle = canInteract
+    ? {
+        ...styles.article,
+        transform:
+          'perspective(1200px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(calc(var(--hover-active, 0) * -3px))',
+        transition:
+          'transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, border-color 200ms ease',
+      }
+    : styles.article
+
   return (
     <article
       ref={ref}
       {...handlers}
-      style={
-        canInteract
-          ? {
-              transform:
-                'perspective(1200px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(calc(var(--hover-active, 0) * -3px))',
-              transition:
-                'transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, border-color 200ms ease',
-            }
-          : undefined
-      }
-      className="surface-card group relative flex h-full flex-col overflow-hidden transition-[box-shadow,border-color] duration-200 hover:border-border-strong hover:shadow-[var(--shadow-card-hover)]"
+      style={interactiveStyle}
+      className="ui-hover-card ui-group"
     >
-      {/* Soft Cursor-Following Spotlight (fine-pointer hover only) */}
-      {canInteract && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-200"
-          style={{
-            opacity: 'var(--hover-active, 0)',
-            background:
-              'radial-gradient(340px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgb(37 99 235 / 0.07), transparent 65%)',
-          }}
-        />
-      )}
+      {/* Soft Cursor-Following Spotlight */}
+      {canInteract && <div aria-hidden="true" style={styles.spotlight} />}
 
       {/* Thumbnail */}
       <Link
         to={`/courses/${course.slug}`}
-        className="relative z-20 aspect-video w-full overflow-hidden bg-canvas block"
+        style={styles.thumbLink}
         aria-label={`View ${course.title} course details`}
       >
         <img
           src={course.thumbnail}
           alt={course.title}
           loading="lazy"
-          className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none"
+          className="ui-group-zoom"
+          style={styles.thumbImg}
           onError={(e) => {
             e.currentTarget.src = '/images/placeholder.svg'
           }}
         />
-        <div className="absolute top-3 left-3">
-          <span className="inline-block rounded-lg bg-surface/95 backdrop-blur-xs px-2.5 py-1 text-xs font-semibold text-ink border border-border/80 shadow-xs">
-            {categoryName}
-          </span>
+        <div style={styles.categoryWrap}>
+          <span style={styles.categoryPill}>{categoryName}</span>
         </div>
       </Link>
 
       {/* Card Body */}
-      <div className="relative z-20 flex flex-1 flex-col p-6">
-        {/* Scannable Meta Row */}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium text-secondary">
-          <span className="inline-flex items-center gap-1.5">
-            <Clock size={14} className="text-primary shrink-0" aria-hidden="true" />
+      <div className="r-card-pad" style={styles.body}>
+        <div style={styles.metaRow}>
+          <span style={styles.metaItem}>
+            <Clock
+              size={14}
+              style={{ color: colors.primary, flexShrink: 0 }}
+              aria-hidden="true"
+            />
             <span>{course.duration}</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 capitalize">
-            <BarChart2 size={14} className="text-primary shrink-0" aria-hidden="true" />
+          <span style={{ ...styles.metaItem, textTransform: 'capitalize' }}>
+            <BarChart2
+              size={14}
+              style={{ color: colors.primary, flexShrink: 0 }}
+              aria-hidden="true"
+            />
             <span>{course.level}</span>
           </span>
           {course.projects && course.projects.length > 0 && (
-            <span className="inline-flex items-center gap-1.5">
-              <FolderGit2 size={14} className="text-primary shrink-0" aria-hidden="true" />
+            <span style={styles.metaItem}>
+              <FolderGit2
+                size={14}
+                style={{ color: colors.primary, flexShrink: 0 }}
+                aria-hidden="true"
+              />
               <span>{course.projects.length} Projects</span>
             </span>
           )}
         </div>
 
-        {/* Title */}
-        <h3 className="mt-3 text-lg font-bold text-ink leading-snug line-clamp-1 group-hover:text-primary transition-colors">
-          <Link to={`/courses/${course.slug}`} className="rounded-sm">
+        <h3 className="clamp-1 ui-group-title-primary" style={styles.title}>
+          <Link to={`/courses/${course.slug}`} style={{ borderRadius: '0.125rem' }}>
             {course.title}
           </Link>
         </h3>
 
-        {/* Description */}
-        <p className="mt-2 text-sm text-secondary line-clamp-2 leading-relaxed">
+        <p className="clamp-2" style={styles.description}>
           {course.shortDescription}
         </p>
 
-        {/* Key Technologies */}
         {course.technologies && course.technologies.length > 0 && (
-          <div className="mt-4 flex flex-wrap gap-1.5">
+          <div style={styles.techList}>
             {course.technologies.slice(0, 3).map((tech, i) => (
-              <span
-                key={i}
-                className="inline-block rounded-md bg-canvas border border-border px-2 py-0.5 text-xs font-medium text-secondary"
-              >
+              <span key={i} style={styles.techTag}>
                 {tech}
               </span>
             ))}
             {course.technologies.length > 3 && (
-              <span className="inline-block rounded-md bg-canvas border border-border px-2 py-0.5 text-xs font-medium text-muted">
+              <span style={{ ...styles.techTag, color: colors.muted }}>
                 +{course.technologies.length - 3}
               </span>
             )}
           </div>
         )}
 
-        {/* Footer Actions */}
-        <div className="mt-auto pt-5 border-t border-border flex items-center gap-2.5">
+        <div style={styles.footer}>
           <Link
             to={`/courses/${course.slug}`}
-            className="btn btn-primary btn-sm flex-1 group/cta"
+            className="ui-btn ui-btn-sm ui-group-cta"
+            style={{ ...sharedStyles.btnPrimary, flex: 1 }}
           >
             <span>Course Details</span>
             <ArrowRight
               size={14}
               aria-hidden="true"
-              className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover/cta:translate-x-1 motion-reduce:transform-none"
+              className="ui-group-nudge ui-group-cta-nudge"
+              style={{ transition: 'transform 200ms ease' }}
             />
           </Link>
 
@@ -132,7 +244,8 @@ export default function CourseCard({ course }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Enquire about ${course.title} on WhatsApp`}
-            className="btn btn-secondary btn-sm text-whatsapp hover:border-whatsapp/40 hover:bg-whatsapp-soft"
+            className="ui-btn ui-btn-sm"
+            style={sharedStyles.btnSecondaryWhatsapp}
           >
             <MessageCircle size={15} aria-hidden="true" />
             <span>Enquire</span>
