@@ -1,6 +1,5 @@
 import { useState, useMemo } from 'react'
-import { Link } from 'react-router-dom'
-import { Maximize2, ArrowRight, Image as ImageIcon } from 'lucide-react'
+import { Maximize2, Image as ImageIcon } from 'lucide-react'
 import SEO from '../components/common/SEO'
 import ImageModal from '../components/gallery/ImageModal'
 import gallery from '../data/gallery'
@@ -218,37 +217,6 @@ export default function Gallery() {
               </p>
             </div>
           )}
-        </div>
-      </section>
-
-      <section
-        className="r-section-py-12-14"
-        style={{ backgroundColor: colors.canvas, borderTop: `1px solid ${colors.border}` }}
-      >
-        <div className="container-page">
-          <div
-            className="r-section-header r-card-pad-lg"
-            style={{ ...sharedStyles.surfaceCard, alignItems: 'center' }}
-          >
-            <div style={{ maxWidth: '36rem' }}>
-              <h2 style={{ fontSize: '1.375rem', fontWeight: 700, color: colors.ink }}>
-                Visit Our Campus or Explore Training Tracks
-              </h2>
-              <p className="r-body-14-16" style={{ marginTop: '0.375rem', color: colors.secondary, lineHeight: 1.625 }}>
-                See our lab setup in person or browse our courses to find the program that fits your career goals.
-              </p>
-            </div>
-
-            <div className="r-hero-actions" style={{ flexShrink: 0 }}>
-              <Link to="/courses" className="ui-btn" style={sharedStyles.btnPrimary}>
-                <span>Explore Courses</span>
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-              <Link to="/contact" className="ui-btn" style={sharedStyles.btnSecondary}>
-                <span>Contact Us</span>
-              </Link>
-            </div>
-          </div>
         </div>
       </section>
 

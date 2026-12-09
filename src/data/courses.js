@@ -44,7 +44,7 @@ const courses = [
     title: 'Full Stack Development',
     slug: 'full-stack-development',
     category: 'web-development-programming',
-    shortDescription: 'Master frontend and backend development by learning to build dynamic, responsive, and database-driven web applications using modern technologies.',
+    shortDescription: 'Build dynamic full-stack web applications using MongoDB, Express.js, React, and Node.js.',
     description:
       'The MERN Stack Full Stack Development course provides comprehensive training in modern web application development, covering both frontend and backend technologies. Students will learn to design interactive user interfaces, develop scalable server-side applications, manage databases, and build RESTful APIs using the MERN technology stack.',
     thumbnail: '/images/courses/mern.avif',
@@ -94,7 +94,7 @@ const courses = [
     title: 'Python Full Stack Development',
     slug: 'python-full-stack-development',
     category: 'web-development-programming',
-    shortDescription: 'Learn to develop dynamic, responsive, and database-driven web applications using Python, Django, HTML, CSS, JavaScript, and modern frontend technologies.',
+    shortDescription: 'Develop scalable full-stack web applications using Python, Django, databases, and modern frontend technologies.',
     description:
       'The Python Full Stack Development course is designed to provide comprehensive training in both frontend and backend web development. Students will learn to build responsive user interfaces, develop powerful backend applications, manage databases, and create RESTful APIs using Python-based technologies.',
     thumbnail: '/images/courses/python.webp',
@@ -102,7 +102,7 @@ const courses = [
     level: 'beginner',
     technologies: ['Python', 'Django', 'HTML', 'CSS', 'JavaScript', 'React', 'RESTful APIs', 'PostgreSQL'],
     careerOpportunities: ['Python Developer', 'Automation Engineer', 'Web Developer', 'Backend Developer', 'Full Stack Developer'],
-    projects: ['Command-line utility', 'Simple automation script', 'Full stack web application', 'E-commerce platform'],
+    projects: ['Full stack web application', 'E-commerce platform','Hospital management system', 'Blog application'],
     featured: true,
     isActive: true,
     displayOrder: 3,
@@ -144,7 +144,7 @@ const courses = [
     title: 'Java Full Stack Development',
     slug: 'java-full-stack-development',
     category: 'web-development-programming',
-    shortDescription: 'Learn to build dynamic, scalable, and database-driven web applications using Java, Spring Boot, frontend technologies, and modern development tools.',
+    shortDescription: 'Build robust full-stack applications using Java, Spring Boot, databases, and modern frontend technologies.',
     description:
       'The Java Full Stack Development course is designed to provide comprehensive training in frontend and backend application development using Java-based technologies. Students will learn Java programming, object-oriented concepts, database management, frontend development, and enterprise application development.',
     thumbnail: '/images/courses/Java-Logo.png',
@@ -169,7 +169,7 @@ const courses = [
     title: 'Network Engineering',
     slug: 'network-engineering',
     category: 'networking-cloud',
-    shortDescription: 'Learn computer networking fundamentals, network configuration, routing, switching, network security, and troubleshooting to build and manage reliable network infrastructures.',
+    shortDescription: 'Learn network configuration, routing, switching, security, troubleshooting, and enterprise network management.',
     description:
       'The Networking & Network Engineering course is designed to provide practical knowledge of computer networks, network infrastructure, communication protocols, and network administration. Students will learn how networks operate, how devices communicate, and how to configure, manage, secure, and troubleshoot network environments.',
     thumbnail: '/images/courses/network.png',
@@ -195,7 +195,7 @@ const courses = [
     title: 'Cloud Computing Essentials',
     slug: 'cloud-computing-essentials',
     category: 'networking-cloud',
-    shortDescription: 'Learn cloud computing fundamentals, cloud infrastructure, virtualization, storage, networking, and cloud deployment using leading platforms like AWS and Microsoft Azure.',
+    shortDescription: 'Master cloud platforms, infrastructure management, deployment, virtualization, and scalable cloud solutions.',
     description:
       'The Cloud Computing course is designed to provide practical knowledge of cloud technologies, infrastructure management, and cloud-based application deployment. Students will learn how cloud computing works, explore different cloud service models, manage virtual servers, configure cloud storage, and deploy applications on cloud platforms.',
     thumbnail: '/images/courses/cld.jpg',
@@ -244,7 +244,7 @@ const courses = [
     title: 'UI/UX Design',
     slug: 'ui-ux-design',
     category: 'design',
-    shortDescription: 'Learn to design visually appealing, user-friendly, and responsive digital experiences using UI/UX principles, wireframing, prototyping, and modern design tools.',
+    shortDescription: 'Design intuitive, engaging digital experiences through user research, wireframing, prototyping, and visual design.',
     description:
       'The UI/UX Design course is designed to develop creative and practical skills in user interface and user experience design. Students will learn how to understand user needs, plan application layouts, create wireframes, design interactive prototypes, and develop visually consistent digital experiences.',
     thumbnail: '/images/courses/ui-ux.jpg',
@@ -268,7 +268,7 @@ const courses = [
     title: 'Software Testing and QA',
     slug: 'software-testing-qa',
     category: 'web-development-programming',
-    shortDescription: 'Learn how to test software thoroughly and report defects effectively.',
+    shortDescription: 'Ensure software quality through manual testing, automation, bug tracking, and quality assurance practices.',
     description:
       'The Software Testing and QA course is designed to provide practical knowledge of testing principles and processes. Students will learn how to design and execute test cases, report defects, and ensure software quality.',
     thumbnail: '/images/courses/software-testing1s.jpg',
@@ -345,7 +345,7 @@ const courses = [
     title: 'Digital Marketing',
     slug: 'digital-marketing',
     category: 'business-analytics',
-    shortDescription: 'Build job-ready skills to plan, launch, and optimize high-converting digital campaigns across search, social media, email, and paid ads.',
+    shortDescription: 'Master SEO, social media marketing, content creation, paid advertising, and digital marketing strategies.',
     description:
       'The Digital Marketing course is designed to provide practical knowledge of online marketing strategies, digital advertising, brand promotion, and customer engagement. Students will learn how to build an online presence, attract potential customers, improve website visibility, and run effective digital marketing campaigns.',
     thumbnail: '/images/courses/digi.jpg',
@@ -369,7 +369,7 @@ const courses = [
     title: 'Artificial Intelligence & Machine Learning',
     slug: 'artificial-intelligence-machine-learning',
     category: 'web-development-programming',
-    shortDescription: 'Gain hands-on experience developing, evaluating, and deploying predictive machine learning models and generative AI applications using modern Python frameworks.',
+    shortDescription: 'Build intelligent applications using machine learning, deep learning, data analysis, and artificial intelligence technologies.',
     description:
       'The Artificial Intelligence & Machine Learning course is designed to provide practical knowledge of intelligent systems, predictive modeling, and data-driven technologies. Students will learn how to process data, develop machine learning models, identify patterns, and build AI-powered applications.',
     thumbnail: '/images/courses/ai.webp',

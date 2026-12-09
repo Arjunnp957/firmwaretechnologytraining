@@ -12,7 +12,6 @@ const navLinks = [
   { name: 'Courses', path: '/courses' },
   { name: 'Placements', path: '/placements' },
   { name: 'Gallery', path: '/gallery' },
-  { name: 'Contact', path: '/contact' },
 ]
 
 const styles = {
@@ -247,7 +246,7 @@ export default function Navbar() {
               style={styles.desktopCtaBtn}
             >
               <MessageCircle size={16} aria-hidden="true" />
-              <span>WhatsApp Us</span>
+              <span>Contact Us</span>
             </a>
           </div>
 
@@ -261,7 +260,7 @@ export default function Navbar() {
               style={styles.mobileCtaBtn}
             >
               <MessageCircle size={15} aria-hidden="true" />
-              <span>WhatsApp</span>
+              <span>Contact Us</span>
             </a>
             <button
               type="button"

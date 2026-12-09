@@ -16,7 +16,6 @@ import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-m
 import SEO from '../components/common/SEO'
 import { getActiveCourses, getCategoryName } from '../utils/courseHelpers'
 import categories from '../data/categories'
-import institute from '../data/institute'
 import { getWhatsAppUrl } from '../utils/whatsapp'
 import { colors, shadows, sharedStyles } from '../styles/theme'
 
@@ -25,34 +24,40 @@ const EASE_OUT = [0.22, 1, 0.36, 1]
 const styles = {
   filterCard: {
     ...sharedStyles.surfaceCard,
-    padding: '1.125rem 1.25rem',
-    marginBottom: '1.375rem',
+    padding: '0.875rem 1rem',
+    marginBottom: '1.125rem',
     display: 'flex',
     flexDirection: 'column',
-    gap: '1rem',
+    gap: '0.75rem',
   },
   label: {
     display: 'flex',
     alignItems: 'center',
-    gap: '0.375rem',
-    fontSize: '0.75rem',
+    gap: '0.3125rem',
+    fontSize: '0.6875rem',
     fontWeight: 600,
     textTransform: 'uppercase',
     letterSpacing: '0.05em',
     color: colors.muted,
-    marginBottom: '0.375rem',
+    marginBottom: '0.25rem',
+  },
+  compactInput: {
+    minHeight: '2.25rem',
+    borderRadius: '0.625rem',
+    padding: '0.4375rem 0.75rem',
+    fontSize: '0.8125rem',
   },
   clearBtn: {
     position: 'absolute',
-    right: '0.5rem',
+    right: '0.375rem',
     top: '50%',
     transform: 'translateY(-50%)',
     display: 'inline-flex',
-    height: '2rem',
-    width: '2rem',
+    height: '1.625rem',
+    width: '1.625rem',
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: '0.5rem',
+    borderRadius: '0.375rem',
     '--ui-bg': 'transparent',
     '--ui-bg-hover': colors.canvas,
     '--ui-color': colors.muted,
@@ -330,10 +335,6 @@ export default function Courses() {
     selectedCategory !== 'all' ||
     selectedLevel !== 'all'
 
-  const guidanceWhatsAppUrl = getWhatsAppUrl(
-    `Hello ${institute.name}, I would like guidance on choosing the right IT training program.`
-  )
-
   const activeCategoryName =
     selectedCategory === 'all' ? 'All Programs' : getCategoryName(selectedCategory)
 
@@ -406,18 +407,18 @@ export default function Courses() {
               ease: EASE_OUT,
             }}
           >
-            <div className="r-grid-12-md" style={{ gap: '1rem', alignItems: 'flex-end' }}>
-              <div className="r-md-col-span-8">
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'flex-end' }}>
+              <div style={{ flex: '1 1 15rem', maxWidth: '23rem' }}>
                 <label htmlFor="course-search" style={styles.label}>
                   Search Programs
                 </label>
                 <div style={{ position: 'relative' }}>
                   <Search
-                    size={17}
+                    size={15}
                     style={{
                       pointerEvents: 'none',
                       position: 'absolute',
-                      left: '0.875rem',
+                      left: '0.75rem',
                       top: '50%',
                       transform: 'translateY(-50%)',
                       color: colors.muted,
@@ -429,9 +430,13 @@ export default function Courses() {
                     type="text"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    placeholder="Search by course title or skill (e.g. React, Python, Cloud)..."
+                    placeholder="Search courses or skills..."
                     className="ui-input"
-                    style={{ paddingLeft: '2.5rem', paddingRight: '2.5rem' }}
+                    style={{
+                      ...styles.compactInput,
+                      paddingLeft: '2.125rem',
+                      paddingRight: '2.125rem',
+                    }}
                   />
                   {searchTerm && (
                     <button
@@ -441,15 +446,15 @@ export default function Courses() {
                       className="ui-hover-surface"
                       style={styles.clearBtn}
                     >
-                      <X size={15} aria-hidden="true" />
+                      <X size={14} aria-hidden="true" />
                     </button>
                   )}
                 </div>
               </div>
 
-              <div className="r-md-col-span-4">
+              <div style={{ flex: '0 1 12.5rem', minWidth: '10rem' }}>
                 <label htmlFor="level-filter" style={styles.label}>
-                  <SlidersHorizontal size={13} style={{ color: colors.primary }} aria-hidden="true" />
+                  <SlidersHorizontal size={12} style={{ color: colors.primary }} aria-hidden="true" />
                   <span>Skill Level</span>
                 </label>
                 <select
@@ -457,6 +462,7 @@ export default function Courses() {
                   value={selectedLevel}
                   onChange={(e) => setSelectedLevel(e.target.value)}
                   className="ui-input"
+                  style={styles.compactInput}
                 >
                   <option value="all">All Skill Levels</option>
                   <option value="beginner">Beginner</option>
@@ -467,7 +473,7 @@ export default function Courses() {
             </div>
 
             {/* Category Pills with Animated Active Indicator */}
-            <div style={{ paddingTop: '0.875rem', borderTop: `1px solid ${colors.border}` }}>
+            <div style={{ paddingTop: '0.75rem', borderTop: `1px solid ${colors.border}` }}>
               <div
                 style={{
                   display: 'flex',
@@ -660,49 +666,6 @@ export default function Courses() {
               </button>
             </motion.div>
           )}
-        </div>
-      </section>
-
-      {/* Course Guidance CTA */}
-      <section
-        className="r-section-py-12-16"
-        style={{ backgroundColor: colors.surface, borderTop: `1px solid ${colors.border}` }}
-      >
-        <div className="container-page">
-          <div className="r-cta-split" style={sharedStyles.darkBannerCard}>
-            <div style={{ maxWidth: '42rem' }}>
-              <h2
-                className="r-h2-24-30"
-                style={{ fontWeight: 700, color: colors.white, letterSpacing: '-0.025em' }}
-              >
-                Need Guidance Choosing the Right Course?
-              </h2>
-              <p
-                className="r-body-14-16"
-                style={{ marginTop: '0.625rem', color: colors.slate200, lineHeight: 1.625 }}
-              >
-                Speak with our academic counselors for curriculum details, batch schedules, and personalized career track advice.
-              </p>
-            </div>
-
-            <div className="r-hero-actions" style={{ flexShrink: 0 }}>
-              <Link to="/contact" className="ui-btn" style={sharedStyles.btnOnDarkWhite}>
-                <span>Contact Us</span>
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-
-              <a
-                href={guidanceWhatsAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ui-btn"
-                style={sharedStyles.btnOnDarkGhost}
-              >
-                <MessageCircle size={16} aria-hidden="true" />
-                <span>Chat on WhatsApp</span>
-              </a>
-            </div>
-          </div>
         </div>
       </section>
     </div>

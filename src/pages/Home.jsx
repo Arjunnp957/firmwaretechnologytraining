@@ -9,7 +9,6 @@ import LearningPathSection from '../components/home/LearningPathSection'
 import PlacementHighlightsSection from '../components/home/PlacementHighlightsSection'
 import TestimonialsSection from '../components/home/TestimonialsSection'
 import FAQSection from '../components/home/FAQSection'
-import CTASection from '../components/home/CTASection'
 import CourseCard from '../components/courses/CourseCard'
 import ImageModal from '../components/gallery/ImageModal'
 import { getActiveCourses, getFeaturedCourses } from '../utils/courseHelpers'
@@ -201,7 +200,6 @@ export default function Home() {
 
       <TestimonialsSection />
       <FAQSection />
-      <CTASection />
 
       <ImageModal
         image={selectedImage}

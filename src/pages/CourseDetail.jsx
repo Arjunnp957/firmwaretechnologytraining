@@ -34,6 +34,7 @@ import {
   getCategoryName,
 } from '../utils/courseHelpers'
 import { getWhatsAppUrl } from '../utils/whatsapp'
+import { scrollToContactDetails } from '../utils/scrollToContact'
 import institute from '../data/institute'
 import { colors, fonts, shadows, sharedStyles } from '../styles/theme'
 
@@ -228,9 +229,14 @@ export default function CourseDetail() {
               <span>Browse All Courses</span>
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
-            <Link to="/contact" className="ui-btn" style={sharedStyles.btnSecondary}>
+            <a
+              href="#contact-details"
+              onClick={scrollToContactDetails}
+              className="ui-btn"
+              style={sharedStyles.btnSecondary}
+            >
               <span>Contact Us</span>
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -388,14 +394,15 @@ export default function CourseDetail() {
 
               {/* Hero CTAs */}
               <div className="r-hero-actions" style={{ marginTop: '1.5rem' }}>
-                <Link
-                  to="/contact"
+                <a
+                  href="#contact-details"
+                  onClick={scrollToContactDetails}
                   className="ui-btn ui-group-cta"
                   style={sharedStyles.btnPrimary}
                 >
                   <span>Enquire About Course</span>
                   <ArrowRight size={16} className="ui-group-cta-nudge" aria-hidden="true" />
-                </Link>
+                </a>
 
                 <a
                   href={courseWhatsAppUrl}
@@ -819,14 +826,15 @@ export default function CourseDetail() {
               </dl>
 
               <div style={{ marginTop: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
-                <Link
-                  to="/contact"
+                <a
+                  href="#contact-details"
+                  onClick={scrollToContactDetails}
                   className="ui-btn ui-group-cta"
                   style={{ ...sharedStyles.btnPrimary, width: '100%' }}
                 >
                   <span>Enquire About This Course</span>
                   <ArrowRight size={16} className="ui-group-cta-nudge" aria-hidden="true" />
-                </Link>
+                </a>
 
                 <a
                   href={courseWhatsAppUrl}
@@ -933,86 +941,20 @@ export default function CourseDetail() {
             </div>
           </section>
         )}
-
-        {/* Final Enquiry CTA */}
-        <motion.section
-          style={{ marginTop: '2.75rem' }}
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: shouldReduceMotion ? 0 : 0.48, ease: EASE_OUT }}
-        >
-          <div className="cd-final-cta">
-            <div className="r-section-header" style={{ alignItems: 'center', gap: '1.5rem' }}>
-              <div style={{ maxWidth: '40rem' }}>
-                <span
-                  style={{
-                    ...sharedStyles.eyebrow,
-                    color: colors.skyBlue,
-                  }}
-                >
-                  Admissions &amp; Counselling
-                </span>
-                <h2
-                  className="r-h2-24-30"
-                  style={{
-                    marginTop: '0.375rem',
-                    fontWeight: 700,
-                    color: colors.white,
-                    letterSpacing: '-0.025em',
-                  }}
-                >
-                  Interested in {course.title}?
-                </h2>
-                <p
-                  className="r-body-14-16"
-                  style={{
-                    marginTop: '0.5rem',
-                    color: colors.slate200,
-                    lineHeight: 1.625,
-                  }}
-                >
-                  Reach our admissions team for syllabus guidance, batch schedules, and hands-on lab details.
-                </p>
-              </div>
-
-              <div className="r-hero-actions" style={{ flexShrink: 0 }}>
-                <Link
-                  to="/contact"
-                  className="ui-btn ui-group-cta focus-outline-white"
-                  style={sharedStyles.btnOnDarkWhite}
-                >
-                  <span>Enquire Now</span>
-                  <ArrowRight size={16} className="ui-group-cta-nudge" aria-hidden="true" />
-                </Link>
-
-                <a
-                  href={courseWhatsAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ui-btn focus-outline-white"
-                  style={sharedStyles.btnOnDarkGhost}
-                >
-                  <MessageCircle size={16} aria-hidden="true" />
-                  <span>Chat on WhatsApp</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </motion.section>
       </div>
 
       {/* Mobile Compact Fixed Enquiry Bar */}
       <div className="cd-mobile-bar" role="region" aria-label="Course quick enquiry">
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <Link
-            to="/contact"
+          <a
+            href="#contact-details"
+            onClick={scrollToContactDetails}
             className="ui-btn ui-btn-sm"
             style={{ ...sharedStyles.btnPrimary, flex: 1 }}
           >
             <span>Enquire Now</span>
             <ArrowRight size={15} aria-hidden="true" />
-          </Link>
+          </a>
           <a
             href={courseWhatsAppUrl}
             target="_blank"

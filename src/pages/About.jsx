@@ -315,7 +315,7 @@ export default function About() {
                 <div className="about-classroom-viewport">
                   <img
                     src="/images/trainers/m3.jpeg"
-                    alt="Druvraj K, CEO and Founder of Firmware Technology Training"
+                    alt="Subhash, CEO and Founder of Firmware Technology Training"
                     className="about-classroom-img"
                     onError={(e) => {
                       e.currentTarget.src = '/images/placeholder.svg'
@@ -324,7 +324,7 @@ export default function About() {
                 </div>
                 <figcaption className="about-ceo-caption">
                   <span className="about-ceo-tag">Meet our CEO and Founder</span>
-                  <span className="about-ceo-name">Druvraj K</span>
+                  <span className="about-ceo-name">Subhash</span>
                 </figcaption>
               </figure>
             </motion.div>
@@ -649,47 +649,6 @@ export default function About() {
                 </div>
               )
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* Final CTA */}
-      <section
-        className="r-section-py-12-16"
-        style={{ backgroundColor: colors.surface, borderTop: `1px solid ${colors.border}` }}
-      >
-        <div className="container-page">
-          <div
-            className="r-cta-card"
-            style={{ ...sharedStyles.darkBannerCard, textAlign: 'center' }}
-          >
-            <div style={{ marginInline: 'auto', maxWidth: '42rem' }}>
-              <h2 className="r-h2-30-36" style={{ fontWeight: 700, color: colors.white, letterSpacing: '-0.025em' }}>
-                Take the Next Step in Your Technology Career.
-              </h2>
-              <p className="r-lead-16-18" style={{ marginTop: '1rem', color: colors.slate200, lineHeight: 1.625 }}>
-                Explore our IT training programs and discover a learning path that matches your goals.
-              </p>
-
-              <div className="r-cta-row" style={{ marginTop: '1.5rem' }}>
-                <Link
-                  to="/courses"
-                  className="ui-btn ui-btn-lg r-btn-w-auto-sm"
-                  style={sharedStyles.btnOnDarkWhite}
-                >
-                  <span>Explore Courses</span>
-                  <ArrowRight size={18} aria-hidden="true" />
-                </Link>
-
-                <Link
-                  to="/contact"
-                  className="ui-btn ui-btn-lg r-btn-w-auto-sm"
-                  style={sharedStyles.btnOnDarkGhost}
-                >
-                  <span>Contact Us</span>
-                </Link>
-              </div>
-            </div>
           </div>
         </div>
       </section>

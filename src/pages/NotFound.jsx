@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Home, BookOpen, Compass } from 'lucide-react'
 import SEO from '../components/common/SEO'
+import { scrollToContactDetails } from '../utils/scrollToContact'
 import { colors, sharedStyles } from '../styles/theme'
 
 export default function NotFound() {
@@ -55,9 +56,14 @@ export default function NotFound() {
             <span>Browse Courses</span>
           </Link>
 
-          <Link to="/contact" className="ui-btn" style={sharedStyles.btnSecondary}>
+          <a
+            href="#contact-details"
+            onClick={scrollToContactDetails}
+            className="ui-btn"
+            style={sharedStyles.btnSecondary}
+          >
             <span>Contact Us</span>
-          </Link>
+          </a>
         </div>
       </div>
     </section>

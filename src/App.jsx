@@ -9,7 +9,6 @@ const CourseDetail = lazy(() => import('./pages/CourseDetail'))
 const About = lazy(() => import('./pages/About'))
 const Placements = lazy(() => import('./pages/Placements'))
 const Gallery = lazy(() => import('./pages/Gallery'))
-const Contact = lazy(() => import('./pages/Contact'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 const loaderStyles = {
@@ -67,7 +66,6 @@ export default function App() {
           <Route path="about" element={<About />} />
           <Route path="placements" element={<Placements />} />
           <Route path="gallery" element={<Gallery />} />
-          <Route path="contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

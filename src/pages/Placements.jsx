@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
 import {
   FileText,
   Code2,
@@ -9,7 +8,6 @@ import {
   Handshake,
   Briefcase,
   MessageCircle,
-  ArrowRight,
   User,
 } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
@@ -141,12 +139,19 @@ function StudentProfileCard({ item, idx, shouldReduceMotion }) {
       </div>
 
       <div className="sp-body">
-        <h3 className="sp-name truncate-1">{displayName}</h3>
-        {cleanCompany && (
-          <p className="sp-company truncate-1">{cleanCompany}</p>
+        <h3 className="sp-name">{displayName}</h3>
+        {(cleanCompany || item.year) && (
+          <div className="sp-meta-row">
+            {cleanCompany && (
+              <p className="sp-company">{cleanCompany}</p>
+            )}
+            {item.year && (
+              <span className="sp-year">{item.year}</span>
+            )}
+          </div>
         )}
         {item.jobRole && (
-          <p className="sp-role truncate-1">{item.jobRole}</p>
+          <p className="sp-role">{item.jobRole}</p>
         )}
       </div>
     </motion.article>
@@ -209,10 +214,6 @@ export default function Placements() {
     []
   )
 
-  const placementWhatsAppUrl = getWhatsAppUrl(
-    `Hello ${institute.name}, I would like to know more about placement support and career preparation.`
-  )
-
   const employerWhatsAppUrl = getWhatsAppUrl(
     `Hello ${institute.name}, I represent an organization and would like to discuss hiring trained candidates.`
   )
@@ -230,7 +231,7 @@ export default function Placements() {
         className="r-section-pt-10-14-pb-14-16"
         style={{ backgroundColor: colors.canvas, borderBottom: `1px solid ${colors.border}` }}
       >
-        <div className="container-page">
+        <div className="sp-container">
           <div style={{ maxWidth: '48rem' }}>
             <span style={sharedStyles.eyebrow}>Career Services</span>
             <h1 className="r-h1-30-36" style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em', lineHeight: 1.2 }}>
@@ -249,7 +250,7 @@ export default function Placements() {
         className="r-section-py-16-20"
         style={{ backgroundColor: colors.surface, borderBottom: `1px solid ${colors.border}` }}
       >
-        <div className="container-page">
+        <div className="sp-container">
           <div style={{ maxWidth: '42rem', marginBottom: '1.75rem' }}>
             <span style={sharedStyles.eyebrow}>Placement Highlights</span>
             <h2
@@ -303,7 +304,7 @@ export default function Placements() {
         className="r-section-py-16-20"
         style={{ backgroundColor: colors.canvas, borderBottom: `1px solid ${colors.border}` }}
       >
-        <div className="container-page">
+        <div className="sp-container">
           <div style={{ maxWidth: '42rem', marginBottom: '1.75rem' }}>
             <span style={sharedStyles.eyebrow}>Hiring Network</span>
             <h2 className="r-h2-24-30" style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em' }}>
@@ -342,7 +343,7 @@ export default function Placements() {
         className="r-section-py-16-20"
         style={{ backgroundColor: colors.surface, borderBottom: `1px solid ${colors.border}` }}
       >
-        <div className="container-page">
+        <div className="sp-container">
           <div style={{ maxWidth: '42rem', marginBottom: '1.75rem' }}>
             <span style={sharedStyles.eyebrow}>Career Preparation</span>
             <h2 className="r-h2-24-30" style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em' }}>
@@ -421,44 +422,6 @@ export default function Placements() {
               <MessageCircle size={16} aria-hidden="true" />
               <span>Connect on WhatsApp</span>
             </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Closing CTA */}
-      <section className="r-section-py-12-16" style={{ backgroundColor: colors.surface }}>
-        <div className="container-page">
-          <div className="r-cta-card" style={{ ...sharedStyles.darkBannerCard, textAlign: 'center' }}>
-            <div style={{ marginInline: 'auto', maxWidth: '42rem' }}>
-              <h2 className="r-h2-30-36" style={{ fontWeight: 700, color: colors.white, letterSpacing: '-0.025em' }}>
-                Have Questions About Career Support?
-              </h2>
-              <p className="r-lead-16-18" style={{ marginTop: '1rem', color: colors.slate200, lineHeight: 1.625 }}>
-                Speak with our admissions team to explore course options, practical training schedules, and career preparation guidance.
-              </p>
-
-              <div className="r-cta-row" style={{ marginTop: '1.5rem' }}>
-                <Link
-                  to="/contact"
-                  className="ui-btn ui-btn-lg r-btn-w-auto-sm"
-                  style={sharedStyles.btnOnDarkWhite}
-                >
-                  <span>Contact Admissions</span>
-                  <ArrowRight size={18} aria-hidden="true" />
-                </Link>
-
-                <a
-                  href={placementWhatsAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ui-btn ui-btn-lg r-btn-w-auto-sm"
-                  style={sharedStyles.btnOnDarkGhost}
-                >
-                  <MessageCircle size={18} aria-hidden="true" />
-                  <span>Enquire on WhatsApp</span>
-                </a>
-              </div>
-            </div>
           </div>
         </div>
       </section>
