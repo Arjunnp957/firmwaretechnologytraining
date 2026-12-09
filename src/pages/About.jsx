@@ -157,6 +157,8 @@ function TrainerCard({ trainer }) {
         <img
           src={imgError ? '/images/placeholder.svg' : trainer.photo}
           alt={`${cleanName}, ${trainer.designation}`}
+          width={imgError ? undefined : trainer.width}
+          height={imgError ? undefined : trainer.height}
           loading="lazy"
           style={{
             height: '100%',

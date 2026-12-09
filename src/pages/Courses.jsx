@@ -14,7 +14,7 @@ import {
 } from 'lucide-react'
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion'
 import SEO from '../components/common/SEO'
-import { getActiveCourses, getCategoryName } from '../utils/courseHelpers'
+import { getActiveCourses, getCategoryName, getCourseThumbnailDimensions } from '../utils/courseHelpers'
 import categories from '../data/categories'
 import { getWhatsAppUrl } from '../utils/whatsapp'
 import { colors, shadows, sharedStyles } from '../styles/theme'
@@ -147,6 +147,7 @@ const styles = {
 
 function CatalogCourseCard({ course, index, shouldReduceMotion }) {
   const categoryName = getCategoryName(course.category)
+  const thumbnailDimensions = getCourseThumbnailDimensions(course.thumbnail)
   const courseWhatsAppUrl = getWhatsAppUrl(
     `Hello! I am interested in the "${course.title}" course. Please share the syllabus, fees, and upcoming batch schedule.`
   )
@@ -175,6 +176,8 @@ function CatalogCourseCard({ course, index, shouldReduceMotion }) {
           <img
             src={course.thumbnail}
             alt={course.title}
+            width={thumbnailDimensions?.width}
+            height={thumbnailDimensions?.height}
             loading={index < 3 ? 'eager' : 'lazy'}
             decoding="async"
             className="courses-card-img"

@@ -16,12 +16,12 @@
  */
 
 const gallery = [
-  { id: 1, caption: 'computer lab', image: '/images/gallery/lab.jfif', isActive: true, displayOrder: 1 },
-  { id: 2, caption: 'classroom', image: '/images/gallery/class.jfif', isActive: true, displayOrder: 2 },
-  { id: 3, caption: 'conference room', image: '/images/gallery/class2.jfif', isActive: true, displayOrder: 3 },
-  { id: 4, caption: 'workshop', image: '/images/gallery/student.jfif', isActive: true, displayOrder: 4 },
-  { id: 5, caption: 'school event', image: '/images/gallery/student1.jfif', isActive: true, displayOrder: 5 },
-  { id: 6, caption: 'practical session', image: '/images/gallery/techn.jfif', isActive: true, displayOrder: 6 },
+  { id: 1, caption: 'computer lab', image: '/images/gallery/lab.jfif', width: 736, height: 981, isActive: true, displayOrder: 1 },
+  { id: 2, caption: 'classroom', image: '/images/gallery/class.jfif', width: 736, height: 736, isActive: true, displayOrder: 2 },
+  { id: 3, caption: 'conference room', image: '/images/gallery/class2.jfif', width: 720, height: 960, isActive: true, displayOrder: 3 },
+  { id: 4, caption: 'workshop', image: '/images/gallery/student.jfif', width: 736, height: 872, isActive: true, displayOrder: 4 },
+  { id: 5, caption: 'school event', image: '/images/gallery/student1.jfif', width: 736, height: 1308, isActive: true, displayOrder: 5 },
+  { id: 6, caption: 'practical session', image: '/images/gallery/techn.jfif', width: 735, height: 412, isActive: true, displayOrder: 6 },
 ]
 
 export default gallery

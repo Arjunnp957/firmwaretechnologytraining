@@ -126,6 +126,8 @@ function StudentProfileCard({ item, idx, shouldReduceMotion }) {
           <img
             src={item.image}
             alt={altParts.join(' ')}
+            width={item.width}
+            height={item.height}
             loading={idx < 5 ? 'eager' : 'lazy'}
             decoding="async"
             className="sp-media-img"
@@ -170,8 +172,10 @@ function HiringPartnerCard({ partner }) {
         <img
           src={partner.logo}
           alt={`${cleanCompany} logo`}
+          width={partner.width}
+          height={partner.height}
           loading="lazy"
-          style={{ maxHeight: '2.5rem', maxWidth: '112px', width: 'auto', objectFit: 'contain' }}
+          style={{ maxHeight: '2.5rem', maxWidth: '112px', width: 'auto', height: 'auto', objectFit: 'contain' }}
           onError={() => setLogoError(true)}
         />
       ) : (

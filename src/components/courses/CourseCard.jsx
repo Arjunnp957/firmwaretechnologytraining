@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Clock, BarChart2, FolderGit2, ArrowRight, MessageCircle } from 'lucide-react'
-import { getCategoryName } from '../../utils/courseHelpers'
+import { getCategoryName, getCourseThumbnailDimensions } from '../../utils/courseHelpers'
 import { getWhatsAppUrl } from '../../utils/whatsapp'
 import usePointerInteraction from '../../hooks/usePointerInteraction'
 import { colors, shadows, sharedStyles } from '../../styles/theme'
@@ -123,6 +123,7 @@ const styles = {
 export default function CourseCard({ course }) {
   const { ref, canInteract, handlers } = usePointerInteraction({ maxTilt: 2.5 })
   const categoryName = getCategoryName(course.category)
+  const thumbnailDimensions = getCourseThumbnailDimensions(course.thumbnail)
   const courseWhatsAppUrl = getWhatsAppUrl(
     `Hello! I am interested in the "${course.title}" course. Please share the syllabus, fees, and upcoming batch schedule.`
   )
@@ -156,6 +157,8 @@ export default function CourseCard({ course }) {
         <img
           src={course.thumbnail}
           alt={course.title}
+          width={thumbnailDimensions?.width}
+          height={thumbnailDimensions?.height}
           loading="lazy"
           className="ui-group-zoom"
           style={styles.thumbImg}

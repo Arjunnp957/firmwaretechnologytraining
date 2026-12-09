@@ -110,15 +110,14 @@ function GalleryCard({ item, index, onSelect }) {
       style={styles.cardBtn}
     >
       <img
-        src={item.image}
-        alt={cleanCaption}
-        loading={index < 2 ? 'eager' : 'lazy'}
-        className="ui-group-zoom"
-        style={styles.img}
-        onError={(e) => {
-          e.currentTarget.src = '/images/placeholder.svg'
-        }}
-      />
+  src={item.image}
+  alt={cleanCaption}
+  width={item.width}
+  height={item.height}
+  loading={index < 2 ? 'eager' : 'lazy'}
+  className="ui-group-zoom"
+  style={styles.img}
+/>
 
       {canInteract && (
         <span aria-hidden="true" className="show-md-flex" style={styles.cursorBadge}>

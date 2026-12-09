@@ -13,6 +13,8 @@ const testimonials = [
     initials: 'PM',
     avatarBg: '#2563eb',
     image: '/images/partners/i2.png',
+    width: 1254,
+    height: 1254,
     text: 'Coming from a non-CS background, I was intimidated by coding. The instructors at the institute broke down React and JavaScript so clearly and gave personal attention during lab hours. Within 2 months of graduation, I secured my first developer role!',
   },
   {
@@ -22,6 +24,8 @@ const testimonials = [
     initials: 'RK',
     avatarBg: '#059669',
     image: '/images/partners/i1.png',
+    width: 1254,
+    height: 1254,
     text: 'The emphasis on practical code rather than boring slides made all the difference. The hands-on project assignments directly helped me clear the technical rounds during campus placement.',
   },
   {
@@ -31,6 +35,8 @@ const testimonials = [
     initials: 'AN',
     avatarBg: '#1e3a5f',
     image: '/images/partners/i3.png',
+    width: 1254,
+    height: 1254,
     text: 'Excellent curriculum and real-world datasets! The trainers are industry professionals who shared genuine interview tips and reviewed my portfolio before every submission.',
   },
 ]
@@ -129,6 +135,8 @@ function StudentPortrait({ student, imgClassName }) {
     <img
       src={student.image}
       alt={student.name}
+      width={student.width}
+      height={student.height}
       loading="lazy"
       decoding="async"
       className={imgClassName}

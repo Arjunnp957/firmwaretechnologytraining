@@ -26,16 +26,16 @@
  */
 
 export const hiringPartners = [
-  { id: 1, companyName: 'Cisco', logo: '/images/partners/cisco.webp', website: 'https://www.cisco.com', isActive: true },
-  { id: 2, companyName: 'TCS', logo: '/images/partners/tcs.jpeg', website: 'https://www.tcs.com', isActive: true },
-  { id: 3, companyName: 'Infosys', logo: '/images/partners/infoys.png', website: 'https://www.infosys.com', isActive: true },
-  { id: 4, companyName: 'Cognizant', logo: '/images/partners/cognizant.png', website: 'https://www.cognizant.com', isActive: true },
-  { id: 5, companyName: 'Dell', logo: '/images/partners/Dell_Logo.svg.webp', website: 'https://www.dell.com', isActive: true },
-  { id: 6, companyName: 'HP', logo: '/images/partners/hp.png', website: 'https://www.hp.com', isActive: true },
+  { id: 1, companyName: 'Cisco', logo: '/images/partners/cisco.webp', width: 1280, height: 676, website: 'https://www.cisco.com', isActive: true },
+  { id: 2, companyName: 'TCS', logo: '/images/partners/tcs.jpeg', width: 704, height: 284, website: 'https://www.tcs.com', isActive: true },
+  { id: 3, companyName: 'Infosys', logo: '/images/partners/infoys.png', width: 547, height: 365, website: 'https://www.infosys.com', isActive: true },
+  { id: 4, companyName: 'Cognizant', logo: '/images/partners/cognizant.png', width: 1134, height: 1134, website: 'https://www.cognizant.com', isActive: true },
+  { id: 5, companyName: 'Dell', logo: '/images/partners/Dell_Logo.svg.webp', width: 3840, height: 3840, website: 'https://www.dell.com', isActive: true },
+  { id: 6, companyName: 'HP', logo: '/images/partners/hp.png', width: 320, height: 320, website: 'https://www.hp.com', isActive: true },
 ]
 
 export const achievements = [
-  { id: 1, studentName: 'Abhishek M', companyName: 'TCS', jobRole: 'Associate', year: 2026, image: '/images/partners/i1.png', permissionGranted: true, isPublished: true },
-  { id: 2, studentName: 'Gopika K', companyName: 'Cisco', jobRole: 'DevOps Engineer', year: 2026, image: '/images/partners/i2.png', permissionGranted: true, isPublished: true },
-  { id: 3, studentName: 'Anusree M', companyName: 'Dell', jobRole: 'Senior Analyst', year: 2026, image: '/images/partners/i3.png', permissionGranted: true, isPublished: true },
+  { id: 1, studentName: 'Abhishek M', companyName: 'TCS', jobRole: 'Associate', year: 2026, image: '/images/partners/i1.png', width: 1254, height: 1254, permissionGranted: true, isPublished: true },
+  { id: 2, studentName: 'Gopika K', companyName: 'Cisco', jobRole: 'DevOps Engineer', year: 2026, image: '/images/partners/i2.png', width: 1254, height: 1254, permissionGranted: true, isPublished: true },
+  { id: 3, studentName: 'Anusree M', companyName: 'Dell', jobRole: 'Senior Analyst', year: 2026, image: '/images/partners/i3.png', width: 1254, height: 1254, permissionGranted: true, isPublished: true },
 ]

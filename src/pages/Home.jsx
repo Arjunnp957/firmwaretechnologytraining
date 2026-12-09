@@ -158,6 +158,8 @@ export default function Home() {
                   <img
                     src={item.image}
                     alt={item.caption}
+                    width={item.width}
+                    height={item.height}
                     loading="lazy"
                     className="ui-group-zoom"
                     style={styles.galleryImg}

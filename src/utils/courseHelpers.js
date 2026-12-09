@@ -40,6 +40,32 @@ export function getRelatedCourses(course, limit = 3) {
     .slice(0, limit)
 }
 
+/** Intrinsic dimensions keyed by course thumbnail path (used for width/height hints on lazy images). */
+const COURSE_THUMBNAIL_DIMENSIONS = {
+  '/images/courses/mern.avif': { width: 750, height: 422 },
+  '/images/courses/react.webp': { width: 1920, height: 1357 },
+  '/images/courses/python.webp': { width: 1800, height: 1108 },
+  '/images/courses/data.jpg': { width: 600, height: 350 },
+  '/images/courses/Java-Logo.png': { width: 4000, height: 2500 },
+  '/images/courses/network.png': { width: 1672, height: 941 },
+  '/images/courses/cld.jpg': { width: 1500, height: 868 },
+  '/images/courses/cyber.jpg': { width: 1024, height: 576 },
+  '/images/courses/ui-ux.jpg': { width: 600, height: 400 },
+  '/images/courses/software-testing1s.jpg': { width: 1280, height: 800 },
+  '/images/courses/technician.jpg': { width: 700, height: 477 },
+  '/images/courses/devops.jpg': { width: 3000, height: 2000 },
+  '/images/courses/digi.jpg': { width: 1170, height: 400 },
+  '/images/courses/ai.webp': { width: 926, height: 572 },
+  '/images/courses/mobile.webp': { width: 480, height: 270 },
+  '/images/courses/gd.webp': { width: 636, height: 358 },
+  '/images/courses/laptop.jpeg': { width: 500, height: 333 },
+  '/images/courses/linux.webp': { width: 1000, height: 520 },
+}
+
+export function getCourseThumbnailDimensions(thumbnail) {
+  return COURSE_THUMBNAIL_DIMENSIONS[thumbnail] || null
+}
+
 /** The display name for a category slug, e.g. 'web-development'. */
 export function getCategoryName(slug) {
   const match = categories.find((category) => category.slug === slug)

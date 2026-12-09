@@ -83,6 +83,8 @@ function PartnerCard({ partner, idx, shouldReduceMotion }) {
         <img
           src={partner.logo}
           alt={`${partner.companyName} logo`}
+          width={partner.width}
+          height={partner.height}
           loading="lazy"
           decoding="async"
           className="ph-partner-logo"
@@ -227,6 +229,8 @@ export default function PlacementHighlightsSection() {
               <img
                 src="/images/gallery/class.jfif"
                 alt="Instructor guiding students in a computer classroom session at Firmware Technology Training"
+                width={736}
+                height={736}
                 loading="lazy"
                 decoding="async"
                 className="ph-media-img"
