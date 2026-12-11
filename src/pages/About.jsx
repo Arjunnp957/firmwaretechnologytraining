@@ -249,7 +249,7 @@ export default function About() {
   return (
     <div>
       <SEO
-        title="About Us | Dedicated IT Training Institute"
+        title="About Us"
         description="Learn about our mission, experienced faculty, modern lab facilities, and commitment to practical technology education."
         canonicalUrl="/about"
       />

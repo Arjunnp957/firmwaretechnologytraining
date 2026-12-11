@@ -281,6 +281,17 @@ export default function CourseDetail() {
         title={`${course.title} Course`}
         description={course.shortDescription}
         canonicalUrl={`/courses/${course.slug}`}
+        ogImage={course.thumbnail}
+        schema={{
+          '@context': 'https://schema.org',
+          '@type': 'Course',
+          'name': course.title,
+          'description': course.shortDescription,
+          'provider': {   
+             '@type': 'EducationalOrganization',
+              name: institute.name,
+          },
+          }}
       />
 
       {/* Editorial Split-Layout Course Hero */}

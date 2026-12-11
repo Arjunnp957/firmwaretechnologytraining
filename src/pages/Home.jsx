@@ -76,6 +76,7 @@ export default function Home() {
       <SEO
         title="Best IT Training & Certification Institute"
         description="Launch your IT career with practical, job-oriented training in Full Stack Development, Python, Data Analytics, Cloud, and Cyber Security with dedicated placement assistance."
+        canonicalUrl="/"
       />
 
       <HeroSection />

@@ -50,8 +50,7 @@ const institute = {
   // Public website address, no trailing slash. Used for SEO tags,
   // structured data and the sitemap (Phase 8).
   // PLACEHOLDER: replace with the real domain
-  siteUrl: 'https://www.example.com',
-
+  siteUrl: (import.meta.env?.VITE_SITE_URL || '').replace(/\/$/, ''),
   // Social media pages. Leave a value as '' to hide that link.
   // (Shown as text links, not brand icons.)
   socialLinks: {
