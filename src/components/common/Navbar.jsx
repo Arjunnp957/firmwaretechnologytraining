@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Phone, Mail, Menu, X, ArrowRight, MessageCircle } from 'lucide-react'
 import institute from '../../data/institute'
 import { getWhatsAppUrl } from '../../utils/whatsapp'
-import { colors, fonts, shadows, sharedStyles } from '../../styles/theme'
+import { colors, fonts, sharedStyles } from '../../styles/theme'
+
+const NAV_EASE = [0.16, 1, 0.3, 1]
 
 const navLinks = [
   { name: 'Home', path: '/' },
@@ -15,62 +17,85 @@ const navLinks = [
 ]
 
 const styles = {
-  header: {
-    position: 'sticky',
+  outerBase: {
     top: 0,
-    zIndex: 40,
+    left: 0,
+    right: 0,
+    zIndex: 50,
     width: '100%',
-    backgroundColor: 'rgb(255 255 255 / 0.95)',
-    backdropFilter: 'blur(12px)',
-    borderBottom: `1px solid ${colors.border}`,
-    boxShadow: '0 1px 2px 0 rgb(15 23 42 / 0.03)',
+    paddingBlock: '0.75rem',
+    pointerEvents: 'none',
+  },
+  outerSubpage: {
+    position: 'sticky',
+    background:
+      'linear-gradient(to bottom, rgb(248 250 252 / 0.9) 0%, rgb(248 250 252 / 0.4) 70%, transparent 100%)',
+  },
+  boxBase: {
+    pointerEvents: 'auto',
+    borderRadius: '1rem',
+    border: '1px solid rgb(226 232 240 / 0.92)',
+    backdropFilter: 'blur(14px)',
+    WebkitBackdropFilter: 'blur(14px)',
+    transition: 'background-color 240ms ease, border-color 240ms ease, box-shadow 240ms ease',
+    overflow: 'hidden',
+  },
+  boxOverlay: {
+    backgroundColor: 'rgb(255 255 255 / 0.84)',
+    boxShadow:
+      '0 10px 28px -8px rgb(15 23 42 / 0.09), 0 2px 6px -2px rgb(15 23 42 / 0.04)',
+  },
+  boxSolid: {
+    backgroundColor: 'rgb(255 255 255 / 0.96)',
+    boxShadow:
+      '0 10px 25px -5px rgb(15 23 42 / 0.08), 0 4px 10px -4px rgb(15 23 42 / 0.04)',
   },
   barRow: {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: '1rem',
+    gap: '0.75rem',
+    height: '3.5rem',
+    paddingInline: '0.875rem',
   },
   logoLink: {
-    display: 'flex',
+    display: 'inline-flex',
     alignItems: 'center',
-    gap: '0.75rem',
-    borderRadius: '0.5rem',
-    paddingBlock: '0.25rem',
+    borderRadius: '0.625rem',
+    padding: '0.25rem',
     flexShrink: 0,
   },
-  logoImg: {
-    width: 'auto',
+  faviconImg: {
+    height: '2rem',
+    width: '2rem',
     objectFit: 'contain',
-    transition: 'opacity 150ms ease',
+    flexShrink: 0,
+    display: 'block',
   },
-  logoFallback: {
-    display: 'flex',
-    flexDirection: 'column',
-  },
-  logoTitle: {
-    fontFamily: fonts.heading,
-    fontWeight: 700,
-    fontSize: '1.0625rem',
-    color: colors.ink,
-    lineHeight: 1.25,
-  },
-  logoTagline: {
-    fontSize: '0.75rem',
+  logoFallbackIcon: {
+    display: 'inline-flex',
+    height: '2rem',
+    width: '2rem',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: '0.5rem',
+    backgroundColor: colors.primarySoft,
     color: colors.primary,
-    fontWeight: 500,
-    letterSpacing: '0.025em',
+    fontFamily: fonts.heading,
+    fontWeight: 800,
+    fontSize: '0.875rem',
+    flexShrink: 0,
   },
   desktopNav: {
     alignItems: 'center',
-    gap: '0.375rem',
+    gap: '0.25rem',
   },
   desktopLinkBase: {
     display: 'inline-flex',
     alignItems: 'center',
-    minHeight: '2.5rem',
-    padding: '0.5rem 0.875rem',
-    borderRadius: '0.5rem',
+    minHeight: '2.25rem',
+    padding: '0.375rem 0.75rem',
+    borderRadius: '0.625rem',
     fontSize: '0.875rem',
     whiteSpace: 'nowrap',
   },
@@ -80,9 +105,10 @@ const styles = {
   },
   desktopCtaBtn: {
     ...sharedStyles.btnWhatsapp,
-    minHeight: '2.5rem',
-    padding: '0.5rem 1rem',
-    fontSize: '0.875rem',
+    minHeight: '2.25rem',
+    padding: '0.4375rem 0.9375rem',
+    fontSize: '0.8125rem',
+    borderRadius: '0.75rem',
   },
   mobileActions: {
     alignItems: 'center',
@@ -91,17 +117,18 @@ const styles = {
   },
   mobileCtaBtn: {
     ...sharedStyles.btnWhatsapp,
-    minHeight: '2.5rem',
+    minHeight: '2.25rem',
     padding: '0.375rem 0.75rem',
     fontSize: '0.75rem',
+    borderRadius: '0.625rem',
   },
   menuToggle: {
     display: 'inline-flex',
-    height: '2.75rem',
-    width: '2.75rem',
+    height: '2.25rem',
+    width: '2.25rem',
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: '0.75rem',
+    borderRadius: '0.625rem',
     color: colors.ink,
     '--ui-bg': 'transparent',
     '--ui-bg-hover': colors.canvas,
@@ -114,11 +141,9 @@ const styles = {
     overflow: 'hidden',
     borderTop: `1px solid ${colors.border}`,
     backgroundColor: colors.surface,
-    boxShadow: shadows.lg,
   },
   drawerInner: {
-    paddingTop: '1rem',
-    paddingBottom: '1.5rem',
+    padding: '0.875rem 1rem 1.25rem',
   },
   mobileNavList: {
     display: 'flex',
@@ -127,16 +152,16 @@ const styles = {
   },
   mobileLinkBase: {
     display: 'flex',
-    minHeight: '2.75rem',
+    minHeight: '2.625rem',
     alignItems: 'center',
     justifyContent: 'space-between',
-    padding: '0.625rem 0.875rem',
-    borderRadius: '0.75rem',
-    fontSize: '1rem',
+    padding: '0.5rem 0.75rem',
+    borderRadius: '0.625rem',
+    fontSize: '0.9375rem',
   },
   drawerFooter: {
-    marginTop: '1.25rem',
-    paddingTop: '1.25rem',
+    marginTop: '1rem',
+    paddingTop: '1rem',
     borderTop: `1px solid ${colors.border}`,
     display: 'flex',
     flexDirection: 'column',
@@ -150,7 +175,7 @@ const styles = {
   },
   contactLink: {
     display: 'flex',
-    minHeight: '2.75rem',
+    minHeight: '2.5rem',
     alignItems: 'center',
     gap: '0.625rem',
     borderRadius: '0.5rem',
@@ -166,13 +191,29 @@ const styles = {
 }
 
 export default function Navbar() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [openPath, setOpenPath] = useState(null)
+  const [isScrolled, setIsScrolled] = useState(false)
   const [logoError, setLogoError] = useState(false)
-  const shouldReduceMotion = useReducedMotion()
-  const closeMobileMenu = () => setMobileMenuOpen(false)
+  const { pathname } = useLocation()
+  const isHome = pathname === '/'
+  const mobileMenuOpen = openPath === pathname
+  const shouldReduceMotion = Boolean(useReducedMotion())
+
+  const closeMobileMenu = () => setOpenPath(null)
+  const toggleMobileMenu = () =>
+    setOpenPath((prev) => (prev === pathname ? null : pathname))
 
   useEffect(() => {
-    if (!mobileMenuOpen) return
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 24)
+    }
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') closeMobileMenu()
     }
@@ -184,191 +225,208 @@ export default function Navbar() {
     `Hello ${institute.name}, I would like to inquire about course admissions and upcoming batches.`
   )
 
+  const useHeroOverlayStyle = isHome && !isScrolled && !mobileMenuOpen
+
+  const outerStyle = {
+    ...styles.outerBase,
+    position: isHome ? 'fixed' : 'sticky',
+    ...(isHome ? {} : styles.outerSubpage),
+  }
+
+  const boxStyle = {
+    ...styles.boxBase,
+    ...(useHeroOverlayStyle ? styles.boxOverlay : styles.boxSolid),
+  }
+
   return (
-    <header style={styles.header}>
+    <motion.header
+      style={outerStyle}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: -12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{
+        duration: shouldReduceMotion ? 0 : 0.7,
+        ease: NAV_EASE,
+      }}
+    >
       <div className="container-page">
-        <div className="r-header-row" style={styles.barRow}>
-          {/* Logo & Institute Name */}
-          <Link to="/" onClick={closeMobileMenu} style={styles.logoLink}>
-            {!logoError ? (
-              <img
-                src={institute.logo}
-                alt={institute.name}
-                className="r-nav-logo-img"
-                style={styles.logoImg}
-                onError={() => setLogoError(true)}
-              />
-            ) : (
-              <div style={styles.logoFallback}>
-                <span style={styles.logoTitle}>{institute.name}</span>
-                <span style={styles.logoTagline}>{institute.tagline}</span>
-              </div>
-            )}
-          </Link>
-
-          {/* Desktop Navigation Links */}
-          <nav
-            className="show-md-flex"
-            style={styles.desktopNav}
-            aria-label="Main Navigation"
-          >
-            {navLinks.map((link) => (
-              <NavLink
-                key={link.name}
-                to={link.path}
-                end={link.path === '/'}
-                className="ui-hover-surface"
-                style={({ isActive }) => ({
-                  ...styles.desktopLinkBase,
-                  '--ui-bg': isActive ? colors.primarySoft : 'transparent',
-                  '--ui-bg-hover': isActive ? colors.primarySoft : colors.canvas,
-                  '--ui-color': isActive ? colors.primary : 'rgb(15 23 42 / 0.8)',
-                  '--ui-color-hover': colors.primary,
-                  '--ui-border': 'transparent',
-                  '--ui-border-hover': 'transparent',
-                  backgroundColor: isActive ? colors.primarySoft : 'transparent',
-                  color: isActive ? colors.primary : 'rgb(15 23 42 / 0.8)',
-                  fontWeight: isActive ? 600 : 500,
-                })}
-              >
-                {link.name}
-              </NavLink>
-            ))}
-          </nav>
-
-          {/* Desktop Right Action */}
-          <div className="show-md-flex" style={styles.desktopCtaWrap}>
-            <a
-              href={generalWhatsAppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ui-btn"
-              style={styles.desktopCtaBtn}
+        <div style={boxStyle}>
+          <div style={styles.barRow}>
+            {/* Left Side: Favicon Logo */}
+            <Link
+              to="/"
+              onClick={closeMobileMenu}
+              style={styles.logoLink}
+              aria-label={institute.name}
             >
-              <MessageCircle size={16} aria-hidden="true" />
-              <span>Contact Us</span>
-            </a>
-          </div>
-
-          {/* Mobile Actions */}
-          <div className="hide-md" style={styles.mobileActions}>
-            <a
-              href={generalWhatsAppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ui-btn"
-              style={styles.mobileCtaBtn}
-            >
-              <MessageCircle size={15} aria-hidden="true" />
-              <span>Contact Us</span>
-            </a>
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="ui-hover-surface"
-              style={styles.menuToggle}
-              aria-label={mobileMenuOpen ? 'Close mobile menu' : 'Open mobile menu'}
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-nav-drawer"
-            >
-              {mobileMenuOpen ? (
-                <X size={22} aria-hidden="true" />
+              {!logoError ? (
+                <img
+                  src="/favicon.svg"
+                  alt=""
+                  width={32}
+                  height={32}
+                  style={styles.faviconImg}
+                  onError={() => setLogoError(true)}
+                  aria-hidden="true"
+                />
               ) : (
-                <Menu size={22} aria-hidden="true" />
+                <span style={styles.logoFallbackIcon} aria-hidden="true">
+                  F
+                </span>
               )}
-            </button>
+            </Link>
+
+            {/* Desktop Navigation Links */}
+            <nav
+              className="show-md-flex"
+              style={styles.desktopNav}
+              aria-label="Main Navigation"
+            >
+              {navLinks.map((link) => (
+                <NavLink
+                  key={link.name}
+                  to={link.path}
+                  end={link.path === '/'}
+                  className="ui-hover-surface"
+                  style={({ isActive }) => ({
+                    ...styles.desktopLinkBase,
+                    '--ui-bg': isActive ? colors.primarySoft : 'transparent',
+                    '--ui-bg-hover': isActive ? colors.primarySoft : colors.canvas,
+                    '--ui-color': isActive ? colors.primary : 'rgb(15 23 42 / 0.85)',
+                    '--ui-color-hover': colors.primary,
+                    '--ui-border': 'transparent',
+                    '--ui-border-hover': 'transparent',
+                    backgroundColor: isActive ? colors.primarySoft : 'transparent',
+                    color: isActive ? colors.primary : 'rgb(15 23 42 / 0.85)',
+                    fontWeight: isActive ? 600 : 500,
+                  })}
+                >
+                  {link.name}
+                </NavLink>
+              ))}
+            </nav>
+
+            {/* Desktop Right Action */}
+            <div className="show-md-flex" style={styles.desktopCtaWrap}>
+              <a
+                href={generalWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ui-btn"
+                style={styles.desktopCtaBtn}
+              >
+                <MessageCircle size={15} aria-hidden="true" />
+                <span>Contact Us</span>
+              </a>
+            </div>
+
+            {/* Mobile Actions */}
+            <div className="hide-md" style={styles.mobileActions}>
+              <a
+                href={generalWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ui-btn"
+                style={styles.mobileCtaBtn}
+              >
+                <MessageCircle size={14} aria-hidden="true" />
+                <span>Contact Us</span>
+              </a>
+              <button
+                type="button"
+                onClick={toggleMobileMenu}
+                className="ui-hover-surface"
+                style={styles.menuToggle}
+                aria-label={mobileMenuOpen ? 'Close mobile menu' : 'Open mobile menu'}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-nav-drawer"
+              >
+                {mobileMenuOpen ? (
+                  <X size={20} aria-hidden="true" />
+                ) : (
+                  <Menu size={20} aria-hidden="true" />
+                )}
+              </button>
+            </div>
           </div>
+
+          {/* Mobile Drawer Menu inside the same boxed frame */}
+          <AnimatePresence initial={false}>
+            {mobileMenuOpen && (
+              <motion.div
+                id="mobile-nav-drawer"
+                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                transition={{ duration: 0.18, ease: 'easeOut' }}
+                className="hide-md"
+                style={{ ...styles.drawer, display: 'block' }}
+              >
+                <div style={styles.drawerInner}>
+                  <nav style={styles.mobileNavList} aria-label="Mobile Navigation">
+                    {navLinks.map((link) => (
+                      <NavLink
+                        key={link.name}
+                        to={link.path}
+                        end={link.path === '/'}
+                        onClick={closeMobileMenu}
+                        className="ui-hover-surface"
+                        style={({ isActive }) => ({
+                          ...styles.mobileLinkBase,
+                          '--ui-bg': isActive ? colors.primarySoft : 'transparent',
+                          '--ui-bg-hover': isActive ? colors.primarySoft : colors.canvas,
+                          '--ui-color': isActive ? colors.primary : colors.ink,
+                          '--ui-color-hover': colors.primary,
+                          '--ui-border': 'transparent',
+                          '--ui-border-hover': 'transparent',
+                          backgroundColor: isActive ? colors.primarySoft : 'transparent',
+                          color: isActive ? colors.primary : colors.ink,
+                          fontWeight: isActive ? 600 : 500,
+                        })}
+                      >
+                        <span>{link.name}</span>
+                        <ArrowRight
+                          size={15}
+                          style={{ color: 'rgb(37 99 235 / 0.6)', flexShrink: 0 }}
+                          aria-hidden="true"
+                        />
+                      </NavLink>
+                    ))}
+                  </nav>
+
+                  <div style={styles.drawerFooter}>
+                    <div style={styles.contactGroup}>
+                      <a
+                        href={`tel:${institute.phone}`}
+                        className="ui-hover-surface"
+                        style={styles.contactLink}
+                      >
+                        <Phone
+                          size={15}
+                          style={{ color: colors.primary, flexShrink: 0 }}
+                          aria-hidden="true"
+                        />
+                        <span style={{ color: colors.secondary }}>{institute.phone}</span>
+                      </a>
+                      <a
+                        href={`mailto:${institute.email}`}
+                        className="ui-hover-surface"
+                        style={{ ...styles.contactLink, wordBreak: 'break-all' }}
+                      >
+                        <Mail
+                          size={15}
+                          style={{ color: colors.primary, flexShrink: 0 }}
+                          aria-hidden="true"
+                        />
+                        <span style={{ color: colors.secondary }}>{institute.email}</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
-
-      {/* Mobile Drawer Menu */}
-      <AnimatePresence initial={false}>
-        {mobileMenuOpen && (
-          <motion.div
-            id="mobile-nav-drawer"
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
-            animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, height: 'auto' }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
-            transition={{ duration: 0.18, ease: 'easeOut' }}
-            className="hide-md"
-            style={{ ...styles.drawer, display: 'block' }}
-          >
-            <div className="container-page" style={styles.drawerInner}>
-              <nav style={styles.mobileNavList} aria-label="Mobile Navigation">
-                {navLinks.map((link) => (
-                  <NavLink
-                    key={link.name}
-                    to={link.path}
-                    end={link.path === '/'}
-                    onClick={closeMobileMenu}
-                    className="ui-hover-surface"
-                    style={({ isActive }) => ({
-                      ...styles.mobileLinkBase,
-                      '--ui-bg': isActive ? colors.primarySoft : 'transparent',
-                      '--ui-bg-hover': isActive ? colors.primarySoft : colors.canvas,
-                      '--ui-color': isActive ? colors.primary : colors.ink,
-                      '--ui-color-hover': colors.primary,
-                      '--ui-border': 'transparent',
-                      '--ui-border-hover': 'transparent',
-                      backgroundColor: isActive ? colors.primarySoft : 'transparent',
-                      color: isActive ? colors.primary : colors.ink,
-                      fontWeight: isActive ? 600 : 500,
-                    })}
-                  >
-                    <span>{link.name}</span>
-                    <ArrowRight
-                      size={16}
-                      style={{ color: 'rgb(37 99 235 / 0.6)', flexShrink: 0 }}
-                      aria-hidden="true"
-                    />
-                  </NavLink>
-                ))}
-              </nav>
-
-              <div style={styles.drawerFooter}>
-                <a
-                  href={generalWhatsAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={closeMobileMenu}
-                  className="ui-btn"
-                  style={{ ...sharedStyles.btnWhatsapp, width: '100%' }}
-                >
-                  <MessageCircle size={18} aria-hidden="true" />
-                  <span>Chat on WhatsApp</span>
-                </a>
-
-                <div style={styles.contactGroup}>
-                  <a
-                    href={`tel:${institute.phone}`}
-                    className="ui-hover-surface"
-                    style={styles.contactLink}
-                  >
-                    <Phone
-                      size={15}
-                      style={{ color: colors.primary, flexShrink: 0 }}
-                      aria-hidden="true"
-                    />
-                    <span style={{ color: colors.secondary }}>{institute.phone}</span>
-                  </a>
-                  <a
-                    href={`mailto:${institute.email}`}
-                    className="ui-hover-surface"
-                    style={{ ...styles.contactLink, wordBreak: 'break-all' }}
-                  >
-                    <Mail
-                      size={15}
-                      style={{ color: colors.primary, flexShrink: 0 }}
-                      aria-hidden="true"
-                    />
-                    <span style={{ color: colors.secondary }}>{institute.email}</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
+    </motion.header>
   )
 }
