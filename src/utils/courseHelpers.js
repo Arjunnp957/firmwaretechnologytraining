@@ -47,7 +47,7 @@ const COURSE_THUMBNAIL_DIMENSIONS = {
   '/images/courses/python.webp': { width: 1800, height: 1108 },
   '/images/courses/data.jpg': { width: 600, height: 350 },
   '/images/courses/Java-Logo.png': { width: 4000, height: 2500 },
-  '/images/courses/network.png': { width: 1672, height: 941 },
+  '/images/courses/network.jpg': { width: 1672, height: 941 },
   '/images/courses/cld.jpg': { width: 1500, height: 868 },
   '/images/courses/cyber.jpg': { width: 1024, height: 576 },
   '/images/courses/ui-ux.jpg': { width: 600, height: 400 },

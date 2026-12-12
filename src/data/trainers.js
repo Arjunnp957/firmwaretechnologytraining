@@ -22,7 +22,7 @@ const trainers = [
     id: 1,
     name: 'Mubshir M',
     designation: 'Senior Instructor Cloud & DevOps',
-    photo: '/images/trainers/m1.png',
+    photo: '/images/trainers/m1.jpg',
     width: 1402,
     height: 1122,
     experience: '4 years',

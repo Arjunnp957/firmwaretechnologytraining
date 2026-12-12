@@ -12,7 +12,7 @@ const testimonials = [
     course: 'Full Stack Web Development',
     initials: 'PM',
     avatarBg: '#2563eb',
-    image: '/images/partners/i2.png',
+    image: '/images/partners/i2.jpg',
     width: 1254,
     height: 1254,
     text: 'Coming from a non-CS background, I was intimidated by coding. The instructors at the institute broke down React and JavaScript so clearly and gave personal attention during lab hours. Within 2 months of graduation, I secured my first developer role!',
@@ -23,7 +23,7 @@ const testimonials = [
     course: 'Python Programming',
     initials: 'RK',
     avatarBg: '#059669',
-    image: '/images/partners/i1.png',
+    image: '/images/partners/i1.jpg',
     width: 1254,
     height: 1254,
     text: 'The emphasis on practical code rather than boring slides made all the difference. The hands-on project assignments directly helped me clear the technical rounds during campus placement.',
@@ -34,7 +34,7 @@ const testimonials = [
     course: 'Data Analytics with SQL & Python',
     initials: 'AN',
     avatarBg: '#1e3a5f',
-    image: '/images/partners/i3.png',
+    image: '/images/partners/i3.jpg',
     width: 1254,
     height: 1254,
     text: 'Excellent curriculum and real-world datasets! The trainers are industry professionals who shared genuine interview tips and reviewed my portfolio before every submission.',
@@ -127,14 +127,14 @@ const styles = {
   },
 }
 
-function StudentPortrait({ student, imgClassName }) {
+function StudentPortrait({ student, imgClassName, decorative = false }) {
   const [imgError, setImgError] = useState(false)
   const hasImage = Boolean(student.image) && !imgError
 
   return hasImage ? (
     <img
       src={student.image}
-      alt={student.name}
+      alt={decorative ? '' : student.name}
       width={student.width}
       height={student.height}
       loading="lazy"
@@ -256,6 +256,7 @@ export default function TestimonialsSection() {
             aria-roledescription="carousel"
             aria-label="Student testimonials"
             tabIndex={0}
+            className="tm-carousel-region"
             onKeyDown={handleKeyDown}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
@@ -297,6 +298,7 @@ export default function TestimonialsSection() {
                         <StudentPortrait
                           student={prevStudent}
                           imgClassName="tm-active-img"
+                          decorative
                         />
                       </motion.div>
                     </AnimatePresence>
@@ -385,6 +387,7 @@ export default function TestimonialsSection() {
                         <StudentPortrait
                           student={nextStudent}
                           imgClassName="tm-active-img"
+                          decorative
                         />
                       </motion.div>
                     </AnimatePresence>

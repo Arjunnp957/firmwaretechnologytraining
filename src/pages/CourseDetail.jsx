@@ -27,18 +27,24 @@ import {
   Wrench,
 } from 'lucide-react'
 import SEO from '../components/common/SEO'
+import ScrollReveal, {
+  StaggerContainer,
+  StaggerItem,
+} from '../components/animations/ScrollReveal'
+import { MOTION_EASE } from '../components/animations/motionConfig'
 import CourseCard from '../components/courses/CourseCard'
 import {
   getCourseBySlug,
   getRelatedCourses,
   getCategoryName,
+  getCourseThumbnailDimensions,
 } from '../utils/courseHelpers'
 import { getWhatsAppUrl } from '../utils/whatsapp'
 import { scrollToContactDetails } from '../utils/scrollToContact'
 import institute from '../data/institute'
 import { colors, fonts, shadows, sharedStyles } from '../styles/theme'
 
-const EASE_OUT = [0.22, 1, 0.36, 1]
+const EASE_OUT = MOTION_EASE
 
 const TECH_BADGE_MAP = {
   HTML: { mark: 'HTML' },
@@ -215,7 +221,7 @@ export default function CourseDetail() {
   if (!course) {
     return (
       <section className="r-section-py-20-28" style={{ backgroundColor: colors.canvas }}>
-        <SEO title="Course Not Found" />
+        <SEO title="Course Not Found" noindex />
         <div className="container-page" style={{ textAlign: 'center', maxWidth: '32rem' }}>
           <span style={sharedStyles.eyebrow}>404</span>
           <h1 style={{ marginTop: '0.5rem', fontSize: '1.875rem', fontWeight: 700, color: colors.ink }}>
@@ -244,6 +250,7 @@ export default function CourseDetail() {
   }
 
   const categoryName = getCategoryName(course.category)
+  const heroDimensions = getCourseThumbnailDimensions(course.thumbnail)
   const relatedCourses = getRelatedCourses(course, 3)
   const moduleCount = course.syllabus?.length || 0
   const projectCount = course.projects?.length || 0
@@ -445,6 +452,8 @@ export default function CourseDetail() {
                 <img
                   src={course.thumbnail}
                   alt={`${course.title} course overview`}
+                  width={heroDimensions?.width}
+                  height={heroDimensions?.height}
                   loading="eager"
                   decoding="async"
                   className="cd-hero-media-img"
@@ -671,15 +680,7 @@ export default function CourseDetail() {
                               }}
                               style={{ overflow: 'hidden' }}
                             >
-                              <div
-                                style={{
-                                  padding: '0.75rem 1.125rem 1rem 3.875rem',
-                                  fontSize: '0.875rem',
-                                  color: colors.secondary,
-                                  lineHeight: 1.625,
-                                  borderTop: `1px solid ${colors.border}`,
-                                }}
-                              >
+                              <div className="cd-module-desc-body">
                                 {mod.moduleDescription}
                               </div>
                             </motion.div>
@@ -875,7 +876,7 @@ export default function CourseDetail() {
                   Admissions Desk
                 </p>
                 <a
-                  href={`tel:${institute.phone}`}
+                  href={`tel:${institute.phone.replace(/\s+/g, '')}`}
                   className="ui-hover-surface"
                   style={{
                     display: 'flex',
@@ -928,28 +929,32 @@ export default function CourseDetail() {
         {/* Related Courses */}
         {relatedCourses.length > 0 && (
           <section style={{ marginTop: '2.75rem', paddingTop: '2.25rem', borderTop: `1px solid ${colors.border}` }}>
-            <div className="r-section-header" style={{ marginBottom: '1.5rem' }}>
-              <div>
-                <span style={sharedStyles.eyebrow}>Related Programs</span>
-                <h2 style={{ marginTop: '0.375rem', fontSize: '1.5rem', fontWeight: 700, color: colors.ink }}>
-                  More Courses in {categoryName}
-                </h2>
+            <ScrollReveal duration={0.45} y={14}>
+              <div className="r-section-header" style={{ marginBottom: '1.5rem' }}>
+                <div>
+                  <span style={sharedStyles.eyebrow}>Related Programs</span>
+                  <h2 style={{ marginTop: '0.375rem', fontSize: '1.5rem', fontWeight: 700, color: colors.ink }}>
+                    More Courses in {categoryName}
+                  </h2>
+                </div>
+                <Link
+                  to="/courses"
+                  className="ui-btn ui-btn-sm"
+                  style={{ ...sharedStyles.btnSecondary, alignSelf: 'flex-start' }}
+                >
+                  <span>All Courses</span>
+                  <ArrowRight size={14} aria-hidden="true" />
+                </Link>
               </div>
-              <Link
-                to="/courses"
-                className="ui-btn ui-btn-sm"
-                style={{ ...sharedStyles.btnSecondary, alignSelf: 'flex-start' }}
-              >
-                <span>All Courses</span>
-                <ArrowRight size={14} aria-hidden="true" />
-              </Link>
-            </div>
+            </ScrollReveal>
 
-            <div className="r-grid-2-md-3-lg" style={{ gap: '1.25rem' }}>
+            <StaggerContainer className="r-grid-2-md-3-lg" style={{ gap: '1.25rem' }}>
               {relatedCourses.map((rel) => (
-                <CourseCard key={rel.id} course={rel} />
+                <StaggerItem key={rel.id}>
+                  <CourseCard course={rel} />
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerContainer>
           </section>
         )}
       </div>

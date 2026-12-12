@@ -1,11 +1,15 @@
 import { useState, useMemo } from 'react'
 import { Maximize2, Image as ImageIcon } from 'lucide-react'
+import { motion, useReducedMotion } from 'framer-motion'
 import SEO from '../components/common/SEO'
+import ScrollReveal from '../components/animations/ScrollReveal'
 import ImageModal from '../components/gallery/ImageModal'
 import gallery from '../data/gallery'
 import { getActiveSorted } from '../utils/dataHelpers'
 import usePointerInteraction from '../hooks/usePointerInteraction'
 import { colors, shadows, sharedStyles } from '../styles/theme'
+
+const EASE_OUT = [0.22, 1, 0.36, 1]
 
 function getGridSpanClass(index) {
   const pattern = [
@@ -95,12 +99,12 @@ const styles = {
   },
 }
 
-function GalleryCard({ item, index, onSelect }) {
+function GalleryCard({ item, index, onSelect, shouldReduceMotion }) {
   const { ref, canInteract, handlers } = usePointerInteraction()
   const cleanCaption = item.caption.replace('Placeholder: ', '')
 
   return (
-    <button
+    <motion.button
       ref={ref}
       {...handlers}
       type="button"
@@ -108,6 +112,14 @@ function GalleryCard({ item, index, onSelect }) {
       aria-label={`View photo: ${cleanCaption}`}
       className={`ui-group ui-hover-surface ${getGridSpanClass(index)}`}
       style={styles.cardBtn}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{
+        duration: shouldReduceMotion ? 0 : 0.48,
+        delay: shouldReduceMotion ? 0 : (index % 2) * 0.06,
+        ease: EASE_OUT,
+      }}
     >
       <img
   src={item.image}
@@ -137,11 +149,12 @@ function GalleryCard({ item, index, onSelect }) {
           <Maximize2 size={14} />
         </span>
       </div>
-    </button>
+    </motion.button>
   )
 }
 
 export default function Gallery() {
+  const shouldReduceMotion = useReducedMotion()
   const allImages = useMemo(() => getActiveSorted(gallery), [])
   const [selectedIndex, setSelectedIndex] = useState(null)
 
@@ -171,15 +184,17 @@ export default function Gallery() {
         style={{ backgroundColor: colors.canvas, borderBottom: `1px solid ${colors.border}` }}
       >
         <div className="container-page">
-          <div style={{ maxWidth: '42rem' }}>
-            <span style={sharedStyles.eyebrow}>Campus Gallery</span>
-            <h1 className="r-h1-30-36" style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em', lineHeight: 1.2 }}>
-              Life at Firmware Technology Training
-            </h1>
-            <p className="r-lead-16-18" style={{ marginTop: '0.75rem', color: colors.secondary, lineHeight: 1.625 }}>
-              A look inside our classrooms, computer labs, workshops, and practical learning sessions.
-            </p>
-          </div>
+          <ScrollReveal duration={0.45} y={14}>
+            <div style={{ maxWidth: '42rem' }}>
+              <span style={sharedStyles.eyebrow}>Campus Gallery</span>
+              <h1 className="r-h1-30-36" style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em', lineHeight: 1.2 }}>
+                Life at Firmware Technology Training
+              </h1>
+              <p className="r-lead-16-18" style={{ marginTop: '0.75rem', color: colors.secondary, lineHeight: 1.625 }}>
+                A look inside our classrooms, computer labs, workshops, and practical learning sessions.
+              </p>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -193,28 +208,31 @@ export default function Gallery() {
                   item={item}
                   index={idx}
                   onSelect={setSelectedIndex}
+                  shouldReduceMotion={shouldReduceMotion}
                 />
               ))}
             </div>
           ) : (
-            <div
-              style={{
-                ...sharedStyles.surfaceCard,
-                border: `1px dashed ${colors.borderStrong}`,
-                padding: '3rem',
-                textAlign: 'center',
-              }}
-            >
-              <div style={{ ...sharedStyles.iconWell, height: '3rem', width: '3rem', marginInline: 'auto', marginBottom: '0.75rem' }}>
-                <ImageIcon size={22} aria-hidden="true" />
+            <ScrollReveal duration={0.42} y={12}>
+              <div
+                style={{
+                  ...sharedStyles.surfaceCard,
+                  border: `1px dashed ${colors.borderStrong}`,
+                  padding: '3rem',
+                  textAlign: 'center',
+                }}
+              >
+                <div style={{ ...sharedStyles.iconWell, height: '3rem', width: '3rem', marginInline: 'auto', marginBottom: '0.75rem' }}>
+                  <ImageIcon size={22} aria-hidden="true" />
+                </div>
+                <h2 style={{ fontSize: '1rem', fontWeight: 700, color: colors.ink }}>
+                  No gallery photos available yet
+                </h2>
+                <p style={{ marginTop: '0.25rem', fontSize: '0.875rem', color: colors.secondary }}>
+                  Campus and lab photographs will appear here once added.
+                </p>
               </div>
-              <h2 style={{ fontSize: '1rem', fontWeight: 700, color: colors.ink }}>
-                No gallery photos available yet
-              </h2>
-              <p style={{ marginTop: '0.25rem', fontSize: '0.875rem', color: colors.secondary }}>
-                Campus and lab photographs will appear here once added.
-              </p>
-            </div>
+            </ScrollReveal>
           )}
         </div>
       </section>
@@ -227,6 +245,9 @@ export default function Gallery() {
         onNext={handleNext}
         hasPrev={allImages.length > 1}
         hasNext={allImages.length > 1}
+        counterText={
+          selectedIndex !== null ? `${selectedIndex + 1} / ${allImages.length}` : ''
+        }
       />
     </div>
   )

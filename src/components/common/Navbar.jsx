@@ -1,12 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion'
 import { Phone, Mail, Menu, X, ArrowRight, MessageCircle } from 'lucide-react'
+import { MOTION_EASE } from '../animations/motionConfig'
 import institute from '../../data/institute'
 import { getWhatsAppUrl } from '../../utils/whatsapp'
 import { colors, fonts, sharedStyles } from '../../styles/theme'
-
-const NAV_EASE = [0.16, 1, 0.3, 1]
 
 const navLinks = [
   { name: 'Home', path: '/' },
@@ -91,6 +90,7 @@ const styles = {
     gap: '0.25rem',
   },
   desktopLinkBase: {
+    position: 'relative',
     display: 'inline-flex',
     alignItems: 'center',
     minHeight: '2.25rem',
@@ -194,6 +194,7 @@ export default function Navbar() {
   const [openPath, setOpenPath] = useState(null)
   const [isScrolled, setIsScrolled] = useState(false)
   const [logoError, setLogoError] = useState(false)
+  const menuToggleRef = useRef(null)
   const { pathname } = useLocation()
   const isHome = pathname === '/'
   const mobileMenuOpen = openPath === pathname
@@ -215,7 +216,10 @@ export default function Navbar() {
   useEffect(() => {
     if (!mobileMenuOpen) return undefined
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') closeMobileMenu()
+      if (e.key === 'Escape') {
+        closeMobileMenu()
+        menuToggleRef.current?.focus()
+      }
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
@@ -244,8 +248,8 @@ export default function Navbar() {
       initial={shouldReduceMotion ? false : { opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{
-        duration: shouldReduceMotion ? 0 : 0.7,
-        ease: NAV_EASE,
+        duration: shouldReduceMotion ? 0 : 0.45,
+        ease: MOTION_EASE,
       }}
     >
       <div className="container-page">
@@ -276,34 +280,51 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Navigation Links */}
-            <nav
-              className="show-md-flex"
-              style={styles.desktopNav}
-              aria-label="Main Navigation"
-            >
-              {navLinks.map((link) => (
-                <NavLink
-                  key={link.name}
-                  to={link.path}
-                  end={link.path === '/'}
-                  className="ui-hover-surface"
-                  style={({ isActive }) => ({
-                    ...styles.desktopLinkBase,
-                    '--ui-bg': isActive ? colors.primarySoft : 'transparent',
-                    '--ui-bg-hover': isActive ? colors.primarySoft : colors.canvas,
-                    '--ui-color': isActive ? colors.primary : 'rgb(15 23 42 / 0.85)',
-                    '--ui-color-hover': colors.primary,
-                    '--ui-border': 'transparent',
-                    '--ui-border-hover': 'transparent',
-                    backgroundColor: isActive ? colors.primarySoft : 'transparent',
-                    color: isActive ? colors.primary : 'rgb(15 23 42 / 0.85)',
-                    fontWeight: isActive ? 600 : 500,
-                  })}
-                >
-                  {link.name}
-                </NavLink>
-              ))}
-            </nav>
+            <LayoutGroup id="navbar-desktop-nav">
+              <nav
+                className="show-md-flex"
+                style={styles.desktopNav}
+                aria-label="Main Navigation"
+              >
+                {navLinks.map((link) => (
+                  <NavLink
+                    key={link.name}
+                    to={link.path}
+                    end={link.path === '/'}
+                    className="ui-hover-surface"
+                    style={({ isActive }) => ({
+                      ...styles.desktopLinkBase,
+                      '--ui-bg': 'transparent',
+                      '--ui-bg-hover': isActive ? colors.primarySoft : colors.canvas,
+                      '--ui-color': isActive ? colors.primary : 'rgb(15 23 42 / 0.85)',
+                      '--ui-color-hover': colors.primary,
+                      '--ui-border': 'transparent',
+                      '--ui-border-hover': 'transparent',
+                      color: isActive ? colors.primary : 'rgb(15 23 42 / 0.85)',
+                      fontWeight: isActive ? 600 : 500,
+                    })}
+                  >
+                    {({ isActive }) => (
+                      <>
+                        {isActive && (
+                          <motion.span
+                            layoutId="navbar-active-pill"
+                            className="nav-active-pill"
+                            aria-hidden="true"
+                            transition={
+                              shouldReduceMotion
+                                ? { duration: 0 }
+                                : { type: 'spring', stiffness: 420, damping: 34 }
+                            }
+                          />
+                        )}
+                        <span style={{ position: 'relative', zIndex: 1 }}>{link.name}</span>
+                      </>
+                    )}
+                  </NavLink>
+                ))}
+              </nav>
+            </LayoutGroup>
 
             {/* Desktop Right Action */}
             <div className="show-md-flex" style={styles.desktopCtaWrap}>
@@ -332,6 +353,7 @@ export default function Navbar() {
                 <span>Contact Us</span>
               </a>
               <button
+                ref={menuToggleRef}
                 type="button"
                 onClick={toggleMobileMenu}
                 className="ui-hover-surface"
@@ -357,7 +379,7 @@ export default function Navbar() {
                 initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
-                transition={{ duration: 0.18, ease: 'easeOut' }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: MOTION_EASE }}
                 className="hide-md"
                 style={{ ...styles.drawer, display: 'block' }}
               >
@@ -396,7 +418,7 @@ export default function Navbar() {
                   <div style={styles.drawerFooter}>
                     <div style={styles.contactGroup}>
                       <a
-                        href={`tel:${institute.phone}`}
+                        href={`tel:${institute.phone.replace(/\s+/g, '')}`}
                         className="ui-hover-surface"
                         style={styles.contactLink}
                       >

@@ -17,8 +17,11 @@ export default function MainLayout() {
   return (
     <div style={layoutStyle}>
       <ScrollToTop />
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <Navbar />
-      <main style={{ flex: 1 }}>
+      <main id="main-content" tabIndex={-1} style={{ flex: 1, outline: 'none' }}>
         <Outlet />
       </main>
       <Footer />

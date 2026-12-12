@@ -19,7 +19,7 @@ const categories = [
   { name: 'Cyber Security', slug: 'cyber-security' },
   { name: 'Design', slug: 'design' },
   { name: 'Hardware', slug: 'hardware' },
-  { name: 'Business-Analytics', slug: 'business-analytics' },
+  { name: 'Business Analytics', slug: 'business-analytics' },
 ]
 
 export default categories

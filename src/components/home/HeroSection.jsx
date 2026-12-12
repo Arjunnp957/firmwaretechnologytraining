@@ -1,8 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import { MOTION_EASE } from '../animations/motionConfig'
 import institute from '../../data/institute'
 import { colors } from '../../styles/theme'
-
-const HERO_EASE = [0.16, 1, 0.3, 1]
 
 const HERO_VIDEO_URL =
   'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_215831_c6a8989c-d716-4d8d-8745-e972a2eec711.mp4'
@@ -28,45 +27,37 @@ export default function HeroSection() {
       <div className="fv-hero-video-stage" aria-hidden="true">
         <motion.div
           className="fv-hero-video-frame"
-          initial={shouldReduceMotion ? false : { opacity: 0, scale: 1.05 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={shouldReduceMotion ? false : { scale: 1.02 }}
+          animate={{ scale: 1 }}
           transition={{
-            duration: shouldReduceMotion ? 0 : 1.8,
-            ease: HERO_EASE,
+            duration: shouldReduceMotion ? 0 : 0.75,
+            ease: MOTION_EASE,
           }}
         >
           <video
             className="fv-hero-video"
             src={HERO_VIDEO_URL}
-            autoPlay
+            autoPlay={!shouldReduceMotion}
             muted
             loop
             playsInline
+            preload="metadata"
           />
         </motion.div>
       </div>
 
       {/* Bottom Editorial Content over White Gradient */}
-      <motion.div
-        className="fv-hero-bottom"
-        initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{
-          duration: shouldReduceMotion ? 0 : 1,
-          delay: shouldReduceMotion ? 0 : 0.5,
-          ease: HERO_EASE,
-        }}
-      >
+      <div className="fv-hero-bottom">
         <div className="fv-hero-bottom-inner">
           <div style={styles.leftContent}>
             <motion.div
               className="fv-hero-subtitle"
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: shouldReduceMotion ? 0 : 0.8,
-                delay: shouldReduceMotion ? 0 : 0.6,
-                ease: HERO_EASE,
+                duration: shouldReduceMotion ? 0 : 0.45,
+                delay: shouldReduceMotion ? 0 : 0.05,
+                ease: MOTION_EASE,
               }}
             >
               <span className="fv-hero-subtitle-dot" aria-hidden="true" />
@@ -76,12 +67,12 @@ export default function HeroSection() {
             <motion.h1
               id="hero-heading"
               className="fv-hero-heading"
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: shouldReduceMotion ? 0 : 0.8,
-                delay: shouldReduceMotion ? 0 : 0.8,
-                ease: HERO_EASE,
+                duration: shouldReduceMotion ? 0 : 0.5,
+                delay: shouldReduceMotion ? 0 : 0.1,
+                ease: MOTION_EASE,
               }}
             >
               Learn Technology,
@@ -93,12 +84,12 @@ export default function HeroSection() {
           <motion.div
             className="fv-hero-tags"
             aria-label="Key training tracks"
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
-              duration: shouldReduceMotion ? 0 : 0.8,
-              delay: shouldReduceMotion ? 0 : 1,
-              ease: HERO_EASE,
+              duration: shouldReduceMotion ? 0 : 0.45,
+              delay: shouldReduceMotion ? 0 : 0.16,
+              ease: MOTION_EASE,
             }}
           >
             {DOMAIN_TAGS.map((tag) => (
@@ -108,7 +99,7 @@ export default function HeroSection() {
             ))}
           </motion.div>
         </div>
-      </motion.div>
+      </div>
     </section>
   )
 }
