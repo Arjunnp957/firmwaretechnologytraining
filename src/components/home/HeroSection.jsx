@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { MOTION_EASE } from '../animations/motionConfig'
 import institute from '../../data/institute'
@@ -24,22 +24,41 @@ export default function HeroSection() {
   const videoRef = useRef(null)
   const [videoFailed, setVideoFailed] = useState(false)
 
-  useEffect(() => {
+  const attemptPlay = useCallback(() => {
     const video = videoRef.current
     if (!video || videoFailed) return
 
-    // Ensure mobile browsers (especially iOS Safari) treat the video as muted & inline before playback.
+    // Enforce muted & inline DOM properties synchronously for iOS Safari / Android Chrome autoplay.
     video.defaultMuted = true
     video.muted = true
     video.playsInline = true
+    video.setAttribute('muted', '')
+    video.setAttribute('playsinline', '')
+    video.setAttribute('webkit-playsinline', '')
 
-    if (!shouldReduceMotion) {
-      const playPromise = video.play()
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => {})
-      }
+    if (!video.paused) return
+
+    const playPromise = video.play()
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {})
     }
-  }, [shouldReduceMotion, videoFailed])
+  }, [videoFailed])
+
+  useEffect(() => {
+    if (videoFailed) return undefined
+    attemptPlay()
+
+    const handleResume = () => attemptPlay()
+    window.addEventListener('touchstart', handleResume, { passive: true, once: true })
+    window.addEventListener('pointerdown', handleResume, { passive: true, once: true })
+    document.addEventListener('visibilitychange', handleResume)
+
+    return () => {
+      window.removeEventListener('touchstart', handleResume)
+      window.removeEventListener('pointerdown', handleResume)
+      document.removeEventListener('visibilitychange', handleResume)
+    }
+  }, [attemptPlay, videoFailed])
 
   return (
     <section aria-labelledby="hero-heading" className="fv-hero">
@@ -59,11 +78,14 @@ export default function HeroSection() {
               ref={videoRef}
               className="fv-hero-video"
               src={HERO_VIDEO_URL}
-              autoPlay={!shouldReduceMotion}
+              autoPlay
               muted
               loop
               playsInline
+              disablePictureInPicture
               preload="auto"
+              onLoadedData={attemptPlay}
+              onCanPlay={attemptPlay}
               onError={() => setVideoFailed(true)}
             />
           ) : (
