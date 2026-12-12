@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { MOTION_EASE } from '../animations/motionConfig'
 import institute from '../../data/institute'
@@ -20,6 +21,25 @@ const styles = {
 
 export default function HeroSection() {
   const shouldReduceMotion = Boolean(useReducedMotion())
+  const videoRef = useRef(null)
+  const [videoFailed, setVideoFailed] = useState(false)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video || videoFailed) return
+
+    // Ensure mobile browsers (especially iOS Safari) treat the video as muted & inline before playback.
+    video.defaultMuted = true
+    video.muted = true
+    video.playsInline = true
+
+    if (!shouldReduceMotion) {
+      const playPromise = video.play()
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {})
+      }
+    }
+  }, [shouldReduceMotion, videoFailed])
 
   return (
     <section aria-labelledby="hero-heading" className="fv-hero">
@@ -34,15 +54,27 @@ export default function HeroSection() {
             ease: MOTION_EASE,
           }}
         >
-          <video
-            className="fv-hero-video"
-            src={HERO_VIDEO_URL}
-            autoPlay={!shouldReduceMotion}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-          />
+          {!videoFailed ? (
+            <video
+              ref={videoRef}
+              className="fv-hero-video"
+              src={HERO_VIDEO_URL}
+              autoPlay={!shouldReduceMotion}
+              muted
+              loop
+              playsInline
+              preload="auto"
+              onError={() => setVideoFailed(true)}
+            />
+          ) : (
+            <img
+              src="/images/hero-student.webp"
+              alt=""
+              className="fv-hero-video"
+              loading="eager"
+              decoding="async"
+            />
+          )}
         </motion.div>
       </div>
 
