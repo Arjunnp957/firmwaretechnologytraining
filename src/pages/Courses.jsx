@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import {
   Search,
@@ -12,14 +12,16 @@ import {
   FolderGit2,
   BookOpen,
 } from 'lucide-react'
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion'
+import { LayoutGroup, motion, useReducedMotion } from 'framer-motion'
 import SEO from '../components/common/SEO'
+import ScrollReveal from '../components/animations/ScrollReveal'
+import { MOTION_EASE } from '../components/animations/motionConfig'
 import { getActiveCourses, getCategoryName, getCourseThumbnailDimensions } from '../utils/courseHelpers'
 import categories from '../data/categories'
 import { getWhatsAppUrl } from '../utils/whatsapp'
 import { colors, shadows, sharedStyles } from '../styles/theme'
 
-const EASE_OUT = [0.22, 1, 0.36, 1]
+const EASE_OUT = MOTION_EASE
 
 const styles = {
   filterCard: {
@@ -38,7 +40,7 @@ const styles = {
     fontWeight: 600,
     textTransform: 'uppercase',
     letterSpacing: '0.05em',
-    color: colors.muted,
+    color: colors.secondary,
     marginBottom: '0.25rem',
   },
   compactInput: {
@@ -156,15 +158,13 @@ function CatalogCourseCard({ course, index, shouldReduceMotion }) {
     <motion.div
       layout={!shouldReduceMotion ? 'position' : false}
       className="courses-card-wrap"
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
-      viewport={{ once: true, amount: 0.08 }}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={{
-        duration: shouldReduceMotion ? 0.01 : 0.38,
-        delay: shouldReduceMotion ? 0 : Math.min(index, 5) * 0.045,
+        duration: shouldReduceMotion ? 0 : 0.3,
+        delay: shouldReduceMotion ? 0 : Math.min(index, 5) * 0.035,
         ease: EASE_OUT,
-        layout: { duration: shouldReduceMotion ? 0 : 0.25, ease: EASE_OUT },
+        layout: { duration: shouldReduceMotion ? 0 : 0.22, ease: EASE_OUT },
       }}
     >
       <article className="courses-card">
@@ -341,6 +341,42 @@ export default function Courses() {
   const activeCategoryName =
     selectedCategory === 'all' ? 'All Programs' : getCategoryName(selectedCategory)
 
+  const categoryTabs = useMemo(
+    () => [
+      { id: 'all', label: `All Courses (${allCourses.length})` },
+      ...categories
+        .filter((cat) => (categoryCounts[cat.slug] || 0) > 0)
+        .map((cat) => ({
+          id: cat.slug,
+          label: `${cat.name} (${categoryCounts[cat.slug]})`,
+        })),
+    ],
+    [allCourses.length, categoryCounts]
+  )
+  const tabRefs = useRef([])
+
+  const handleCategoryTabKeyDown = (e, idx) => {
+    const count = categoryTabs.length
+    if (count === 0) return
+
+    let nextIndex = -1
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      nextIndex = (idx + 1) % count
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      nextIndex = (idx - 1 + count) % count
+    } else if (e.key === 'Home') {
+      nextIndex = 0
+    } else if (e.key === 'End') {
+      nextIndex = count - 1
+    }
+
+    if (nextIndex !== -1) {
+      e.preventDefault()
+      setSelectedCategory(categoryTabs[nextIndex].id)
+      tabRefs.current[nextIndex]?.focus()
+    }
+  }
+
   return (
     <div>
       <SEO
@@ -431,6 +467,9 @@ export default function Courses() {
                   <input
                     id="course-search"
                     type="text"
+                    inputMode="search"
+                    enterKeyHint="search"
+                    autoComplete="off"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     placeholder="Search courses or skills..."
@@ -511,40 +550,23 @@ export default function Courses() {
               </div>
 
               <LayoutGroup id="courses-category-tabs">
-                <div className="r-filter-chips" role="group" aria-label="Course categories">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedCategory('all')}
-                    aria-pressed={selectedCategory === 'all'}
-                    className="courses-cat-chip"
-                  >
-                    {selectedCategory === 'all' && (
-                      <motion.span
-                        layoutId="active-category-pill"
-                        aria-hidden="true"
-                        className="courses-cat-pill-bg"
-                        transition={
-                          shouldReduceMotion
-                            ? { duration: 0 }
-                            : { type: 'spring', stiffness: 420, damping: 34 }
-                        }
-                      />
-                    )}
-                    <span className="courses-cat-chip-label">
-                      All Courses ({allCourses.length})
-                    </span>
-                  </button>
-
-                  {categories.map((cat) => {
-                    const count = categoryCounts[cat.slug] || 0
-                    if (count === 0) return null
-                    const isActive = selectedCategory === cat.slug
+                <div className="r-filter-chips" role="tablist" aria-label="Course categories">
+                  {categoryTabs.map((tab, idx) => {
+                    const isActive = selectedCategory === tab.id
                     return (
                       <button
-                        key={cat.slug}
+                        key={tab.id}
+                        id={`course-tab-${tab.id}`}
+                        ref={(el) => {
+                          tabRefs.current[idx] = el
+                        }}
                         type="button"
-                        onClick={() => setSelectedCategory(cat.slug)}
-                        aria-pressed={isActive}
+                        role="tab"
+                        aria-selected={isActive}
+                        aria-controls="courses-tabpanel"
+                        tabIndex={isActive ? 0 : -1}
+                        onClick={() => setSelectedCategory(tab.id)}
+                        onKeyDown={(e) => handleCategoryTabKeyDown(e, idx)}
                         className="courses-cat-chip"
                       >
                         {isActive && (
@@ -559,9 +581,7 @@ export default function Courses() {
                             }
                           />
                         )}
-                        <span className="courses-cat-chip-label">
-                          {cat.name} ({count})
-                        </span>
+                        <span className="courses-cat-chip-label">{tab.label}</span>
                       </button>
                     )
                   })}
@@ -571,42 +591,48 @@ export default function Courses() {
           </motion.div>
 
           {/* Results Summary */}
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '0.5rem',
-              marginBottom: '1.125rem',
-            }}
-          >
-            <p style={{ fontSize: '0.875rem', color: colors.secondary }} aria-live="polite">
-              Showing{' '}
-              <span style={{ fontWeight: 600, color: colors.ink }}>
-                {filteredCourses.length}
-              </span>{' '}
-              of {allCourses.length} {allCourses.length === 1 ? 'program' : 'programs'}
-              {selectedCategory !== 'all' ? ` in ${activeCategoryName}` : ''}
-            </p>
+          <ScrollReveal duration={0.42} delay={0.1} y={10} amount={0.1}>
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '0.5rem',
+                marginBottom: '1.125rem',
+              }}
+            >
+              <p style={{ fontSize: '0.875rem', color: colors.secondary }} aria-live="polite">
+                Showing{' '}
+                <span style={{ fontWeight: 600, color: colors.ink }}>
+                  {filteredCourses.length}
+                </span>{' '}
+                of {allCourses.length} {allCourses.length === 1 ? 'program' : 'programs'}
+                {selectedCategory !== 'all' ? ` in ${activeCategoryName}` : ''}
+              </p>
 
-            {hasActiveFilters && (
-              <button
-                type="button"
-                onClick={handleResetFilters}
-                className="ui-hover-surface"
-                style={styles.resetLinkBtn}
-              >
-                <RotateCcw size={13} aria-hidden="true" />
-                <span>Clear all filters</span>
-              </button>
-            )}
-          </div>
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={handleResetFilters}
+                  className="ui-hover-surface"
+                  style={styles.resetLinkBtn}
+                >
+                  <RotateCcw size={13} aria-hidden="true" />
+                  <span>Clear all filters</span>
+                </button>
+              )}
+            </div>
+          </ScrollReveal>
 
           {/* Course Grid / Empty State */}
-          {filteredCourses.length > 0 ? (
-            <div className="r-grid-2-md-3-lg" style={{ gap: '1.25rem' }}>
-              <AnimatePresence mode="popLayout" initial={false}>
+          <div
+            id="courses-tabpanel"
+            role="tabpanel"
+            aria-labelledby={`course-tab-${selectedCategory}`}
+          >
+            {filteredCourses.length > 0 ? (
+              <div className="r-grid-2-md-3-lg" style={{ gap: '1.25rem' }}>
                 {filteredCourses.map((course, idx) => (
                   <CatalogCourseCard
                     key={course.id}
@@ -615,60 +641,60 @@ export default function Courses() {
                     shouldReduceMotion={shouldReduceMotion}
                   />
                 ))}
-              </AnimatePresence>
-            </div>
-          ) : (
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.25, ease: EASE_OUT }}
-              style={{
-                ...sharedStyles.surfaceCard,
-                border: `1px dashed ${colors.borderStrong}`,
-                padding: '2.75rem 1.5rem',
-                textAlign: 'center',
-                marginBlock: '0.75rem',
-              }}
-            >
-              <div
-                style={{
-                  ...sharedStyles.iconWell,
-                  height: '3rem',
-                  width: '3rem',
-                  marginInline: 'auto',
-                  marginBottom: '1rem',
-                }}
-              >
-                <Search size={22} aria-hidden="true" />
               </div>
-              <h2 style={{ fontSize: '1.125rem', fontWeight: 700, color: colors.ink }}>
-                No courses found matching your filters
-              </h2>
-              <p
+            ) : (
+              <motion.div
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.25, ease: EASE_OUT }}
                 style={{
-                  marginTop: '0.5rem',
-                  fontSize: '0.875rem',
-                  color: colors.secondary,
-                  maxWidth: '28rem',
-                  marginInline: 'auto',
-                  lineHeight: 1.625,
+                  ...sharedStyles.surfaceCard,
+                  border: `1px dashed ${colors.borderStrong}`,
+                  padding: '2.75rem 1.5rem',
+                  textAlign: 'center',
+                  marginBlock: '0.75rem',
                 }}
               >
-                {searchTerm.trim()
-                  ? `We couldn't find any programs matching "${searchTerm.trim()}". Try searching another skill like Python, React, or Cloud, or reset your filters.`
-                  : 'Try selecting a different skill level or switching back to All Courses.'}
-              </p>
-              <button
-                type="button"
-                onClick={handleResetFilters}
-                className="ui-btn"
-                style={{ ...sharedStyles.btnPrimary, marginTop: '1.25rem' }}
-              >
-                <RotateCcw size={15} aria-hidden="true" />
-                <span>Reset All Filters</span>
-              </button>
-            </motion.div>
-          )}
+                <div
+                  style={{
+                    ...sharedStyles.iconWell,
+                    height: '3rem',
+                    width: '3rem',
+                    marginInline: 'auto',
+                    marginBottom: '1rem',
+                  }}
+                >
+                  <Search size={22} aria-hidden="true" />
+                </div>
+                <h2 style={{ fontSize: '1.125rem', fontWeight: 700, color: colors.ink }}>
+                  No courses found matching your filters
+                </h2>
+                <p
+                  style={{
+                    marginTop: '0.5rem',
+                    fontSize: '0.875rem',
+                    color: colors.secondary,
+                    maxWidth: '28rem',
+                    marginInline: 'auto',
+                    lineHeight: 1.625,
+                  }}
+                >
+                  {searchTerm.trim()
+                    ? `We couldn't find any programs matching "${searchTerm.trim()}". Try searching another skill like Python, React, or Cloud, or reset your filters.`
+                    : 'Try selecting a different skill level or switching back to All Courses.'}
+                </p>
+                <button
+                  type="button"
+                  onClick={handleResetFilters}
+                  className="ui-btn"
+                  style={{ ...sharedStyles.btnPrimary, marginTop: '1.25rem' }}
+                >
+                  <RotateCcw size={15} aria-hidden="true" />
+                  <span>Reset All Filters</span>
+                </button>
+              </motion.div>
+            )}
+          </div>
         </div>
       </section>
     </div>

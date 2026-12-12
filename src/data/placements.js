@@ -35,7 +35,7 @@ export const hiringPartners = [
 ]
 
 export const achievements = [
-  { id: 1, studentName: 'Abhishek M', companyName: 'TCS', jobRole: 'Associate', year: 2026, image: '/images/partners/i1.png', width: 1254, height: 1254, permissionGranted: true, isPublished: true },
-  { id: 2, studentName: 'Gopika K', companyName: 'Cisco', jobRole: 'DevOps Engineer', year: 2026, image: '/images/partners/i2.png', width: 1254, height: 1254, permissionGranted: true, isPublished: true },
-  { id: 3, studentName: 'Anusree M', companyName: 'Dell', jobRole: 'Senior Analyst', year: 2026, image: '/images/partners/i3.png', width: 1254, height: 1254, permissionGranted: true, isPublished: true },
+  { id: 1, studentName: 'Abhishek M', companyName: 'TCS', jobRole: 'Associate', year: 2026, image: '/images/partners/i1.jpg', width: 1254, height: 1254, permissionGranted: true, isPublished: true },
+  { id: 2, studentName: 'Gopika K', companyName: 'Cisco', jobRole: 'DevOps Engineer', year: 2026, image: '/images/partners/i2.jpg', width: 1254, height: 1254, permissionGranted: true, isPublished: true },
+  { id: 3, studentName: 'Anusree M', companyName: 'Dell', jobRole: 'Senior Analyst', year: 2026, image: '/images/partners/i3.jpg', width: 1254, height: 1254, permissionGranted: true, isPublished: true },
 ]

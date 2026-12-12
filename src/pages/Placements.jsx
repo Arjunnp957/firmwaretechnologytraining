@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 import SEO from '../components/common/SEO'
+import ScrollReveal from '../components/animations/ScrollReveal'
 import institute from '../data/institute'
 import {
   getActivePartners,
@@ -89,11 +90,11 @@ const styles = {
   phaseCard: {
     borderRadius: '1rem',
     border: `1px solid ${colors.border}`,
-    backgroundColor: 'rgb(248 250 252 / 0.6)',
-    padding: '1.25rem',
+    backgroundColor: colors.canvas,
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'space-between',
+    transition: 'border-color 200ms ease, box-shadow 200ms ease',
   },
 }
 
@@ -117,7 +118,7 @@ function StudentProfileCard({ item, idx, shouldReduceMotion }) {
       viewport={{ once: true, amount: 0.15 }}
       transition={{
         duration: shouldReduceMotion ? 0 : 0.4,
-        delay: shouldReduceMotion ? 0 : Math.min(idx, 4) * 0.045,
+        delay: shouldReduceMotion ? 0 : (idx % 5) * 0.045,
         ease: EASE_OUT,
       }}
     >
@@ -236,15 +237,17 @@ export default function Placements() {
         style={{ backgroundColor: colors.canvas, borderBottom: `1px solid ${colors.border}` }}
       >
         <div className="sp-container">
-          <div style={{ maxWidth: '48rem' }}>
-            <span style={sharedStyles.eyebrow}>Career Services</span>
-            <h1 className="r-h1-30-36" style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em', lineHeight: 1.2 }}>
-              Placement Assistance &amp; Career Support
-            </h1>
-            <p className="r-lead-16-18" style={{ marginTop: '0.875rem', color: colors.secondary, lineHeight: 1.625 }}>
-              Structured career preparation, portfolio reviews, and interview readiness designed to help students transition into technical roles.
-            </p>
-          </div>
+          <ScrollReveal duration={0.45} y={14}>
+            <div style={{ maxWidth: '48rem' }}>
+              <span style={sharedStyles.eyebrow}>Career Services</span>
+              <h1 className="r-h1-30-36" style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em', lineHeight: 1.2 }}>
+                Placement Assistance &amp; Career Support
+              </h1>
+              <p className="r-lead-16-18" style={{ marginTop: '0.875rem', color: colors.secondary, lineHeight: 1.625 }}>
+                Structured career preparation, portfolio reviews, and interview readiness designed to help students transition into technical roles.
+              </p>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -255,19 +258,21 @@ export default function Placements() {
         style={{ backgroundColor: colors.surface, borderBottom: `1px solid ${colors.border}` }}
       >
         <div className="sp-container">
-          <div style={{ maxWidth: '42rem', marginBottom: '1.75rem' }}>
-            <span style={sharedStyles.eyebrow}>Placement Highlights</span>
-            <h2
-              id="recent-placements-heading"
-              className="r-h2-24-30"
-              style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em' }}
-            >
-              Recent Student Placements
-            </h2>
-            <p className="r-body-14-16" style={{ marginTop: '0.625rem', color: colors.secondary, lineHeight: 1.625 }}>
-              Published alumni placement updates shared with student permission.
-            </p>
-          </div>
+          <ScrollReveal duration={0.45} y={14}>
+            <div style={{ maxWidth: '42rem', marginBottom: '1.75rem' }}>
+              <span style={sharedStyles.eyebrow}>Placement Highlights</span>
+              <h2
+                id="recent-placements-heading"
+                className="r-h2-24-30"
+                style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em' }}
+              >
+                Recent Student Placements
+              </h2>
+              <p className="r-body-14-16" style={{ marginTop: '0.625rem', color: colors.secondary, lineHeight: 1.625 }}>
+                Published alumni placement updates shared with student permission.
+              </p>
+            </div>
+          </ScrollReveal>
 
           {achievements.length > 0 ? (
             <div className="sp-grid">
@@ -281,24 +286,26 @@ export default function Placements() {
               ))}
             </div>
           ) : (
-            <div
-              style={{
-                ...sharedStyles.surfaceCard,
-                border: `1px dashed ${colors.borderStrong}`,
-                padding: '2.5rem',
-                textAlign: 'center',
-              }}
-            >
-              <div style={{ ...sharedStyles.iconWell, height: '2.75rem', width: '2.75rem', marginInline: 'auto', marginBottom: '0.75rem' }}>
-                <Briefcase size={20} aria-hidden="true" />
+            <ScrollReveal duration={0.42} y={12}>
+              <div
+                style={{
+                  ...sharedStyles.surfaceCard,
+                  border: `1px dashed ${colors.borderStrong}`,
+                  padding: '2.5rem',
+                  textAlign: 'center',
+                }}
+              >
+                <div style={{ ...sharedStyles.iconWell, height: '2.75rem', width: '2.75rem', marginInline: 'auto', marginBottom: '0.75rem' }}>
+                  <Briefcase size={20} aria-hidden="true" />
+                </div>
+                <h3 style={{ fontSize: '1rem', fontWeight: 700, color: colors.ink }}>
+                  No placement records published yet
+                </h3>
+                <p style={{ marginTop: '0.375rem', fontSize: '0.875rem', color: colors.secondary, maxWidth: '28rem', marginInline: 'auto' }}>
+                  Verified alumni placement highlights will appear here once published. Contact our admissions desk for recent batch details.
+                </p>
               </div>
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: colors.ink }}>
-                No placement records published yet
-              </h3>
-              <p style={{ marginTop: '0.375rem', fontSize: '0.875rem', color: colors.secondary, maxWidth: '28rem', marginInline: 'auto' }}>
-                Verified alumni placement highlights will appear here once published. Contact our admissions desk for recent batch details.
-              </p>
-            </div>
+            </ScrollReveal>
           )}
         </div>
       </section>
@@ -309,35 +316,41 @@ export default function Placements() {
         style={{ backgroundColor: colors.canvas, borderBottom: `1px solid ${colors.border}` }}
       >
         <div className="sp-container">
-          <div style={{ maxWidth: '42rem', marginBottom: '1.75rem' }}>
-            <span style={sharedStyles.eyebrow}>Hiring Network</span>
-            <h2 className="r-h2-24-30" style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em' }}>
-              Companies &amp; Recruiting Organizations
-            </h2>
-            <p className="r-body-14-16" style={{ marginTop: '0.625rem', color: colors.secondary, lineHeight: 1.625 }}>
-              Organizations across software, IT infrastructure, and technology services.
-            </p>
-          </div>
+          <ScrollReveal duration={0.45} y={14}>
+            <div style={{ maxWidth: '42rem', marginBottom: '1.75rem' }}>
+              <span style={sharedStyles.eyebrow}>Hiring Network</span>
+              <h2 className="r-h2-24-30" style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em' }}>
+                Companies &amp; Recruiting Organizations
+              </h2>
+              <p className="r-body-14-16" style={{ marginTop: '0.625rem', color: colors.secondary, lineHeight: 1.625 }}>
+                Organizations across software, IT infrastructure, and technology services.
+              </p>
+            </div>
+          </ScrollReveal>
 
           {partners.length > 0 ? (
             <div className="r-partners-grid" style={{ gap: '1rem' }}>
-              {partners.map((partner) => (
-                <HiringPartnerCard key={partner.id} partner={partner} />
+              {partners.map((partner, idx) => (
+                <ScrollReveal key={partner.id} delay={idx * 0.05} duration={0.42} y={12}>
+                  <HiringPartnerCard partner={partner} />
+                </ScrollReveal>
               ))}
             </div>
           ) : (
-            <div
-              style={{
-                ...sharedStyles.surfaceCard,
-                border: `1px dashed ${colors.borderStrong}`,
-                padding: '2rem',
-                textAlign: 'center',
-              }}
-            >
-              <p style={{ fontSize: '0.875rem', color: colors.secondary }}>
-                Active recruiting organization listings are currently being updated.
-              </p>
-            </div>
+            <ScrollReveal duration={0.42} y={12}>
+              <div
+                style={{
+                  ...sharedStyles.surfaceCard,
+                  border: `1px dashed ${colors.borderStrong}`,
+                  padding: '2rem',
+                  textAlign: 'center',
+                }}
+              >
+                <p style={{ fontSize: '0.875rem', color: colors.secondary }}>
+                  Active recruiting organization listings are currently being updated.
+                </p>
+              </div>
+            </ScrollReveal>
           )}
         </div>
       </section>
@@ -348,85 +361,91 @@ export default function Placements() {
         style={{ backgroundColor: colors.surface, borderBottom: `1px solid ${colors.border}` }}
       >
         <div className="sp-container">
-          <div style={{ maxWidth: '42rem', marginBottom: '1.75rem' }}>
-            <span style={sharedStyles.eyebrow}>Career Preparation</span>
-            <h2 className="r-h2-24-30" style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em' }}>
-              How Our Placement Cell Prepares You
-            </h2>
-            <p className="r-body-14-16" style={{ marginTop: '0.625rem', color: colors.secondary, lineHeight: 1.625 }}>
-              A four-step preparation workflow that supports students from project completion through job interviews.
-            </p>
-          </div>
+          <ScrollReveal duration={0.45} y={14}>
+            <div style={{ maxWidth: '42rem', marginBottom: '1.75rem' }}>
+              <span style={sharedStyles.eyebrow}>Career Preparation</span>
+              <h2 className="r-h2-24-30" style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em' }}>
+                How Our Placement Cell Prepares You
+              </h2>
+              <p className="r-body-14-16" style={{ marginTop: '0.625rem', color: colors.secondary, lineHeight: 1.625 }}>
+                A four-step preparation workflow that supports students from project completion through job interviews.
+              </p>
+            </div>
+          </ScrollReveal>
 
           <div className="r-grid-2-sm-4-lg" style={{ gap: '1.125rem' }}>
-            {preparationPhases.map((phase) => {
+            {preparationPhases.map((phase, idx) => {
               const Icon = phase.icon
               return (
-                <div key={phase.step} style={styles.phaseCard}>
-                  <div>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
-                      <div style={sharedStyles.iconWell}>
-                        <Icon size={20} aria-hidden="true" />
+                <ScrollReveal key={phase.step} delay={idx * 0.07} duration={0.48} y={16}>
+                  <div className="ui-hover-card-blue r-card-pad" style={{ ...styles.phaseCard, height: '100%' }}>
+                    <div>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+                        <div style={sharedStyles.iconWell}>
+                          <Icon size={20} aria-hidden="true" />
+                        </div>
+                        <span
+                          style={{
+                            ...sharedStyles.monoLabel,
+                            color: colors.primary,
+                            backgroundColor: colors.primarySoft,
+                            padding: '0.25rem 0.625rem',
+                            borderRadius: '0.375rem',
+                          }}
+                        >
+                          PHASE {phase.step}
+                        </span>
                       </div>
-                      <span
-                        style={{
-                          ...sharedStyles.monoLabel,
-                          color: colors.primary,
-                          backgroundColor: colors.primarySoft,
-                          padding: '0.25rem 0.625rem',
-                          borderRadius: '0.375rem',
-                        }}
-                      >
-                        PHASE {phase.step}
-                      </span>
+                      <h3 style={{ marginTop: '1.25rem', fontSize: '1rem', fontWeight: 700, color: colors.ink }}>
+                        {phase.title}
+                      </h3>
+                      <p style={{ marginTop: '0.5rem', fontSize: '0.875rem', color: colors.secondary, lineHeight: 1.625 }}>
+                        {phase.description}
+                      </p>
                     </div>
-                    <h3 style={{ marginTop: '1.25rem', fontSize: '1rem', fontWeight: 700, color: colors.ink }}>
-                      {phase.title}
-                    </h3>
-                    <p style={{ marginTop: '0.5rem', fontSize: '0.875rem', color: colors.secondary, lineHeight: 1.625 }}>
-                      {phase.description}
-                    </p>
                   </div>
-                </div>
+                </ScrollReveal>
               )
             })}
           </div>
 
           {/* Employer Connect */}
-          <div
-            className="r-section-header r-card-pad-lg"
-            style={{
-              marginTop: '1.75rem',
-              borderRadius: '1rem',
-              border: `1px solid ${colors.border}`,
-              backgroundColor: colors.canvas,
-              alignItems: 'center',
-            }}
-          >
-            <div style={{ maxWidth: '42rem' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em', color: colors.primary }}>
-                <Handshake size={15} aria-hidden="true" />
-                <span>For Employers</span>
-              </div>
-              <h3 style={{ marginTop: '0.5rem', fontSize: '1.25rem', fontWeight: 700, color: colors.ink }}>
-                Looking to Hire Trained Tech Candidates?
-              </h3>
-              <p style={{ marginTop: '0.375rem', fontSize: '0.875rem', color: colors.secondary, lineHeight: 1.625 }}>
-                Connect with our placement cell to coordinate technical hiring discussions for trained learners across software, cloud, networking, and IT support tracks.
-              </p>
-            </div>
-
-            <a
-              href={employerWhatsAppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ui-btn"
-              style={{ ...sharedStyles.btnSecondaryWhatsapp, flexShrink: 0, alignSelf: 'flex-start' }}
+          <ScrollReveal duration={0.48} delay={0.08} y={14}>
+            <div
+              className="r-section-header r-card-pad-lg"
+              style={{
+                marginTop: '1.75rem',
+                borderRadius: '1rem',
+                border: `1px solid ${colors.border}`,
+                backgroundColor: colors.canvas,
+                alignItems: 'center',
+              }}
             >
-              <MessageCircle size={16} aria-hidden="true" />
-              <span>Connect on WhatsApp</span>
-            </a>
-          </div>
+              <div style={{ maxWidth: '42rem' }}>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em', color: colors.primary }}>
+                  <Handshake size={15} aria-hidden="true" />
+                  <span>For Employers</span>
+                </div>
+                <h3 style={{ marginTop: '0.5rem', fontSize: '1.25rem', fontWeight: 700, color: colors.ink }}>
+                  Looking to Hire Trained Tech Candidates?
+                </h3>
+                <p style={{ marginTop: '0.375rem', fontSize: '0.875rem', color: colors.secondary, lineHeight: 1.625 }}>
+                  Connect with our placement cell to coordinate technical hiring discussions for trained learners across software, cloud, networking, and IT support tracks.
+                </p>
+              </div>
+
+              <a
+                href={employerWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ui-btn"
+                style={{ ...sharedStyles.btnSecondaryWhatsapp, flexShrink: 0, alignSelf: 'flex-start' }}
+              >
+                <MessageCircle size={16} aria-hidden="true" />
+                <span>Connect on WhatsApp</span>
+              </a>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
     </div>

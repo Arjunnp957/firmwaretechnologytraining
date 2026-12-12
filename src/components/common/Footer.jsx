@@ -322,7 +322,7 @@ export default function Footer() {
 
           {/* Column 2: Quick Links */}
           <div className="r-lg-col-span-2">
-            <h3 style={styles.colHeading}>Navigation</h3>
+            <h2 style={styles.colHeading}>Navigation</h2>
             <ul style={styles.linkList}>
               {quickLinks.map((link) => (
                 <li key={link.path}>
@@ -340,7 +340,7 @@ export default function Footer() {
 
           {/* Column 3: Featured Programs */}
           <div className="r-lg-col-span-3">
-            <h3 style={styles.colHeading}>Featured Programs</h3>
+            <h2 style={styles.colHeading}>Featured Programs</h2>
             <ul style={styles.linkList}>
               {featuredCourses.map((course) => (
                 <li key={course.id}>
@@ -373,7 +373,7 @@ export default function Footer() {
 
           {/* Column 4: Verified Contact Details */}
           <div id="contact-details" className="r-lg-col-span-3">
-            <h3 style={styles.colHeading}>Contact</h3>
+            <h2 style={styles.colHeading}>Contact</h2>
             <div style={styles.contactList}>
               <div style={styles.contactRow}>
                 <MapPin
@@ -414,7 +414,7 @@ export default function Footer() {
                 />
                 <div style={{ display: 'flex', flexDirection: 'column' }}>
                   <a
-                    href={`tel:${institute.phone}`}
+                    href={`tel:${institute.phone.replace(/\s+/g, '')}`}
                     className="ui-hover-surface focus-outline-white"
                     style={{
                       ...styles.navLinkItem,
@@ -427,7 +427,7 @@ export default function Footer() {
                   </a>
                   {institute.alternatePhone && (
                     <a
-                      href={`tel:${institute.alternatePhone}`}
+                      href={`tel:${institute.alternatePhone.replace(/\s+/g, '')}`}
                       className="ui-hover-surface focus-outline-white"
                       style={styles.navLinkItem}
                     >

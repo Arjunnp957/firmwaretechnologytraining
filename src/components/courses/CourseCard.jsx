@@ -121,7 +121,7 @@ const styles = {
 }
 
 export default function CourseCard({ course }) {
-  const { ref, canInteract, handlers } = usePointerInteraction({ maxTilt: 2.5 })
+  const { ref, canInteract, handlers } = usePointerInteraction()
   const categoryName = getCategoryName(course.category)
   const thumbnailDimensions = getCourseThumbnailDimensions(course.thumbnail)
   const courseWhatsAppUrl = getWhatsAppUrl(
@@ -131,10 +131,9 @@ export default function CourseCard({ course }) {
   const interactiveStyle = canInteract
     ? {
         ...styles.article,
-        transform:
-          'perspective(1200px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(calc(var(--hover-active, 0) * -3px))',
+        transform: 'translateY(calc(var(--hover-active, 0) * -3px))',
         transition:
-          'transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, border-color 200ms ease',
+          'transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, border-color 200ms ease',
       }
     : styles.article
 
@@ -143,10 +142,14 @@ export default function CourseCard({ course }) {
       ref={ref}
       {...handlers}
       style={interactiveStyle}
-      className="ui-hover-card ui-group"
+      className="course-spotlight-card ui-hover-card-blue ui-group"
     >
-      {/* Soft Cursor-Following Spotlight */}
-      {canInteract && <div aria-hidden="true" style={styles.spotlight} />}
+      {/* Soft Cursor / Focus Spotlight */}
+      <div
+        aria-hidden="true"
+        className="course-spotlight-layer"
+        style={styles.spotlight}
+      />
 
       {/* Thumbnail */}
       <Link

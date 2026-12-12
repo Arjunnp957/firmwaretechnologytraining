@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 import SEO from '../components/common/SEO'
+import ScrollReveal from '../components/animations/ScrollReveal'
 import institute from '../data/institute'
 import trainers from '../data/trainers'
 import { getActiveSorted } from '../utils/dataHelpers'
@@ -89,6 +90,7 @@ const styles = {
   trainerCard: {
     ...sharedStyles.surfaceCard,
     display: 'flex',
+    height: '100%',
     flexDirection: 'column',
     overflow: 'hidden',
     transition: 'box-shadow 200ms ease, border-color 200ms ease',
@@ -128,11 +130,11 @@ const styles = {
   subtleCard: {
     borderRadius: '1rem',
     border: `1px solid ${colors.border}`,
-    backgroundColor: 'rgb(248 250 252 / 0.6)',
-    padding: '1.25rem',
+    backgroundColor: colors.canvas,
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'space-between',
+    transition: 'border-color 200ms ease, box-shadow 200ms ease',
   },
 }
 
@@ -167,10 +169,10 @@ function TrainerCard({ trainer }) {
             objectPosition: 'top',
             ...(canInteract
               ? {
-                  transform:
-                    'translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0) scale(calc(1 + var(--hover-active, 0) * 0.05))',
-                  transition: 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1)',
-                }
+                transform:
+                  'translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0) scale(calc(1 + var(--hover-active, 0) * 0.05))',
+                transition: 'transform 240ms cubic-bezier(0.22, 1, 0.36, 1)',
+              }
               : {}),
           }}
           onError={() => setImgError(true)}
@@ -318,6 +320,9 @@ export default function About() {
                   <img
                     src="/images/trainers/m3.jpeg"
                     alt="Subhash, CEO and Founder of Firmware Technology Training"
+                    width={1270}
+                    height={1536}
+                    decoding="async"
                     className="about-classroom-img"
                     onError={(e) => {
                       e.currentTarget.src = '/images/placeholder.svg'
@@ -591,19 +596,28 @@ export default function About() {
           style={{ backgroundColor: colors.canvas, borderBottom: `1px solid ${colors.border}` }}
         >
           <div className="container-page">
-            <div style={{ maxWidth: '42rem' }}>
-              <span style={sharedStyles.eyebrow}>Faculty &amp; Training</span>
-              <h2 className="r-h2-24-30" style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em' }}>
-                Learn From Dedicated Technical Trainers
-              </h2>
-              <p style={{ marginTop: '0.75rem', fontSize: '1rem', color: colors.secondary, lineHeight: 1.625 }}>
-                Our instructors guide students through cloud, full-stack development, hardware systems, and digital marketing tracks.
-              </p>
-            </div>
+            <ScrollReveal duration={0.45} y={14}>
+              <div style={{ maxWidth: '42rem' }}>
+                <span style={sharedStyles.eyebrow}>Faculty &amp; Training</span>
+                <h2 className="r-h2-24-30" style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em' }}>
+                  Learn From Dedicated Technical Trainers
+                </h2>
+                <p style={{ marginTop: '0.75rem', fontSize: '1rem', color: colors.secondary, lineHeight: 1.625 }}>
+                  Our instructors guide students through cloud, full-stack development, hardware systems, and digital marketing tracks.
+                </p>
+              </div>
+            </ScrollReveal>
 
             <div className="r-grid-2-sm-4-lg" style={{ marginTop: '1.75rem', gap: '1.25rem' }}>
-              {activeTrainers.map((trainer) => (
-                <TrainerCard key={trainer.id} trainer={trainer} />
+              {activeTrainers.map((trainer, idx) => (
+                <ScrollReveal
+                  key={trainer.id}
+                  delay={idx * 0.07}
+                  duration={0.48}
+                  y={16}
+                >
+                  <TrainerCard trainer={trainer} />
+                </ScrollReveal>
               ))}
             </div>
           </div>
@@ -613,42 +627,58 @@ export default function About() {
       {/* Facilities */}
       <section className="r-section-py-16-20" style={{ backgroundColor: colors.surface }}>
         <div className="container-page">
-          <div className="r-section-header">
-            <div style={{ maxWidth: '42rem' }}>
-              <span style={sharedStyles.eyebrow}>Facilities &amp; Environment</span>
-              <h2 className="r-h2-24-30" style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em' }}>
-                Spaces Designed for Focused Technical Training
-              </h2>
-              <p style={{ marginTop: '0.75rem', fontSize: '1rem', color: colors.secondary, lineHeight: 1.625 }}>
-                Explore our computer labs, classrooms, and practical training setups where students build hands-on skills.
-              </p>
-            </div>
+          <ScrollReveal duration={0.45} y={14}>
+            <div className="r-section-header">
+              <div style={{ maxWidth: '42rem' }}>
+                <span style={sharedStyles.eyebrow}>Facilities &amp; Environment</span>
+                <h2 className="r-h2-24-30" style={{ marginTop: '0.625rem', fontWeight: 700, color: colors.ink, letterSpacing: '-0.025em' }}>
+                  Spaces Designed for Focused Technical Training
+                </h2>
+                <p style={{ marginTop: '0.75rem', fontSize: '1rem', color: colors.secondary, lineHeight: 1.625 }}>
+                  Explore our computer labs, classrooms, and practical training setups where students build hands-on skills.
+                </p>
+              </div>
 
-            <Link
-              to="/gallery"
-              className="ui-btn"
-              style={{ ...sharedStyles.btnSecondary, flexShrink: 0, alignSelf: 'flex-start' }}
-            >
-              <span>View Gallery</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
+              <Link
+                to="/gallery"
+                className="ui-btn"
+                style={{ ...sharedStyles.btnSecondary, flexShrink: 0, alignSelf: 'flex-start' }}
+              >
+                <span>View Gallery</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
+          </ScrollReveal>
 
           <div className="r-grid-2-sm-4-lg" style={{ marginTop: '1.75rem', gap: '1.125rem' }}>
-            {facilitySpecs.map((spec) => {
+            {facilitySpecs.map((spec, idx) => {
               const Icon = spec.icon
               return (
-                <div key={spec.title} style={{ ...styles.subtleCard, padding: '1.25rem' }}>
-                  <div style={sharedStyles.iconWell}>
-                    <Icon size={20} aria-hidden="true" />
+                <ScrollReveal
+                  key={spec.title}
+                  delay={idx * 0.07}
+                  duration={0.48}
+                  y={16}
+                >
+                  <div
+                    className="ui-hover-card-blue r-card-pad"
+                    style={{
+                      ...styles.subtleCard,
+                      height: '100%',
+                      justifyContent: 'flex-start',
+                    }}
+                  >
+                    <div style={sharedStyles.iconWell}>
+                      <Icon size={20} aria-hidden="true" />
+                    </div>
+                    <h3 style={{ marginTop: '1rem', fontSize: '1rem', fontWeight: 700, color: colors.ink }}>
+                      {spec.title}
+                    </h3>
+                    <p style={{ marginTop: '0.375rem', fontSize: '0.875rem', color: colors.secondary, lineHeight: 1.625 }}>
+                      {spec.description}
+                    </p>
                   </div>
-                  <h3 style={{ marginTop: '1rem', fontSize: '1rem', fontWeight: 700, color: colors.ink }}>
-                    {spec.title}
-                  </h3>
-                  <p style={{ marginTop: '0.375rem', fontSize: '0.875rem', color: colors.secondary, lineHeight: 1.625 }}>
-                    {spec.description}
-                  </p>
-                </div>
+                </ScrollReveal>
               )
             })}
           </div>

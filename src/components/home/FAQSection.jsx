@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
+import ScrollReveal from '../animations/ScrollReveal'
+import { MOTION_EASE } from '../animations/motionConfig'
 import { colors, sharedStyles } from '../../styles/theme'
 
 const faqs = [
@@ -109,7 +111,7 @@ export default function FAQSection() {
   return (
     <section className="r-section-py-16-24" style={styles.section}>
       <div className="container-page" style={styles.container}>
-        <div style={styles.header}>
+        <ScrollReveal duration={0.45} y={14} style={styles.header}>
           <span style={sharedStyles.eyebrow}>Frequently Asked</span>
           <h2 className="r-h2-30-36" style={styles.heading}>
             Common Questions About Admissions &amp; Training
@@ -117,7 +119,7 @@ export default function FAQSection() {
           <p style={styles.lead}>
             Everything you need to know about our courses, batch modes, and placement assistance.
           </p>
-        </div>
+        </ScrollReveal>
 
         <div style={styles.list}>
           {faqs.map((faq, idx) => {
@@ -141,7 +143,9 @@ export default function FAQSection() {
                       flexShrink: 0,
                       color: isOpen ? colors.primary : colors.muted,
                       transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                      transition: 'transform 200ms ease, color 200ms ease',
+                      transition: shouldReduceMotion
+                        ? 'none'
+                        : 'transform 200ms ease, color 200ms ease',
                     }}
                   />
                 </button>
@@ -153,7 +157,10 @@ export default function FAQSection() {
                       initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
                       animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, height: 'auto' }}
                       exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
-                      transition={{ duration: 0.18, ease: 'easeOut' }}
+                      transition={{
+                        duration: shouldReduceMotion ? 0 : 0.2,
+                        ease: MOTION_EASE,
+                      }}
                       style={{ overflow: 'hidden' }}
                     >
                       <div style={styles.answerBody}>{faq.answer}</div>
