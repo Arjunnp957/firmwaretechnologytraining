@@ -251,8 +251,8 @@ export default function About() {
   return (
     <div>
       <SEO
-        title="About Us"
-        description="Learn about our mission, experienced faculty, modern lab facilities, and commitment to practical technology education."
+        title="About Our IT Training Institute in Kannur"
+        description="Learn about Firmware Technology Training in Kannur—our vision, practical lab facilities, technical trainers, and industry-aligned training approach."
         canonicalUrl="/about"
       />
 

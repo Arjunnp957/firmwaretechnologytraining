@@ -174,8 +174,8 @@ export default function Gallery() {
   return (
     <div>
       <SEO
-        title="Campus & Computer Lab Gallery"
-        description="Take a visual tour of our modern computer labs, classrooms, project demo sessions, and student workshops."
+        title="Campus & Computer Lab Gallery in Kannur"
+        description="View our computer labs, classrooms, workshops, and practical technical training spaces at Firmware Technology Training in Kannur, Kerala."
         canonicalUrl="/gallery"
       />
 

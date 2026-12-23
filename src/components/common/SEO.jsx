@@ -39,6 +39,7 @@ export default function SEO({
       addressRegion: 'Kerala',
       addressCountry: 'IN',
     },
+    areaServed: 'Kannur, Kerala',
     hasMap: institute.googleMapsLink,
     sameAs: Object.values(institute.socialLinks).filter(Boolean),
   }
@@ -51,6 +52,7 @@ export default function SEO({
       {url && <link rel="canonical" href={url} />}
 
       <meta property="og:type" content={ogType} />
+      <meta property="og:locale" content="en_IN" />
       <meta property="og:site_name" content={institute.name} />
       <meta property="og:title" content={pageTitle} />
       <meta property="og:description" content={pageDescription} />

@@ -285,20 +285,31 @@ export default function CourseDetail() {
   return (
     <div className="cd-page-root" style={{ backgroundColor: colors.canvas }}>
       <SEO
-        title={`${course.title} Course`}
-        description={course.shortDescription}
+        title={`${course.title} Course in Kannur`}
+        description={`${course.shortDescription} Duration: ${course.duration} (${course.level} level) at ${institute.name}, Kannur.`}
         canonicalUrl={`/courses/${course.slug}`}
         ogImage={course.thumbnail}
         schema={{
           '@context': 'https://schema.org',
           '@type': 'Course',
-          'name': course.title,
-          'description': course.shortDescription,
-          'provider': {   
-             '@type': 'EducationalOrganization',
-              name: institute.name,
+          name: course.title,
+          description: course.shortDescription,
+          educationalLevel: course.level,
+          teaches: course.technologies,
+          courseCode: course.slug,
+          url: institute.siteUrl ? `${institute.siteUrl}/courses/${course.slug}` : undefined,
+          provider: {
+            '@type': 'EducationalOrganization',
+            name: institute.name,
+            address: {
+              '@type': 'PostalAddress',
+              streetAddress: institute.address,
+              addressLocality: 'Kannur',
+              addressRegion: 'Kerala',
+              addressCountry: 'IN',
+            },
           },
-          }}
+        }}
       />
 
       {/* Editorial Split-Layout Course Hero */}

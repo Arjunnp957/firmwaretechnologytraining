@@ -226,8 +226,8 @@ export default function Placements() {
   return (
     <div>
       <SEO
-        title="Placements & Career Support"
-        description="Career preparation and placement assistance for IT students: resume reviews, technical mock interviews, and employer introductions."
+        title="Placements & Career Preparation in Kannur"
+        description="Explore career preparation and placement support at Firmware Technology Training in Kannur, including resume reviews, mock interviews, and hiring connects."
         canonicalUrl="/placements"
       />
 

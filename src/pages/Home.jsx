@@ -89,9 +89,10 @@ export default function Home() {
   return (
     <div>
       <SEO
-        title="Best IT Training & Certification Institute"
-        description="Launch your IT career with practical, job-oriented training in Full Stack Development, Python, Data Analytics, Cloud, and Cyber Security with dedicated placement assistance."
+        title="IT Training & Computer Courses in Kannur"
+        description="Practical IT training in Kannur across Full Stack Development, Python, Data Analytics, Cloud, Networking, Cyber Security, and hardware with placement support."
         canonicalUrl="/"
+        ogImage="/images/hero-student.webp"
       />
 
       <HeroSection />

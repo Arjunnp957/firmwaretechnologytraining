@@ -380,8 +380,8 @@ export default function Courses() {
   return (
     <div>
       <SEO
-        title="All IT Courses & Certifications"
-        description="Browse all industry-accredited courses in Full Stack, Python, Java, Data Analytics, Cloud Computing, Cyber Security, and UI/UX Design. Flexible batches."
+        title="IT Courses & Technical Programs in Kannur"
+        description="Browse practical IT courses in Kannur covering Full Stack, Python, Java, Data Analytics, Cloud, DevOps, Cyber Security, UI/UX Design, and Hardware."
         canonicalUrl="/courses"
       />
 
