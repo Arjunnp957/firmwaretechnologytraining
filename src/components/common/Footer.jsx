@@ -80,8 +80,8 @@ const styles = {
     color: colors.slate200,
   },
   whatsappSocialLink: {
-    '--ui-border-hover': colors.emerald300,
-    '--ui-color-hover': colors.emerald200,
+    '--ui-border-hover': colors.skyBlue,
+    '--ui-color-hover': colors.white,
   },
   colHeading: {
     fontSize: '0.75rem',
@@ -249,8 +249,8 @@ export default function Footer() {
   )
   const whatsappUrl = institute.whatsappNumber
     ? getWhatsAppUrl(
-        `Hello ${institute.name}, I would like to inquire about courses and upcoming admissions.`
-      )
+      `Hello ${institute.name}, I would like to inquire about courses and upcoming admissions.`
+    )
     : ''
 
   return (
