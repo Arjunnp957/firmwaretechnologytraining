@@ -45,11 +45,6 @@ h6 {
   color: #0f172a;
 }
 
-/* Preserve original Inter typography on HeroSection */
-section:has(img[src="/images/hero-student.webp"]) h1 {
-  font-family: var(--font-sans);
-}
-
 h1 {
   font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
   line-height: 1.15;
@@ -1240,33 +1235,77 @@ select:not(:disabled) {
 
 .fv-hero-heading {
   margin-top: 0.625rem;
-  font-family: var(--font-sans);
-  font-weight: 300;
-  font-size: clamp(2rem, 8.2vw, 3.25rem);
-  line-height: 1.04;
-  letter-spacing: -0.03em;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(2.125rem, 8.2vw, 3.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
   color: #0f172a;
 }
 
-.fv-hero-tags {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
+.fv-hero-desc {
+  margin-top: 0.9375rem;
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  color: #475569;
+  max-width: 38ch;
 }
 
-.fv-hero-tag {
+.fv-hero-skills-block {
+  width: 100%;
+  max-width: 38rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.875rem;
+}
+
+.fv-hero-tags-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.fv-hero-skills-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.25rem;
+}
+
+.fv-hero-skill-slot {
+  position: relative;
+  min-width: 0;
+  min-height: 2.375rem;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.fv-hero-skill-item {
   display: inline-flex;
   align-items: center;
-  border-radius: 9999px;
-  background-color: #eff6ff;
-  border: 1px solid rgb(37 99 235 / 0.2);
-  padding: 0.375rem 0.875rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: #1e3a5f;
-  letter-spacing: 0.01em;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.fv-hero-skill-icon {
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+.fv-hero-skill-name {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #0f172a;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 @media (min-width: 640px) {
@@ -1306,31 +1345,38 @@ select:not(:disabled) {
 
   .fv-hero-bottom-inner {
     padding: 1.75rem 1.5rem 2.5rem;
+    gap: 1.375rem;
+  }
+
+  .fv-hero-desc {
+    max-width: 44ch;
+  }
+
+  .fv-hero-skills-block {
+    max-width: 44rem;
+  }
+
+  .fv-hero-skills-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.875rem 1.5rem;
+  }
+
+  .fv-hero-skill-name {
+    font-size: 1.25rem;
   }
 }
 
 @media (min-width: 768px) {
-  .fv-hero-bottom-inner {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 2rem;
-  }
-
   .fv-hero-heading {
     font-size: clamp(2.5rem, 5vw, 3.75rem);
-  }
-
-  .fv-hero-tags {
-    justify-content: flex-end;
   }
 }
 
 @media (min-width: 1024px) {
   .fv-hero {
-    justify-content: flex-end;
+    justify-content: flex-start;
     padding-top: 0;
-    min-height: clamp(38rem, 90svh, 52rem);
+    min-height: clamp(38rem, 88svh, 50rem);
     background: #ffffff;
   }
 
@@ -1357,45 +1403,69 @@ select:not(:disabled) {
   }
 
   .fv-hero-img {
-    object-position: 70% 15%;
+    object-position: 74% 18%;
   }
 
   .fv-hero-desktop-scrim {
     display: block;
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      90deg,
-      rgb(255 255 255 / 0.72) 0%,
-      rgb(255 255 255 / 0.34) 38%,
-      transparent 66%
-    );
+    background:
+      linear-gradient(
+        90deg,
+        rgb(255 255 255 / 0.95) 0%,
+        rgb(255 255 255 / 0.86) 34%,
+        rgb(255 255 255 / 0.34) 56%,
+        transparent 76%
+      ),
+      linear-gradient(
+        to top,
+        rgb(255 255 255 / 0.9) 0%,
+        rgb(255 255 255 / 0.52) 24%,
+        transparent 44%
+      );
     pointer-events: none;
   }
 
   .fv-hero-bottom {
-    background: linear-gradient(
-      to top,
-      #ffffff 0%,
-      rgba(255, 255, 255, 0.94) 38%,
-      rgba(255, 255, 255, 0.68) 68%,
-      rgba(255, 255, 255, 0.16) 88%,
-      transparent 100%
-    );
+    flex: 1 1 auto;
+    display: flex;
+    background: transparent;
   }
 
   .fv-hero-bottom-inner {
-    padding: 6rem 2rem 2.25rem;
+    flex: 1 1 auto;
+    padding: 6.75rem 2rem 1.75rem;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2.5rem;
   }
 
   .fv-hero-heading {
-    font-size: clamp(2.75rem, 4.8vw, 4.5rem);
-    line-height: 1;
+    font-size: clamp(3rem, 4.8vw, 4.625rem);
+    line-height: 1.03;
   }
 
-  .fv-hero-tag {
-    background-color: rgb(239 246 255 / 0.92);
-    backdrop-filter: blur(6px);
+  .fv-hero-desc {
+    font-size: 1.0625rem;
+    max-width: 42ch;
+  }
+
+  .fv-hero-skills-block {
+    max-width: 44rem;
+  }
+
+  .fv-hero-skills-grid {
+    gap: 1rem 2rem;
+  }
+
+  .fv-hero-skill-slot {
+    min-height: 2.625rem;
+  }
+
+  .fv-hero-skill-name {
+    font-size: 1.375rem;
   }
 }
 

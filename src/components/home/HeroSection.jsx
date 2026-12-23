@@ -1,20 +1,24 @@
-import { Fragment } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { Fragment, useEffect, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { MOTION_EASE } from '../animations/motionConfig'
 import institute from '../../data/institute'
 import { colors } from '../../styles/theme'
 
-const DOMAIN_TAGS = ['Full Stack', 'Cloud & DevOps', 'Cyber Security', 'Networking']
+const SKILL_ROTATION_GROUPS = [
+  ['React', 'Python', 'AWS', 'Docker', 'Linux', 'SQL', 'Cisco', 'Figma'],
+  ['Node.js', 'Django', 'Azure', 'Java', 'Git', 'MongoDB', 'Tableau', 'Postman'],
+  ['DevOps', 'AI & ML', 'Cloud', 'Security', 'Power BI', 'Selenium', 'Canva', 'TCP/IP'],
+]
 
 const HEADING_LINES = [
   [
-    { text: 'Learn', accent: false, delay: 0.06 },
-    { text: 'Technology,', accent: false, delay: 0.12 },
+    { text: 'Learn', accent: false, delay: 0.05 },
+    { text: 'Technology,', accent: false, delay: 0.1 },
   ],
   [
-    { text: 'Build', accent: false, delay: 0.18 },
-    { text: 'Your', accent: false, delay: 0.24 },
-    { text: 'Career.', accent: true, delay: 0.3 },
+    { text: 'Build', accent: false, delay: 0.15 },
+    { text: 'Your', accent: false, delay: 0.2 },
+    { text: 'Career.', accent: true, delay: 0.25 },
   ],
 ]
 
@@ -33,6 +37,20 @@ const styles = {
 
 export default function HeroSection() {
   const shouldReduceMotion = Boolean(useReducedMotion())
+  const [groupIndex, setGroupIndex] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
+
+  useEffect(() => {
+    if (shouldReduceMotion || isPaused) return undefined
+
+    const timer = window.setInterval(() => {
+      setGroupIndex((prev) => (prev + 1) % SKILL_ROTATION_GROUPS.length)
+    }, 3200)
+
+    return () => window.clearInterval(timer)
+  }, [isPaused, shouldReduceMotion])
+
+  const activeGroup = SKILL_ROTATION_GROUPS[shouldReduceMotion ? 0 : groupIndex]
 
   return (
     <section aria-labelledby="hero-heading" className="fv-hero">
@@ -54,7 +72,7 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Editorial Content */}
+      {/* Editorial Content (Overlapping white panel on mobile, top-left on desktop) */}
       <div className="fv-hero-bottom">
         <div className="fv-hero-bottom-inner">
           <div style={styles.leftContent}>
@@ -105,24 +123,57 @@ export default function HeroSection() {
                 ))}
               </span>
             </h1>
+
+            <motion.p
+              className="fv-hero-desc"
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: shouldReduceMotion ? 0 : 0.42,
+                delay: shouldReduceMotion ? 0 : 0.28,
+                ease: MOTION_EASE,
+              }}
+            >
+              Practical lab training across software, cloud, security, and hardware tracks designed for real-world careers.
+            </motion.p>
           </div>
 
           <motion.div
-            className="fv-hero-tags"
-            aria-label="Key training tracks"
+            className="fv-hero-skills-block"
             initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
               duration: shouldReduceMotion ? 0 : 0.42,
-              delay: shouldReduceMotion ? 0 : 0.32,
+              delay: shouldReduceMotion ? 0 : 0.34,
               ease: MOTION_EASE,
             }}
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
           >
-            {DOMAIN_TAGS.map((tag) => (
-              <span key={tag} className="fv-hero-tag">
-                {tag}
-              </span>
-            ))}
+            <span className="fv-hero-tags-label">Skills &amp; Technologies We Train</span>
+
+            <div className="fv-hero-skills-grid" aria-label="Core skills and technologies">
+              {activeGroup.map((skill, slotIdx) => (
+                <div key={slotIdx} className="fv-hero-skill-slot">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={skill}
+                      className="fv-hero-skill-item"
+                      initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
+                      transition={{
+                        duration: shouldReduceMotion ? 0 : 0.3,
+                        delay: shouldReduceMotion ? 0 : slotIdx * 0.035,
+                        ease: MOTION_EASE,
+                      }}
+                    >
+                      <span className="fv-hero-skill-name">{skill}</span>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              ))}
+            </div>
           </motion.div>
         </div>
       </div>
